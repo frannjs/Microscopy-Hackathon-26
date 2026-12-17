@@ -273,6 +273,34 @@
     .contact-li { font-size: 12px; color: rgba(255, 255, 255, 0.72); text-decoration: none; }
     .contact-li:hover { color: #FFFFFF; text-decoration: underline; }
 
+    /* Closing Summary Strip (Dark Slide 10) */
+    .sum-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .sum-col {
+      border-top: 1.5px solid rgba(142, 178, 229, 0.45);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sum-k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--sky); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sum-v { font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+    .sum-d { margin: 0; font-size: 12.8px; color: #CBD5E1; line-height: 1.45; }
+    .closer-foot-row {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
     /* Layout Helpers */
     .split-2 { display: grid; gap: 22px; align-items: center; min-height: 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
@@ -541,7 +569,7 @@
   <header class="bar">
     <div class="bar-left">
       <strong>AISCIA / SPARE</strong>
-      <span>3-Minute Project Pitch · Team @francoistan</span>
+      <span>Project Presentation · Team @francoistan</span>
     </div>
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
@@ -1078,7 +1106,7 @@
 
         <div class="s-head">
           <h2 class="s-title">Open-source code &amp; interactive SEM evaluator</h2>
-          <p class="s-part">Full CPU reproducibility with zero pretrained weights — ready for live inspection</p>
+          <p class="s-part">Full CPU reproducibility with zero pretrained weights — all code &amp; figures in one repository</p>
         </div>
 
         <div class="s-body">
@@ -1125,34 +1153,52 @@
         </div>
       </section>
 
-      <!-- SLIDE 08: THANK YOU (DARK AISCIA NAVY BOOKEND + LINKEDIN QRs + TUM EMAILS) -->
-      <section class="slide dark closer" data-title="Thank you">
+      <!-- SLIDE 10: SUMMARY & CLOSING (DARK AISCIA INDIGO BOOKEND + LINKEDIN QRs + TUM EMAILS) -->
+      <section class="slide dark closer" data-title="Summary & thank you">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-        <p class="kicker">Closing · Questions &amp; Live Demo</p>
-        <h2 class="div-title">Thank you</h2>
-        <p class="div-sub">Live evaluator demo &amp; questions.</p>
-        <p class="div-meta">Team @francoistan · Pattern 1 (Best team · 98.65 / 100) · Pattern 2 (97.7% oracle · 418 MB RAM)</p>
+        <p class="kicker">Summary · Team @francoistan</p>
+        <h2 class="div-title">Key takeaways &amp; thank you</h2>
 
-        <div class="contact-strip">
-          <div class="contact-item">
-            <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
-              <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
-            </a>
-            <div class="contact-text">
-              <span class="contact-name">Franco Stratta</span>
-              <a class="contact-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
-              <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            </div>
+        <div class="sum-grid">
+          <div class="sum-col">
+            <span class="sum-k">Pattern 1</span>
+            <div class="sum-v">98.65 / 100 · 1× 500 V</div>
+            <p class="sum-d">Best team on the Pattern 1 leaderboard. 0.9998 SSIM vs. 11f reference, 0.00 px disjoint shift, and 0 / 1,000 clean false positives in ~60 ms CPU.</p>
           </div>
+          <div class="sum-col">
+            <span class="sum-k">Pattern 2</span>
+            <div class="sum-v">97.7% Oracle · 418 MB</div>
+            <p class="sum-d">Raw Tobit-EM, row-chunked Parseval AB-C-BM3D (5.2× lower RAM), and forward affine charging: 0 / 8 real split FPs and 0.868 3-seed F1.</p>
+          </div>
+          <div class="sum-col">
+            <span class="sum-k">Open &amp; Classical</span>
+            <div class="sum-v">Pure NumPy + SciPy</div>
+            <p class="sum-d">Zero neural weights, zero GPUs. Both solvers and the interactive SEM evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
+          </div>
+        </div>
 
-          <div class="contact-item">
-            <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
-              <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
-            </a>
-            <div class="contact-text">
-              <span class="contact-name">Kunhe Zhong</span>
-              <a class="contact-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
-              <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <div class="closer-foot-row">
+          <div class="contact-strip" style="margin-top:0;">
+            <div class="contact-item">
+              <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
+                <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
+              </a>
+              <div class="contact-text">
+                <span class="contact-name">Franco Stratta</span>
+                <a class="contact-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
+                <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
+                <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
+              </a>
+              <div class="contact-text">
+                <span class="contact-name">Kunhe Zhong</span>
+                <a class="contact-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
+                <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </div>
             </div>
           </div>
         </div>
