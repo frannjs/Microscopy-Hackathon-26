@@ -1258,6 +1258,69 @@
     .res-stat .v { font-size: 38px; font-weight: 700; color: var(--blue); letter-spacing: -0.02em; line-height: 1; }
     .res-stat .l { margin-top: 6px; font-size: 13.5px; color: var(--sec); }
 
+    /* Slide 9: Minimal Summary of Results table */
+    .sr-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .sr-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sec);
+      padding: 0 12px 12px 0;
+      border-bottom: 2px solid var(--blue);
+    }
+    .sr-table td {
+      padding: 26px 12px 26px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .sr-track {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .sr-method {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--sec);
+    }
+    .sr-score {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sr-score span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .sr-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .sr-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--sec);
+    }
+    .sr-note {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
     /* Clean 1280x720 screenshot export mode (?clean=1) */
     body.clean-export {
       background: transparent;
@@ -1688,45 +1751,88 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: KEY TAKEAWAYS (WHITE SWISS SUMMARY SLIDE) -->
-      <section class="slide" data-title="Key takeaways">
+      <!-- SLIDE 09: SUMMARY OF RESULTS -->
+      <section class="slide" data-title="Summary of results">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
             class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
-          <h2 class="s-title">Key takeaways</h2>
-          <p class="s-part">Summary across Pattern 1, Pattern 2, and open-source tooling</p>
+          <h2 class="s-title">Summary of results</h2>
+          <p class="s-part">Single-frame reconstruction &amp; defect detection across both patterns</p>
         </div>
 
-        <div class="s-body" style="gap: 32px;">
-          <div class="sum-grid">
-            <div class="sum-col">
-              <span class="sum-k">01 · Pattern 1</span>
-              <div class="sum-v">98.65 / 100 · 1× 500 V</div>
-              <p class="sum-d">Classical VarPro MLE + 2nd-order Bayes MMSE: 0.9998 SSIM vs. 11f ref, 0.00 px disjoint
-                shift, and 0 / 1,000 clean FPs in ~60 ms CPU.</p>
-            </div>
-            <div class="sum-col">
-              <span class="sum-k">02 · Pattern 2</span>
-              <div class="sum-v">77.98 / 100 · 1× 1 kV</div>
-              <p class="sum-d">Hybrid 231k-param NumPy U-Net + CI-VMF + CI-BM3D + Pre-Whitened Gate: 0.9638 mean SSIM,
-                62 / 68 real cuts (F1 = 0.9254), and 6 / 6 OOD gains.</p>
-            </div>
-            <div class="sum-col">
-              <span class="sum-k">03 · Lightweight &amp; Open</span>
-              <div class="sum-v">NumPy + SciPy Only</div>
-              <p class="sum-d">Zero PyTorch or GPU runtime (865 KB weights). Both solvers and the interactive SEM
-                evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
-            </div>
-          </div>
+        <div class="s-body" style="gap: 28px;">
+          <table class="sr-table">
+            <thead>
+              <tr>
+                <th>Pattern</th>
+                <th>Input</th>
+                <th>Official score</th>
+                <th>SSIM</th>
+                <th>Defect detection</th>
+                <th>CPU runtime</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="sr-track">Pattern 1</div>
+                  <div class="sr-method">VarPro MLE + Group-SURE + Bayes MMSE</div>
+                </td>
+                <td>
+                  <div class="sr-val">1× 500 V</div>
+                  <div class="sr-sub">64 × 64 px</div>
+                </td>
+                <td>
+                  <div class="sr-score">98.65 <span>/ 100</span></div>
+                </td>
+                <td>
+                  <div class="sr-val">0.9998</div>
+                  <div class="sr-sub">vs. 11-frame ref</div>
+                </td>
+                <td>
+                  <div class="sr-val">0 / 1,000 FP</div>
+                  <div class="sr-sub">0.00 px split shift</div>
+                </td>
+                <td>
+                  <div class="sr-val">~60 ms</div>
+                  <div class="sr-sub">no training data</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="sr-track">Pattern 2</div>
+                  <div class="sr-method">NumPy U-Net + CI-VMF + BM3D + Whitened Gate</div>
+                </td>
+                <td>
+                  <div class="sr-val">1× 1 kV</div>
+                  <div class="sr-sub">216 × 720 px</div>
+                </td>
+                <td>
+                  <div class="sr-score">77.98 <span>/ 100</span></div>
+                </td>
+                <td>
+                  <div class="sr-val">0.9638</div>
+                  <div class="sr-sub">17-frame mean</div>
+                </td>
+                <td>
+                  <div class="sr-val">62 / 68 cuts</div>
+                  <div class="sr-sub">F1 = 0.93 · 6 / 6 OOD</div>
+                </td>
+                <td>
+                  <div class="sr-val">~15 s</div>
+                  <div class="sr-sub">865 KB weights</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-          <div class="takeaway">Combining statistical noise physics with compact hybrid modeling recovers nanometer
-            defects from a single low-dose scan.</div>
+          <div class="sr-note">Pure NumPy + SciPy on CPU (zero PyTorch / GPU) · Open-source code &amp; evaluator: <code>frannjs/Microscopy-Hackathon-26</code></div>
         </div>
 
         <div class="s-foot">
           <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Summary</span>
+            <span>AISCIA / SPARE Challenge · Summary of Results</span>
             <span>9 / 10</span>
           </div>
         </div>
