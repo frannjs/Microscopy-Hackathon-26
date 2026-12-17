@@ -1,11 +1,16 @@
 # Low-Dose SEM Reconstruction and Defect Detection
 
-**AISCIA / SPARE Challenge · Microscopy Hackathon 2026**  
-Franco Stratta and Kunhe Zhong (`@francoistan`), Technical University of Munich (TUM CIT)
+**AISCIA / SPARE Challenge · Microscopy Hackathon 2026**
+<br />
+**Team `@francoistan`** · Franco Stratta & Kunhe Zhong · Technical University of Munich (TUM CIT)
 
-[Demo Video (YouTube)](https://www.youtube.com/watch?v=LByx76paXo0) · [Live Web Evaluator](https://frannjs.github.io/Microscopy-Hackathon-26/) · [Presentation Slides](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html) · [2-Page Report (PDF)](submission/project-summary.pdf)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube_2m21s-DC2626?style=flat-square)](https://www.youtube.com/watch?v=LByx76paXo0)
+[![Live Evaluator](https://img.shields.io/badge/Live_Evaluator-Interactive_Workbench-375C9E?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/)
+[![Presentation](https://img.shields.io/badge/Slides-10--Slide_Deck-162642?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)
+[![Report](https://img.shields.io/badge/Report-2--Page_PDF-475569?style=flat-square)](https://github.com/frannjs/Microscopy-Hackathon-26/blob/main/submission/project-summary.pdf)
+[![Runtime](https://img.shields.io/badge/Runtime-NumPy_%2B_SciPy_CPU-0F766E?style=flat-square)](#quick-start-and-reproducibility)
 
----
+> **[Watch the Demo Video (YouTube) →](https://www.youtube.com/watch?v=LByx76paXo0)** · **[Open the Live Web Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View Presentation Slides →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)** · **[Read the 2-Page Report (PDF) →](https://github.com/frannjs/Microscopy-Hackathon-26/blob/main/submission/project-summary.pdf)**
 
 Lightweight, CPU-only solvers (`NumPy` + `SciPy`, zero PyTorch or GPU runtime dependencies) for reconstructing clean semiconductor Scanning Electron Microscopy (SEM) images and detecting nanometer-scale defects from a **single low-dose scan (1×)** across both SPARE challenge tracks, paired with a browser-based optical inspection workbench.
 
