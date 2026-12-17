@@ -1,6 +1,6 @@
 # Pattern 1 — Single-Frame 500 V Reconstruction & Defect Detection
 
-Pure `NumPy` + `SciPy` CPU solver (~60 ms per field, zero neural weights) using a single `500 V` scan (`slot 1`).
+Pure `NumPy` + `SciPy` CPU solver (~60 ms per field, zero neural weights) using a single `500 V` scan (`slot 4`).
 
 ## Method (`run.py`)
 1. **Noise Estimation & Registration:** Haar `HH` MAD noise estimation, subpixel Fourier registration (when multiple scans are passed), and inverse-variance fusion.
@@ -11,7 +11,8 @@ Pure `NumPy` + `SciPy` CPU solver (~60 ms per field, zero neural weights) using 
 
 | Test (Exact Slots) | Scans | Raw Avg SSIM | Ours SSIM | Defect Found |
 | --- | ---: | ---: | ---: | --- |
-| **1× 500 V [1] (Selected)** | 1 | 0.7732 | **0.9998** | `[44, 40]` |
+| **1× 500 V [4] (Selected)** | 1 | 0.7686 | **0.9995** | `[44, 40]` |
+| 1× 500 V [1] | 1 | 0.7732 | 0.9998 | `[44, 40]` |
 | 2× 500 V [1, 2] | 2 | 0.8773 | 0.9999 | `[44, 40]` |
 | Separate Half A · 3× 500 V [1, 3, 5] | 3 | 0.9144 | 0.9999 | `[44, 40]` |
 | Separate Half B · 3× 500 V [2, 4, 6] | 3 | 0.9127 | 0.9999 | `[44, 40]` |

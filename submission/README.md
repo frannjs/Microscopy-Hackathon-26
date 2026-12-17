@@ -19,7 +19,7 @@ Both tracks run from a **single scan (1×)** with zero discarded alignment or ca
 
 | Track | Image Size | Total Scans | 500 V Frame Slots | 1 kV Frame Slots | CPU Runtime |
 | --- | --- | ---: | --- | --- | ---: |
-| **Pattern 1** | 64 × 64 px | 1 | `1` | None | ~60 ms |
+| **Pattern 1** | 64 × 64 px | 1 | `4` | None | ~60 ms |
 | **Pattern 2** | 216 × 720 px | 1 | None | `2` | ~14–19 s |
 
 ---

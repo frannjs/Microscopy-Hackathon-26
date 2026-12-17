@@ -15,12 +15,12 @@ Because the two challenge patterns behave differently, we built two lightweight 
 
 | Track / Image Size | Total Scans | Voltage & Exact Slot IDs | Main Imaging Challenges | CPU Time |
 | --- | --- | --- | --- | --- |
-| **Pattern 1** (64×64 repeating lines) | 1 frame | `1× 500 V` [Slot 1], `0× 1 kV` [none] | Heavy grain noise hiding a faint bump; unknown line spacing and tilt | ~60 ms |
+| **Pattern 1** (64×64 repeating lines) | 1 frame | `1× 500 V` [Slot 4], `0× 1 kV` [none] | Heavy grain noise hiding a faint bump; unknown line spacing and tilt | ~60 ms |
 | **Pattern 2** (216×720 circuit scan) | 1 frame | `0× 500 V` [none], `1× 1 kV` [Slot 2] | 27.8% saturated black/white pixels, streaky scanlines, uneven brightness, and tiny dark cuts | ~14–19 s |
 
 ---
 
-## 2. Solution for Pattern 1 (`1× 500 V [Slot 1]`, 64×64 px)
+## 2. Solution for Pattern 1 (`1× 500 V [Slot 4]`, 64×64 px)
 
 ### Method
 1. **Fit Spacing & Tilt [2, 3]:** Measures the grain level, then fits the exact line spacing (`16.0 px`) and angle directly from the single noisy scan using fast curve fitting (Variable Projection [2]) while correcting for clipped pixels [3].
@@ -31,7 +31,8 @@ Because the two challenge patterns behave differently, we built two lightweight 
 
 | Pattern 1 Test (Exact Slots) | Scans | Raw Avg SSIM | Ours SSIM | Defect Found |
 | --- | ---: | ---: | ---: | --- |
-| **1× 500 V [1] (Selected)** | 1 | 0.7732 | **0.9998** | `[44, 40]` |
+| **1× 500 V [4] (Selected)** | 1 | 0.7686 | **0.9995** | `[44, 40]` |
+| 1× 500 V [1] (same voltage, other slot) | 1 | 0.7732 | 0.9998 | `[44, 40]` |
 | 2× 500 V [1, 2] (same voltage) | 2 | 0.8773 | 0.9999 | `[44, 40]` |
 | Separate Half A · 3× 500 V [1, 3, 5] | 3 | 0.9144 | 0.9999 | `[44, 40]` |
 | Separate Half B · 3× 500 V [2, 4, 6] | 3 | 0.9127 | 0.9999 | `[44, 40]` |

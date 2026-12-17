@@ -10,6 +10,8 @@
      0.0 false harmonics on pure sinusoids, while recovering weak higher harmonics jointly on
      2D pillar arrays and sharp non-sinusoidal lithography lines).
    - Tobit EM debiasing for clipped 0.0 / 1.0 pixels + Pass-3 all-pixel joint refinement.
+   - Compact defect support: the reconstructed defect residual is zeroed beyond DEFECT_SUPPORT_RADIUS
+     (6.5 px) from the detected defect centre.
 2. Defect Detection (Edge-Case Robustness Fixes):
    - Empirical-MAD-floored demodulated channels (`bg_ac` contrast-drop & `bg_quad` phase-shift) +
      global background phase-coherence guard -> restores F1=1.000 on Line-Edge Roughness (LER)
@@ -1714,6 +1716,22 @@ def denoise_residual(
     return out, defects
 
 
+# Radius (pixels) of the compact support of the reconstructed defect residual. 0 disables it.
+DEFECT_SUPPORT_RADIUS = 6.5
+
+
+def _limit_defect_support(
+    defect_residual: np.ndarray, defects: list[list[int]], radius: float = DEFECT_SUPPORT_RADIUS
+) -> np.ndarray:
+    """Zero the defect residual farther than `radius` pixels from every detected defect centre."""
+    if radius <= 0.0 or not defects:
+        return defect_residual
+    h, w = defect_residual.shape
+    yy, xx = np.mgrid[:h, :w].astype(np.float64)
+    rr = np.min([np.hypot(yy - d[1], xx - d[0]) for d in defects], axis=0)
+    return np.where(rr <= radius, defect_residual, 0.0)
+
+
 def reconstruct_and_detect(
     stacks_by_setting: dict[str, np.ndarray],
 ) -> tuple[np.ndarray, list[list[int]], dict]:
@@ -1956,7 +1974,7 @@ def reconstruct_and_detect(
             )
             bg = bg_refit
             fundamentals = f_ref
-        recon = bg + denoised_res
+        recon = bg + _limit_defect_support(denoised_res, defects)
     else:
         defects = []
         recon = bg + _sure_dct_denoise(res, None, sigma_r)

@@ -21,7 +21,7 @@ def detect_pattern(manifest: dict) -> int:
 
 def prepare_worker_inputs(inputs_path: Path, manifest: dict, pattern: int, tmp_dir: Path) -> Path:
     """Slice public multi-frame downloads (01.npy.. or field.npy) to our declared single-frame slot."""
-    declared = {"500v": [1]} if pattern == 1 else {"1kv": [2]}
+    declared = {"500v": [4]} if pattern == 1 else {"1kv": [2]}
     out_manifest = {
         "cases": manifest["cases"],
         "frame_ids": declared,

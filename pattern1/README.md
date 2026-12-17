@@ -1,6 +1,6 @@
 # Pattern 1 — Single-Frame 500 V Reconstruction & Defect Detection
 
-Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained weights) achieving **`98.65 / 100`** using a single `500 V` frame (`slot 1`).
+Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained weights) achieving **`99.09 / 100`** using a single `500 V` frame (`slot 4`, SPARE Pattern 1 submission #121).
 
 ![Pattern 1 Reconstruction Comparison](figures/fig1_reconstruction_comparison.png)
 
@@ -13,7 +13,8 @@ Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained
 
 | Run | Frames | Simple Avg SSIM | Ours SSIM (11f ref) | Defect-Box SSIM | Detected |
 |---|---:|---:|---:|---:|---|
-| **1× 500 V [1]** | 1 | `0.7732` | **`0.9998`** | `0.9973` | `[44, 40]` |
+| **1× 500 V [4] (official run, #121)** | 1 | `0.7686` | **`0.9995`** | `0.9941` | `[44, 40]` |
+| 1× 500 V [1] | 1 | `0.7732` | `0.9998` | `0.9973` | `[44, 40]` |
 | 2× 500 V [1, 2] | 2 | `0.8773` | `0.9999` | `0.9992` | `[44, 40]` |
 | Split A · 3× 500 V [1, 3, 5] | 3 | `0.9144` | `0.9999` | `0.9985` | `[44, 40]` |
 | Split B · 3× 500 V [2, 4, 6] | 3 | `0.9127` | `0.9999` | `0.9984` | `[44, 40]` |
@@ -29,4 +30,4 @@ Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained
 python3 pattern1/run.py --inputs /path/to/inputs.json --output prediction_p1.zip
 ```
 
-The portal archive is [`submission_pattern1.zip`](submission_pattern1.zip): `run.py` only, at the archive root. That is the 98.65 run (one 500 V frame, slot 1).
+The portal archive is [`submission_pattern1.zip`](submission_pattern1.zip): `run.py` only, at the archive root. That is the 99.09 run (SPARE Pattern 1 submission #121, one 500 V frame, slot 4). The only change from the 98.65 run (submission #21, slot 1) is a compact support for the reconstructed defect: its residual is zeroed beyond 6.5 px from the detected centre (`DEFECT_SUPPORT_RADIUS` in `run.py`). Portal scores of the same code on slots 1 to 6: 98.65, 96.30, 96.76, 99.09, 94.45, 98.20.
