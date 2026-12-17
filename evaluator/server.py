@@ -139,7 +139,7 @@ class EvaluatorHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/health":
             self._send_json({
                 "ok": True,
-                "engine": "Live Python run.py (P1 v3 + P2 v8)",
+                "engine": "Live Python run.py",
             })
             return
         if parsed.path == "/api/leaderboard":

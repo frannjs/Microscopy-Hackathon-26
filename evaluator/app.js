@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AISCIA / SPARE — Low-Dose SEM Evaluator
+   Low-Dose SEM Evaluator
    ========================================================================== */
 
 const DATA = window.SPARE_DATA;
@@ -23,7 +23,6 @@ let state = {
   injectMode: false,
   injectedDefects: [],
   liveServer: false,
-  liveLeaderboards: null,
   selectedSlots500: [],
   selectedSlots1k: [2, 4, 6, 8, 10, 12, 14, 16],
   profileRow: 108,
@@ -60,7 +59,7 @@ const CAPTIONS = {
   p2_4f_spaced: "<code>4f spaced [2,6,10,14]</code> · 50% lower dose, drift-centered, Clean SSIM 0.9239, 0 FPs (+0.65σ).",
   p2_4f_early: "<code>4f early [1,2,3,4]</code> · Early-burst 4-frame control with +0.58 px lateral drift offset, 0 FPs.",
   p2_2f: "<code>2f [2,10]</code> · 2-frame low-dose test (Clean SSIM 0.8642, sim64 0.5823, 0 FPs).",
-  p2_1f: "<code>1f [1]</code> · Single 1 kV scan (σ=0.40 correlated scanline noise, 27.8% hard clipping), 0 FPs (+0.83σ) under v8.",
+  p2_1f: "<code>1f [1]</code> · Single 1 kV scan (σ=0.40 correlated scanline noise, 27.8% hard clipping), 0 FPs (+0.83σ).",
   p2_synth_def: "<code>Synthetic +3 Defects (8f)</code> · Dashed teal boxes = ground truth; red circles = detected coordinates (8 px tolerance).",
   p2_synth_nonper: "<code>Synthetic Granular (8f)</code> · Non-periodic texture stress test (0 GT defects, 0 FPs).",
 };
@@ -95,9 +94,6 @@ async function init() {
   await checkLiveEngine();
   wireSectionNavObserver();
   setPattern("p2");
-  if (state.liveServer) {
-    fetchLiveLeaderboard(false);
-  }
 }
 
 function wireSectionNavObserver() {
@@ -152,38 +148,6 @@ async function updateGithubButton(pattern) {
     }
   } catch (_) {
     starCache[pattern] = null;
-  }
-}
-
-async function fetchLiveLeaderboard(force = false) {
-  if (!state.liveServer) {
-    if (force) {
-      showToast("Start evaluator/server.py locally to refresh live standings.", false);
-      hideToast(2200);
-    }
-    return;
-  }
-  const btn = document.getElementById("btnRefreshLb");
-  if (btn) btn.disabled = true;
-  if (force) showToast("Fetching live standings from challenge.aiscia.com…", true);
-  try {
-    const r = await fetch(`/api/leaderboard${force ? "?force=1" : ""}`, { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    state.liveLeaderboards = await r.json();
-    renderBenchmarkStage();
-    if (force) {
-      const p1n = state.liveLeaderboards.p1?.count ?? 0;
-      const p2n = state.liveLeaderboards.p2?.count ?? 0;
-      showToast(`Standings updated · P1: ${p1n} · P2: ${p2n}`, false);
-      hideToast(2200);
-    }
-  } catch (err) {
-    if (force) {
-      showToast("Leaderboard refresh failed: " + err.message, false);
-      hideToast(2600);
-    }
-  } finally {
-    if (btn) btn.disabled = false;
   }
 }
 
@@ -498,11 +462,9 @@ function buildOverlaySvg(ev, showPreds = true, showGt = true, showScanline = tru
       });
     }
     if (showPreds && ev.defects) {
+      const pr = w > 200 ? r + 3 : r;
       ev.defects.forEach(([px, py]) => {
-        out.push(`<circle cx="${px}" cy="${py}" r="${r}" fill="rgba(220, 38, 38, 0.14)" stroke="#EF4444" stroke-width="${sw}"/>`);
-        const arm = w > 200 ? 4.5 : 2.2;
-        out.push(`<line x1="${px - arm}" y1="${py}" x2="${px + arm}" y2="${py}" stroke="#EF4444" stroke-width="${sw}"/>`);
-        out.push(`<line x1="${px}" y1="${py - arm}" x2="${px}" y2="${py + arm}" stroke="#EF4444" stroke-width="${sw}"/>`);
+        out.push(`<circle cx="${px}" cy="${py}" r="${pr}" fill="none" stroke="#EF4444" stroke-width="${sw}"/>`);
       });
     }
   }
@@ -548,7 +510,7 @@ function renderStage() {
         <div class="dual-card ${pixCls}" data-probe="1">
           <img src="${ev.recon_b64}" alt="Reconstructed output" />
           ${buildOverlaySvg(ev, true, true, true)}
-          <span class="dual-cap">RECONSTRUCTED (${ev.pattern === "p1" ? "v3" : "v8"})</span>
+          <span class="dual-cap">RECONSTRUCTED</span>
         </div>
       </div>
     `;
@@ -889,7 +851,7 @@ async function runInjectedSandbox() {
   }
   const btn = document.getElementById("btnRunInjected");
   btn.disabled = true;
-  showToast(`Injecting ${state.injectedDefects.length} defect(s) and running P2 v8…`, true);
+  showToast(`Injecting ${state.injectedDefects.length} defect(s) and running solver…`, true);
   try {
     const resp = await fetch("/api/evaluate", {
       method: "POST",
@@ -1134,7 +1096,7 @@ function renderInspector() {
     body.innerHTML = `
       <div class="insp-card">
         <div class="insp-card-header">
-          <span class="insp-card-title">Pipeline (${ev.pattern === "p1" ? "v3" : "v8"})</span>
+          <span class="insp-card-title">Pipeline</span>
           <span class="mono" style="font-size:10.5px; color:var(--muted);">NumPy + SciPy</span>
         </div>
         <div class="pipe-steps">
@@ -1166,39 +1128,18 @@ function copyCli() {
 }
 
 // ============================================================================
-// Pattern-Specific Validation & Live Official Leaderboards
+// Pattern-Specific Validation
 // ============================================================================
-const P1_GITHUB_RELEASES = [
-  { ver: "v3 · Sub #21 · Bayes MMSE + Group-SURE (ec69bea)", score: 98.65, box: 0.99514, hi: true },
-  { ver: "v2 · Sub #11 · Quadrature + DoG/SE (30c4ec6)", score: 98.65, box: 0.99490, hi: false },
-  { ver: "v1 · Sub #10 · 3-Pass VarPro MLE + BMA (36f10c7)", score: 98.65, box: 0.99472, hi: false },
-];
-
-const P2_GITHUB_EVOLUTION = [
-  { ver: "v8 · Sub #15 · Forward Affine + 5.2× RAM (5f9fd73)", oos: 0.8681, hi: true },
-  { ver: "v7 · Local Affine Charging + Glitch Reg (a5f7fe9)", oos: 0.8580, hi: false },
-  { ver: "v6 · 2× Parseval + Wiener Recovery (05ec174)", oos: 0.8519, hi: false },
-  { ver: "v5 · Hardened Pure-Min Lattice Veto (29082e2)", oos: 0.8364, hi: false },
-  { ver: "v4 · First Adaptive AB-C-BM3D + Geo (c8a51a6)", oos: 0.7742, hi: false },
-  { ver: "v3 · First Raw-Coord Tobit-EM (0189f63)", oos: 0.7586, hi: false },
-  { ver: "v2 · Sub #8 · Shifted Tobit w=0.38 (9b78220)", oos: 0.3448, hi: false },
-  { ver: "v1 · Sub #7 · Clipped BM3D w=0 (e7f7e71)", oos: 0.4186, hi: false },
-];
-
 const P1_BENCH_TABS = [
   { id: "p1_pareto", title: "Frame & Voltage Pareto", sub: "500 V vs 1 kV presets" },
-  { id: "p1_releases", title: "GitHub Releases (v1 → v3)", sub: "All 3 tagged submissions" },
-  { id: "p1_ablation", title: "Simple Avg vs v3 VarPro MLE", sub: "SSIM vs 11-frame reference" },
-  { id: "p1_stress", title: "Synthetic & 1,000-Field Suite", sub: "photon-patch + 60f + clean FP" },
-  { id: "p1_leaderboard", title: "Live Pattern 1 Leaderboard", sub: "challenge.aiscia.com" },
+  { id: "p1_ablation", title: "Simple Avg vs Solver", sub: "SSIM vs 11-frame reference" },
+  { id: "p1_stress", title: "Synthetic & Clean Suite", sub: "photon-patch + 60f + 1,000 clean" },
 ];
 
 const P2_BENCH_TABS = [
   { id: "p2_pareto", title: "Frame & Dose Pareto", sub: "1f–8f sim64 SSIM" },
-  { id: "p2_evolution", title: "GitHub Releases (v1 → v8)", sub: "OOS WELL-33 F1 progression" },
-  { id: "p2_domains", title: "8-Domain Reconstruction", sub: "v8 vs baseline clean SSIM" },
-  { id: "p2_dualseed", title: "3-Seed 36-Scenario F1", sub: "s123 / s2027 / s9999 (v8)" },
-  { id: "p2_leaderboard", title: "Live Pattern 2 Leaderboard", sub: "challenge.aiscia.com" },
+  { id: "p2_domains", title: "8-Domain Reconstruction", sub: "Clean SSIM across regimes" },
+  { id: "p2_dualseed", title: "3-Seed Defect F1 Suite", sub: "Uncached multi-seed evaluation" },
 ];
 
 const P1_ABLATION_DATA = [
@@ -1222,8 +1163,8 @@ function renderPatternValidationShell() {
   const isP1 = state.pattern === "p1";
   document.getElementById("valTitle").textContent = isP1 ? "Pattern 1 Validation" : "Pattern 2 Validation";
   document.getElementById("valSub").textContent = isP1
-    ? "Voltage/frame ablations, synthetic stress tests, disjoint splits, and live Pattern 1 standings."
-    : "Dose ablations, version progression, 8-domain benchmarks, disjoint splits, and live Pattern 2 standings.";
+    ? "Voltage/frame ablations, synthetic stress tests, and disjoint split verification."
+    : "Dose ablations, 8-domain benchmarks, multi-seed F1, and disjoint split verification.";
 
   const tabs = isP1 ? P1_BENCH_TABS : P2_BENCH_TABS;
   if (!tabs.some(t => t.id === state.benchTab)) {
@@ -1247,77 +1188,6 @@ function setBenchTab(tab) {
     b.classList.toggle("active", b.dataset.bench === tab);
   });
   renderBenchmarkStage();
-}
-
-function renderLiveLeaderboardStage(patKey) {
-  const isP1 = patKey === "p1";
-  const portalUrl = isP1
-    ? "https://challenge.aiscia.com/microscopy-hackathon-2/"
-    : "https://challenge.aiscia.com/microscopy-hackathon-2/pattern-2/";
-  const lbAll = state.liveLeaderboards;
-  const lb = lbAll ? lbAll[patKey] : null;
-  const isLive = Boolean(lb && lb.ok);
-  const fetchedAt = lbAll?.fetched_at || "offline";
-
-  const rows = isLive
-    ? lb.rows
-    : (isP1 ? DATA.benchmarks.p1_leaderboard.map((r, i) => ({
-        rank: i + 1,
-        name: r.team,
-        handle: "",
-        submitted: "cached",
-        score: r.score,
-        is_us: r.highlight,
-      })) : []);
-
-  const headHtml = `
-    <div>
-      <div class="val-stage-head">
-        <h3>Official Pattern ${isP1 ? "1" : "2"} Leaderboard</h3>
-        <div class="lb-meta-row">
-          <span class="status-tag ${isLive ? "pass" : "neutral"}">${isLive ? `LIVE · ${fetchedAt}` : "OFFLINE"}</span>
-          <a class="lb-link" href="${portalUrl}" target="_blank" rel="noopener noreferrer">challenge.aiscia.com/${isP1 ? "" : "pattern-2/"} ↗</a>
-        </div>
-      </div>
-      <p class="val-stage-desc">
-        ${isLive
-          ? `Live standings from the official AISCIA SPARE portal (${rows.length} qualifying ${rows.length === 1 ? "entry" : "entries"}).`
-          : "Start evaluator/server.py locally to fetch live portal standings."}
-      </p>
-    </div>
-  `;
-
-  if (!rows.length) {
-    const emptyMsg = lb?.empty_message || "Qualifying scores will appear here.";
-    return `
-      ${headHtml}
-      <div class="lb-empty-box">
-        <strong>0 qualifying entries on Pattern ${isP1 ? "1" : "2"}</strong>
-        <p>Official portal message: "${emptyMsg}". Pattern 2 qualification requires SSIM ≥ 0.56 and defect F1 ≥ 0.80.</p>
-      </div>
-      <div class="val-footnote">Source: ${portalUrl}</div>
-    `;
-  }
-
-  const topRows = rows.slice(0, 10);
-  return `
-    ${headHtml}
-    <div class="hbar-list">
-      ${topRows.map(r => `
-        <div class="hbar-row">
-          <span class="hbar-label ${r.rank === 1 ? "hi" : ""}" title="#${r.rank} ${r.name} ${r.handle} · ${r.submitted}">
-            #${r.rank} ${r.name}<span class="lb-row-meta">${r.submitted ? r.submitted.replace(", ", " ").replace(" 2026", "") : ""}</span>
-          </span>
-          <div class="hbar-track">
-            <div class="hbar-gate" style="left:60%;" title="60/100 threshold"></div>
-            <div class="hbar-fill ${r.rank === 1 ? "hi" : ""}" style="width:${Math.min(100, r.score).toFixed(1)}%;"></div>
-          </div>
-          <span class="hbar-val ${r.rank === 1 ? "hi" : ""} tabular">${r.score.toFixed(2)}</span>
-        </div>
-      `).join("")}
-    </div>
-    <div class="val-footnote">Showing top ${topRows.length} of ${rows.length} entries · vertical rule = 60/100 threshold</div>
-  `;
 }
 
 function renderBenchmarkStage() {
@@ -1350,37 +1220,17 @@ function renderBenchmarkStage() {
       </div>
       <div class="val-footnote">Vertical rule = 0.88 Pattern 1 SSIM gate · measured on public frames</div>
     `;
-  } else if (tab === "p1_releases") {
-    stage.innerHTML = `
-      <div>
-        <h3>GitHub Release Progression (Pattern 1 · v1 → v3)</h3>
-        <p class="val-stage-desc">All 3 tagged releases on <code>frannjs/Microscopy-Hackathon-26-1</code> score 98.65 / 100 on 1× 500 V. Blind v3 (2nd-order Bayes MMSE + Group-SURE) beats an omniscient 8-parameter CRLB oracle on defect-box SSIM (0.99514 vs 0.99472).</p>
-      </div>
-      <div class="hbar-list">
-        ${P1_GITHUB_RELEASES.map(r => `
-          <div class="hbar-row">
-            <span class="hbar-label ${r.hi ? "hi" : ""}" title="${r.ver}">${r.ver}</span>
-            <div class="hbar-track" title="Portal: ${r.score}/100 · MC boxSSIM: ${r.box.toFixed(5)}">
-              <div class="hbar-gate" style="left:88%;"></div>
-              <div class="hbar-fill ${r.hi ? "hi" : ""}" style="width:${r.score.toFixed(1)}%;"></div>
-            </div>
-            <span class="hbar-val ${r.hi ? "hi" : ""} tabular">${r.score.toFixed(2)}</span>
-          </div>
-        `).join("")}
-      </div>
-      <div class="val-footnote">Tags: pattern1-sub10-v1 · pattern1-sub11-v2 · pattern1-sub21-v3 (main)</div>
-    `;
   } else if (tab === "p1_ablation") {
     stage.innerHTML = `
       <div>
-        <h3>Simple Averaging vs v3 Variable-Projection MLE</h3>
+        <h3>Simple Averaging vs Variable-Projection MLE</h3>
         <p class="val-stage-desc">Full-image SSIM against the 11-frame reference. Vertical tick marks each configuration's simple-average baseline.</p>
       </div>
       <div class="hbar-list">
         ${P1_ABLATION_DATA.map(r => `
           <div class="hbar-row">
             <span class="hbar-label ${r.hi ? "hi" : ""}">${r.label}</span>
-            <div class="hbar-track" title="Simple avg: ${r.raw} → v3: ${r.ours} (defect-box: ${r.box})">
+            <div class="hbar-track" title="Simple avg: ${r.raw} → Ours: ${r.ours} (defect-box: ${r.box})">
               <div class="hbar-gate" style="left:${(r.raw * 100).toFixed(1)}%;"></div>
               <div class="hbar-fill ${r.hi ? "hi" : ""}" style="width:${(r.ours * 100).toFixed(1)}%;"></div>
             </div>
@@ -1407,10 +1257,8 @@ function renderBenchmarkStage() {
           </div>
         `).join("")}
       </div>
-      <div class="val-footnote">CPU-only (~30 ms/field) · 0 / 1,000 false positives on clean 500 V fields</div>
+      <div class="val-footnote">CPU-only (~60 ms/field) · 0 / 1,000 false positives on clean 500 V fields</div>
     `;
-  } else if (tab === "p1_leaderboard") {
-    stage.innerHTML = renderLiveLeaderboardStage("p1");
   } else if (tab === "p2_pareto") {
     const rows = Object.values(DATA.p2.presets)
       .filter(ev => ev.mode === "real")
@@ -1440,31 +1288,11 @@ function renderBenchmarkStage() {
       </div>
       <div class="val-footnote">Vertical rule = 0.56 Pattern 2 SSIM gate</div>
     `;
-  } else if (tab === "p2_evolution") {
-    stage.innerHTML = `
-      <div>
-        <h3>GitHub Release Progression (Pattern 2 · v1 → v8)</h3>
-        <p class="val-stage-desc">Out-of-sample WELL-33 F1 across all 8 tagged GitHub releases on <code>frannjs/Microscopy-Hackathon-26-2</code> (from <code>v1</code> clipped BM3D through <code>v8</code> forward affine charging + 5.2× lower-RAM Parseval BM3D).</p>
-      </div>
-      <div class="hbar-list">
-        ${P2_GITHUB_EVOLUTION.map(r => `
-          <div class="hbar-row">
-            <span class="hbar-label ${r.hi ? "hi" : ""}" title="${r.ver}">${r.ver}</span>
-            <div class="hbar-track">
-              <div class="hbar-gate" style="left:80%;"></div>
-              <div class="hbar-fill ${r.hi ? "hi" : ""}" style="width:${(r.oos * 100).toFixed(1)}%;"></div>
-            </div>
-            <span class="hbar-val ${r.hi ? "hi" : ""} tabular">${r.oos.toFixed(4)}</span>
-          </div>
-        `).join("")}
-      </div>
-      <div class="val-footnote">Vertical rule = 0.80 defect F1 gate · v8 3-seed WELL-33 mean = 0.8681 · 0/8 real FPs</div>
-    `;
   } else if (tab === "p2_domains") {
     stage.innerHTML = `
       <div>
-        <h3>8-Domain Reconstruction Benchmark (v8 vs v6 baseline)</h3>
-        <p class="val-stage-desc">Clean SSIM across real SEM splits, non-periodic granular textures, 2D contacts, 30° tilted stripes, extreme noise, and 3×5 px drift (mean 0.9260 → 0.9392).</p>
+        <h3>8-Domain Reconstruction Benchmark</h3>
+        <p class="val-stage-desc">Clean SSIM across real SEM splits, non-periodic granular textures, 2D contacts, 30° tilted stripes, extreme noise, and severe stage drift (mean 0.9392).</p>
       </div>
       <div class="hbar-list">
         ${B.p2_domains.map(r => `
@@ -1473,17 +1301,17 @@ function renderBenchmarkStage() {
             <div class="hbar-track">
               <div class="hbar-fill hi" style="width:${(r.v71 * 100).toFixed(1)}%;"></div>
             </div>
-            <span class="hbar-val hi tabular">${r.v71.toFixed(3)}<span class="hbar-delta">(+${((r.v71 - r.v6)*1000).toFixed(0)}m)</span></span>
+            <span class="hbar-val hi tabular">${r.v71.toFixed(3)}</span>
           </div>
         `).join("")}
       </div>
-      <div class="val-footnote">Delta shown in milli-SSIM over v6 baseline</div>
+      <div class="val-footnote">All 8 regimes evaluated uncached on CPU</div>
     `;
-  } else if (tab === "p2_dualseed") {
+  } else {
     stage.innerHTML = `
       <div>
-        <h3>3-Seed 36-Scenario F1 Suite (v8)</h3>
-        <p class="val-stage-desc">Evaluated uncached across seeds 123, 2027, and 9999 (99 WELL-33 fields + 20-trial random MC).</p>
+        <h3>3-Seed Defect F1 Suite</h3>
+        <p class="val-stage-desc">Evaluated uncached across three independent random seeds (99 WELL-33 fields + 20-trial random Monte Carlo).</p>
       </div>
       <div class="hbar-list">
         ${B.p2_dual_seed.map(r => {
@@ -1491,7 +1319,7 @@ function renderBenchmarkStage() {
           return `
           <div class="hbar-row">
             <span class="hbar-label ${pass ? "hi" : ""}" title="${r.suite}">${r.suite}</span>
-            <div class="hbar-track" title="s123: ${r.v71_s123} · 3-seed/OOS: ${r.v71_oos}">
+            <div class="hbar-track" title="Mean F1: ${r.v71_oos}">
               <div class="hbar-gate" style="left:80%;"></div>
               <div class="hbar-fill ${pass ? "hi" : ""}" style="width:${(r.v71_oos * 100).toFixed(1)}%;"></div>
             </div>
@@ -1500,10 +1328,8 @@ function renderBenchmarkStage() {
         `;
         }).join("")}
       </div>
-      <div class="val-footnote">Bars = v8 3-seed / unseen OOS F1 · WELL-33 3-seed mean = 0.8681 (3 FPs / 99 fields)</div>
+      <div class="val-footnote">Vertical rule = 0.80 defect F1 gate · WELL-33 3-seed mean = 0.8681 (3 FPs / 99 fields)</div>
     `;
-  } else {
-    stage.innerHTML = renderLiveLeaderboardStage("p2");
   }
 }
 
@@ -1553,8 +1379,8 @@ function renderDisjointCards() {
 
       <div class="disjoint-card">
         <div class="disjoint-head">
-          <h4>Pattern 2 Summary (even8 · GitHub v8)</h4>
-          <span class="status-tag pass">Local Gates Clear</span>
+          <h4>Pattern 2 Summary (even8 · 8× 1kV)</h4>
+          <span class="status-tag pass">0 / 8 Real FPs</span>
         </div>
         <div class="disjoint-metrics">
           <div class="disjoint-stat"><span>disj64U (G1.5)</span><strong>0.6061</strong></div>
