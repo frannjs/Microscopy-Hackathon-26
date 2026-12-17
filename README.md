@@ -72,9 +72,9 @@ The official **81.13 / 100** is SPARE submission **#163** (17 Dec 2026, 14:58 ME
 ### Local Verification & Out-of-Distribution Generalization (`1× 1 kV`)
 - **All 17 real `1 kV` frames:** `0.9638` mean `E_clip` SSIM (`0.9700` on `f02`), **`62 / 68` real dark cuts** (`F1 = 0.9254`, `13 / 17` frames with `0` FP).
 - **Injected impurity stress test (`f02 + 2` impurities):** Detects all **`6 / 6`** anomalies (4 real cuts + 1 dark void `[140, 125]` + 1 bright particle `[585, 85]`) with **`0` FP** and `0.71 px` mean localization error.
-- **6 / 6 OOD Single-Frame Domains Improved:**
+- **6 / 6 OOD Single-Frame Domains Improved:** :)
 
-| OOD Synthetic Domain (`1× 1 kV`) | Raw SSIM | Ours (`1× 1 kV`) | Gain |
+| OOD Synthetic Domain (`1× 1 kV`) | Raw SSIM | Ours (`1× 1 kV`) | Gain | 
 |---|---:|---:|---:|
 | Vertical lines (`90°` rotated) | `0.151` | `0.730` | `+0.579` |
 | Via / contact hole array | `0.077` | `0.422` | `+0.345` |
