@@ -1210,12 +1210,12 @@
     /* Pattern flow: Problem -> Solution -> Result (identical for P1 and P2) */
     .phase-tag {
       display: flex; align-items: center; gap: 12px;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
-    .phase-steps { display: inline-flex; gap: 4px; }
-    .phase-steps i { width: 22px; height: 3px; border-radius: 2px; background: var(--line-mid); display: inline-block; }
+    .phase-steps { display: inline-flex; gap: 5px; }
+    .phase-steps i { width: 26px; height: 3.5px; border-radius: 2px; background: var(--line-mid); display: inline-block; }
     .phase-steps i.on { background: var(--blue); }
 
     .pb-grid { display: grid; gap: 48px; align-items: center; }
@@ -1501,9 +1501,9 @@
       <section class="slide" data-title="Pattern 1: Problem">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 1 · Problem<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
-          <h2 class="s-title">Pattern 1: find one defect in a single noisy 500 V scan</h2>
-          <p class="s-part">64 × 64 px periodic grating · one scan at the lowest dose</p>
+          <div class="phase-tag">Pattern 1 · 01 / 03<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
+          <h2 class="s-title">Pattern 1: Problem</h2>
+          <p class="s-part">Find one defect in a single noisy 500 V scan · 64 × 64 px periodic grating</p>
         </div>
 
         <div class="s-body">
@@ -1553,9 +1553,9 @@
       <section class="slide" data-title="Pattern 1: Solution">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 1 · Solution<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
-          <h2 class="s-title">Pattern 1: one method per problem</h2>
-          <p class="s-part">Pure NumPy + SciPy · ~60 ms on CPU · no training data</p>
+          <div class="phase-tag">Pattern 1 · 02 / 03<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
+          <h2 class="s-title">Pattern 1: Solution</h2>
+          <p class="s-part">One method per problem · pure NumPy + SciPy · ~60 ms on CPU · no training data</p>
         </div>
 
         <div class="s-body">
@@ -1599,9 +1599,9 @@
       <section class="slide" data-title="Pattern 1: Result">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 1 · Result<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
-          <h2 class="s-title">Pattern 1: one 500 V scan matches the multi-frame reference</h2>
-          <p class="s-part">Real <code>pattern-1</code> data · slot 1 only</p>
+          <div class="phase-tag">Pattern 1 · 03 / 03<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
+          <h2 class="s-title">Pattern 1: Result</h2>
+          <p class="s-part">One 500 V scan matches the multi-frame reference · real <code>pattern-1</code> data</p>
         </div>
 
         <div class="s-body">
@@ -1636,9 +1636,9 @@
       <section class="slide" data-title="Pattern 2: Problem">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 2 · Problem<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
-          <h2 class="s-title">Pattern 2: recover every cut from one clipped, streaky 1 kV scan</h2>
-          <p class="s-part">216 × 720 px textured CD-SEM · one scan</p>
+          <div class="phase-tag">Pattern 2 · 01 / 03<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
+          <h2 class="s-title">Pattern 2: Problem</h2>
+          <p class="s-part">Recover every cut from one clipped, streaky 1 kV scan · 216 × 720 px textured CD-SEM</p>
         </div>
 
         <div class="s-body">
@@ -1688,9 +1688,9 @@
       <section class="slide" data-title="Pattern 2: Solution">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 2 · Solution<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
-          <h2 class="s-title">Pattern 2: one method per problem</h2>
-          <p class="s-part">231k-param U-Net executed in NumPy · ~15 s on CPU</p>
+          <div class="phase-tag">Pattern 2 · 02 / 03<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
+          <h2 class="s-title">Pattern 2: Solution</h2>
+          <p class="s-part">One method per problem · 231k-param U-Net in NumPy · ~15 s on CPU</p>
         </div>
 
         <div class="s-body">
@@ -1734,9 +1734,9 @@
       <section class="slide" data-title="Pattern 2: Result">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <div class="phase-tag">Pattern 2 · Result<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
-          <h2 class="s-title">Pattern 2: one 1 kV scan, clean structure and every cut</h2>
-          <p class="s-part">Real <code>textured-public</code> frames · plus 2 injected impurities</p>
+          <div class="phase-tag">Pattern 2 · 03 / 03<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
+          <h2 class="s-title">Pattern 2: Result</h2>
+          <p class="s-part">One 1 kV scan recovers clean structure &amp; every cut · real frames + 2 injected impurities</p>
         </div>
 
         <div class="s-body">
