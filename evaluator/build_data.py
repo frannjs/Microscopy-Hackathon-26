@@ -757,7 +757,7 @@ def build_all():
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "benchmarks": benchmarks,
         "p1": {
-            "title": "Challenge 1 — Pattern 1 (pattern-1)",
+            "title": "Challenge 1: Pattern 1 (pattern-1)",
             "subtitle": "Single-Frame 500 V Variable-Projection MLE + BMA Defect Reconstruction",
             "shape": [64, 64],
             "tol_px": 4,
@@ -778,7 +778,7 @@ def build_all():
             "default_preset": "p1_1x500",
         },
         "p2": {
-            "title": "Challenge 2 — Pattern 2 (textured-public)",
+            "title": "Challenge 2: Pattern 2 (textured-public)",
             "subtitle": "v8 · Glitch-Resistant LOO + 2-Iter Tobit-EM + Parseval AB-C-BM3D + Affine Charging",
             "shape": [216, 720],
             "tol_px": 8,

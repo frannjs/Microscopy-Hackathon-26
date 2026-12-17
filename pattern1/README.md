@@ -1,4 +1,4 @@
-# Pattern 1 — Single-Frame 500 V Reconstruction & Defect Detection
+# Pattern 1: Single-Frame 500 V Reconstruction & Defect Detection
 
 Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained weights) achieving **`99.09 / 100`** using a single `500 V` frame (`slot 4`, SPARE Pattern 1 submission #121).
 
@@ -19,8 +19,8 @@ Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained
 | Split A · 3× 500 V [1, 3, 5] | 3 | `0.9144` | `0.9999` | `0.9985` | `[44, 40]` |
 | Split B · 3× 500 V [2, 4, 6] | 3 | `0.9127` | `0.9999` | `0.9984` | `[44, 40]` |
 | 1× 1 kV [1] | 1 | `0.9371` | `1.0000` | `0.9993` | `[44, 40]` |
-| `photon-patch` (seed 2026) | 1 | — | `0.9999` | `0.9991` | `[120, 76]` (`0.0 px` err) |
-| 60-field stress suite | 1–2 | — | `0.9995` | `F1 = 1.000` | `0 / 1,000` clean FPs |
+| `photon-patch` (seed 2026) | 1 | n/a | `0.9933` | `0.8503` | `[120, 76]` (`0.0 px` err) |
+| 60-field stress suite | 1–2 | n/a | `0.9995` | `F1 = 1.000` | `0 / 1,000` clean FPs |
 
 ![Pattern 1 Tradeoff Curves](figures/fig2_tradeoff_curves.png)
 
@@ -31,3 +31,5 @@ python3 pattern1/run.py --inputs /path/to/inputs.json --output prediction_p1.zip
 ```
 
 The portal archive is [`submission_pattern1.zip`](submission_pattern1.zip): `run.py` only, at the archive root. That is the 99.09 run (SPARE Pattern 1 submission #121, one 500 V frame, slot 4). The only change from the 98.65 run (submission #21, slot 1) is a compact support for the reconstructed defect: its residual is zeroed beyond 6.5 px from the detected centre (`DEFECT_SUPPORT_RADIUS` in `run.py`). Portal scores of the same code on slots 1 to 6: 98.65, 96.30, 96.76, 99.09, 94.45, 98.20.
+
+The compact support is tuned to the small real defect. On the wider `photon-patch` synthetic blob (σ = 7 × 5 px) it trims the skirt, so the SSIM there is `0.9933` (defect box `0.8503`) instead of the `0.9999` / `0.9991` the 98.65 code gave; the predicted centre is `[120, 76]` either way.

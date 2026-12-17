@@ -1,4 +1,4 @@
-# Pattern 2 — Single-Frame 1 kV Hybrid Reconstruction & Defect Detection
+# Pattern 2: Single-Frame 1 kV Hybrid Reconstruction & Defect Detection
 
 Pure `NumPy` + `SciPy` CPU solver (`run.py` + `unet_v8_weights.npz`, 865 KB, zero PyTorch/GPU runtime) using a single `1 kV` scan (`slot 2`).
 

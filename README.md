@@ -28,6 +28,15 @@ Portal scores are maintained only in Markdown (`README.md`, [`pattern1/README.md
 | **Pattern 1** | **99.09 / 100** | P1 `#121` | `1× 500 V` (slot `4`) | `0.9995` SSIM (`0.9998` slot `1`) | `[44, 40]` · `0.00 px` half-stack shift · `0 / 1,000` false alarms | ~60 ms |
 | **Pattern 2** | **81.13 / 100** | P2 `#163` | `1× 1 kV` (slot `2`) | `0.9638` mean SSIM (17 single scans) | `62 / 68` real cuts (`F1 = 0.9254`) · `4 / 4` on slot `2` | ~14–19 s |
 
+### Submission IDs and Matching Commits
+
+Each scored run is pinned to the commit that holds the exact code the portal worker ran. The `run.py` (and weights) at that commit are byte-identical to the uploaded archive.
+
+| Pattern | SPARE Submission ID | Frame Declaration | Commit With the Scored Code | Uploaded Archive |
+| --- | --- | --- | --- | --- |
+| **Pattern 1** | `#121` | 1 scan total · `500 V` slot `4` · no `1 kV` | [`5b7b5ff`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/5b7b5ffe796f61fa11ef9b75633324a51b01a7ac) | [`pattern1/submission_pattern1.zip`](pattern1/submission_pattern1.zip) (`run.py`) |
+| **Pattern 2** | `#163` | 1 scan total · `1 kV` slot `2` · no `500 V` | [`f73c062`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/f73c062f293952b873dec1fc3a45e34d740d31cf) | [`pattern2/submission_pattern2.zip`](pattern2/submission_pattern2.zip) (`run.py` + `unet_v8_weights.npz`) |
+
 ---
 
 ## Solution for Pattern 1 (`pattern1/`)
@@ -50,7 +59,7 @@ All six `500 V` slots produce nearly identical reconstructions (`0.9995`–`0.99
 | Separate Half A · 3× 500 V [1, 3, 5] | 3 | 0.9144 | 0.9999 | `[44, 40]` |
 | Separate Half B · 3× 500 V [2, 4, 6] | 3 | 0.9127 | 0.9999 | `[44, 40]` |
 | 1× 1 kV [1] (higher voltage, 1 scan) | 1 | 0.9371 | 1.0000 | `[44, 40]` |
-| Labeled synthetic check (`[120, 76]`) | 1 | — | 0.9999 | `[120, 76]` (`0.0 px` error) |
+| Labeled synthetic check (`[120, 76]`) | 1 | n/a | 0.9933 | `[120, 76]` (`0.0 px` error) |
 
 ![Pattern 1 intensity profile, frame-count scaling, and separate half-stack check](docs/pattern1_analysis.png)
 *Figure 2. Pattern 1 validation: (a) 1D intensity slice through the defect at `[44, 40]` showing our single-scan curve tracking the 11-scan reference, (b) fixed-voltage SSIM across 1 to 6 scans against the 0.88 qualifying threshold, and (c) two separate 3-scan halves (`[1, 3, 5]` vs. `[2, 4, 6]`) agreeing with `0.00 px` shift.*
@@ -97,6 +106,7 @@ Because single-frame reconstruction already reaches `0.9700` SSIM and catches al
 - **17-scan consistency:** Across all 17 real single scans, the denoiser averages `0.9638` SSIM and detects `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` scans with zero false alarms).
 - **Added-impurity stress test (Figure 1g & 4b):** Injecting an unseen dark void and bright particle onto real slot `2` yields `6 / 6` detections (`4` real cuts + `2` added impurities) with `0` false alarms and `0.71 px` mean error.
 - **Unseen synthetic layouts (Figure 4c):** Tested directly against noiseless synthetic ground truth under severe `27.8%` clipping (where raw single-scan SSIM starts at `0.07–0.17`), our single-scan solver improves all `6 / 6` unseen layouts by `+0.23` to `+0.58` SSIM.
+- **Measurement note:** The local Pattern 2 figures above (the SSIM table, `0.9638`, `62 / 68`, `13 / 17`, and the web evaluator's precomputed presets) were measured with the solver at commit [`b3f9ce2`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/b3f9ce298e92934f875260a71a9a56d450d26a4d), the version before the final contrast (`×1.42`) and cut-restore step, and they count a detection as correct within 8 px. The scored code of submission `#163` finds the same four cuts on slot `2` with no extras. Across the 17 single scans it finds `65 / 68` cuts with 9 extras at 8 px (`F1 = 0.9155`, `9 / 17` scans without false alarms) and `63 / 68` with 11 extras at the challenge's 4 px radius (`F1 = 0.8873`). Measured against its own 17-scan reconstruction, its SSIM is `0.9338`, `0.9633`, `0.9674`, and `0.9751` for 1, 2, 4, and 8 scans (`0.9592`, `0.9764`, `0.9787`, `0.9829` for `b3f9ce2` on the same metric).
 
 ![Pattern 2 residual noise, zoomed defect crops, and 6-domain OOD generalization](docs/pattern2_validation.png)
 *Figure 4. Single-scan Pattern 2 checks: (a) removed noise (`Raw − Clean`) confirming no lost chip lines, (b) `32 × 32 px` raw vs. reconstructed crops for real cuts and added impurities, and (c) single-frame SSIM gains across all 6 unseen synthetic chip layouts.*
@@ -123,7 +133,7 @@ Explore reconstructions, zoomed crops, clipping maps, 2D FFT spectra, noise resi
 
 ## Quick Start
 
-Requires Python 3.11+ (`numpy`, `scipy`, `pillow`, `matplotlib`):
+Requires Python 3.11+ (`numpy`, `scipy`, `pillow`, `matplotlib`; last checked on Python 3.11 with NumPy 2.4 and SciPy 1.17). The SEM frames are not redistributed here: sign in to the SPARE portal, download both public frame sets, and extract them as `spare-pattern-1-frames/` and `spare-pattern-2-frames/`.
 
 ```sh
 git clone https://github.com/frannjs/Microscopy-Hackathon-26.git
@@ -131,15 +141,23 @@ cd Microscopy-Hackathon-26
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Unified CLI (works on public downloads or SPARE worker manifests)
+# Unified CLI: runs directly on the public downloads and picks the declared slot
+# (Pattern 1: 500 V slot 4, Pattern 2: 1 kV slot 2). It also accepts SPARE worker manifests.
 python3 submission/run.py --inputs /path/to/spare-pattern-1-frames/inputs.json --output prediction_p1.zip
 python3 submission/run.py --inputs /path/to/spare-pattern-2-frames/inputs.json --output prediction_p2.zip
 
-# Standalone track solvers (SPARE worker manifest format)
+# Standalone track solvers: SPARE worker layout only (inputs.json with "frame_ids" and
+# frames/<setting>/<field>.npy stacks), exactly as the portal runs them.
+# For the public downloads use the unified CLI above.
 python3 pattern1/run.py --inputs /path/to/p1/inputs.json --output prediction_p1.zip
 python3 pattern2/run.py --inputs /path/to/p2/inputs.json --output prediction_p2.zip
 
-# Local web evaluator and slides
+# Local validation tables and plots. Pattern 1 takes about 20 s. Pattern 2 takes about 6 min
+# for the real-data section, then runs 120 more synthetic fields (much longer).
+python3 pattern1/evaluate.py --data-dir /path/to/spare-pattern-1-frames
+python3 pattern2/evaluate.py --data-dir /path/to/spare-pattern-2-frames
+
+# Local web evaluator and slides: needs both frame folders in the repository root (or next to it)
 python3 evaluator/server.py --port 8765
 ```
 

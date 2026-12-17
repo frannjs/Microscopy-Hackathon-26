@@ -90,7 +90,7 @@ def run_real_pattern2(data_dir: Path):
     var_ref_odd_map = odd9.var(axis=0, ddof=1) / len(odd9)
     var_ref_odd_mean = float(var_ref_odd_map.mean())
     ref17_rec, ref17_defs, ref17_info = reconstruct_and_detect({"1kv": frames})
-    print(f"  17-frame reference: lattice={ref17_info.get('lat', [])}, defs={ref17_defs} (max_z={ref17_info['max_z']:.2f})")
+    print(f"  17-frame reference: lattice={ref17_info.get('lat', [])}, defs={ref17_defs} (max_z={ref17_info.get('max_z', float('nan')):.2f})")
 
     # Simulated realistic 64-frame noisy CD-SEM reference (matching exact scanline PSD)
     diff_real = (frames[0] - frames[1]) / np.sqrt(2.0)
@@ -131,7 +131,7 @@ def run_real_pattern2(data_dir: Path):
         s64_list.append(s_64)
         recs[k] = (avg, rec, defs, s_avg, s_our, s_64, psnr)
         slot_str = f"{slots[0]}..{slots[-1]}" if len(slots) > 3 else ",".join(map(str, slots))
-        print(f"  k={k} [{slot_str:10s}] | {s_avg:7.4f} | {s_our:7.4f} | {s_17:7.4f} | {s_64:7.4f} | {psnr:6.2f} | {dt:4.2f}s | {defs} (z={info['max_z']:.2f})")
+        print(f"  k={k} [{slot_str:10s}] | {s_avg:7.4f} | {s_our:7.4f} | {s_17:7.4f} | {s_64:7.4f} | {psnr:6.2f} | {dt:4.2f}s | {defs} (z={info.get('max_z', float('nan')):.2f})")
 
     # Disjoint subset consistency checks
     r_a3, d_a3, _ = reconstruct_and_detect({"1kv": frames[[0, 2, 4]]})
@@ -145,7 +145,7 @@ def run_real_pattern2(data_dir: Path):
     for slots in ([1], [1, 2], [1, 2, 3], [1, 2, 3, 4]):
         sub = frames[[s - 1 for s in slots]]
         _, defs, info = reconstruct_and_detect({"1kv": sub})
-        print(f"  Upload candidate slots {str(slots):12s}: defs={defs} (max_z={info['max_z']:.2f})")
+        print(f"  Upload candidate slots {str(slots):12s}: defs={defs} (max_z={info.get('max_z', float('nan')):.2f})")
 
     # Generate publication figures
     FIG_DIR.mkdir(parents=True, exist_ok=True)

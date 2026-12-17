@@ -86,6 +86,13 @@ async function init() {
   await checkLiveEngine();
   wireSectionNavObserver();
   setPattern("p2");
+  // Section links from the slides page (index.html#validation) arrive before the sections have their height.
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (target) {
+    const jump = () => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: "instant" });
+    requestAnimationFrame(jump);
+    setTimeout(jump, 600); // again once the embedded images have set the layout
+  }
 }
 
 function wireSectionNavObserver() {
@@ -744,7 +751,7 @@ function updateLoupeAndHud(x, y) {
       <span>Raw → Rec: <strong>${vRaw.toFixed(3)} → ${vRec.toFixed(3)}</strong></span>
       <span>Ref: <strong>${vRef.toFixed(3)}</strong> (|e| ${errRef.toFixed(3)})</span>
     </div>
-    <span style="color:#64748B;font-size:10.5px;">${state.probeLocked ? "Locked — click elsewhere or unlock below." : "Click scan to lock loupe &amp; scanline."}</span>
+    <span style="color:#64748B;font-size:10.5px;">${state.probeLocked ? "Locked. Click elsewhere or unlock below." : "Click scan to lock loupe &amp; scanline."}</span>
   `;
 }
 
@@ -901,7 +908,7 @@ function renderInspector() {
       ? `F1 ${ev.f1_stats.f1.toFixed(2)}`
       : (ev.pattern === "p2" && zMargin != null
         ? (zMargin >= 0 ? `+${zMargin.toFixed(2)}σ margin` : `${zMargin.toFixed(2)}σ`)
-        : `${t.max_z ? t.max_z.toFixed(1) + "σ" : "—"}`);
+        : `${t.max_z ? t.max_z.toFixed(1) + "σ" : "-"}`);
 
     let defectListHtml = "";
     if (ev.defect_cards && ev.defect_cards.length) {
@@ -1483,7 +1490,8 @@ function toggleCurrentBurstSlot() {
 
 function togglePlay() {
   if (state.playTimer) { stopPlay(); return; }
-  document.getElementById("playBtn").textContent = "❚❚ Pause";
+  document.getElementById("playBtn").innerHTML =
+    '<svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><rect x="0" y="0.5" width="3" height="10" rx="0.9"/><rect x="6" y="0.5" width="3" height="10" rx="0.9"/></svg>Pause';
   state.playTimer = setInterval(() => {
     jumpFrame((state.burstIdx + 1) % state.burstFrames.length);
   }, 420);

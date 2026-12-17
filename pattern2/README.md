@@ -1,4 +1,4 @@
-# Pattern 2 — single-frame hybrid solver
+# Pattern 2: single-frame hybrid solver
 
 Pure `NumPy` + `SciPy` CPU solver (`run.py` + `unet_v8_weights.npz`, 865 KB). No PyTorch or GPU at runtime.
 

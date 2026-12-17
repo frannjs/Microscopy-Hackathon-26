@@ -1,4 +1,4 @@
-# Pattern 1 — Single-Frame 500 V Reconstruction & Defect Detection
+# Pattern 1: Single-Frame 500 V Reconstruction & Defect Detection
 
 Pure `NumPy` + `SciPy` CPU solver (~60 ms per field, zero neural weights) using a single `500 V` scan (`slot 4`).
 
@@ -17,7 +17,7 @@ Pure `NumPy` + `SciPy` CPU solver (~60 ms per field, zero neural weights) using 
 | Separate Half A · 3× 500 V [1, 3, 5] | 3 | 0.9144 | 0.9999 | `[44, 40]` |
 | Separate Half B · 3× 500 V [2, 4, 6] | 3 | 0.9127 | 0.9999 | `[44, 40]` |
 | 1× 1 kV [1] | 1 | 0.9371 | 1.0000 | `[44, 40]` |
-| Synthetic check (`[120, 76]`) | 1 | — | 0.9999 | `[120, 76]` (`0.0 px` error) |
+| Synthetic check (`[120, 76]`) | 1 | n/a | 0.9933 | `[120, 76]` (`0.0 px` error) |
 
 ## Usage
 

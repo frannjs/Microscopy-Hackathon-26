@@ -41,7 +41,7 @@ Because the two challenge patterns behave differently, we built two lightweight 
 
 ### Notes & Limitations
 - One `500 V` scan matches a `1 kV` scan (`0.9998` vs `1.0000` SSIM) at half the voltage, and splitting the 6 scans into two separate halves gives the exact same defect location (`0.00 px` shift).
-- On the labeled synthetic check (known center `[120, 76]`), the solver predicts `[120, 76]` (`0.0 px` error, `0.9999` SSIM) with `0 / 1,000` false alarms on defect-free images. All coordinates are zero-based `[x, y]` pairs.
+- On the labeled synthetic check (known center `[120, 76]`), the solver predicts `[120, 76]` (`0.0 px` error, `0.9933` SSIM) with `0 / 1,000` false alarms on defect-free images. All coordinates are zero-based `[x, y]` pairs.
 - Using one scan avoids stage drift between frames (multiple frames align automatically [7]). Because the method relies on straight repeating lines, curved layouts or very faint defects need more scans.
 
 ---
@@ -75,6 +75,10 @@ Because the two challenge patterns behave differently, we built two lightweight 
   # Outputs submission.json (defect [x, y] coordinates) + float32 .npy reconstructions
   git clone https://github.com/frannjs/Microscopy-Hackathon-26.git
   cd Microscopy-Hackathon-26 && pip install -r requirements.txt
+  # Public downloads: the unified CLI picks the declared slot (P1: 500 V slot 4, P2: 1 kV slot 2)
+  python3 submission/run.py --inputs spare-pattern-1-frames/inputs.json --output p1.zip
+  python3 submission/run.py --inputs spare-pattern-2-frames/inputs.json --output p2.zip
+  # SPARE worker layout (inputs.json with "frame_ids"): the standalone solvers run as uploaded
   python3 pattern1/run.py --inputs p1/inputs.json --output p1.zip
   python3 pattern2/run.py --inputs p2/inputs.json --output p2.zip
   ```

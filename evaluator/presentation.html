@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AISCIA / SPARE — 3-Min Presentation (@francoistan)</title>
+  <title>AISCIA / SPARE Presentation (@francoistan)</title>
   <link rel="icon" type="image/png" href="assets/aiscia-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
     :root {
@@ -57,49 +57,121 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Presenter Bar */
+    /* Presenter Bar: same shell as the evaluator top bar (styles.css .topbar) */
     .bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 46px;
+      height: 53px;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E2E8F0;
       z-index: 50;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .bar-inner {
+      max-width: 1380px;
+      height: 52px;
+      margin: 0 auto;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
-      gap: 12px;
+      gap: 16px;
     }
 
     .bar-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 12.5px;
-      color: var(--sec);
+      flex-shrink: 0;
+      text-decoration: none;
     }
 
-    .bar-left strong {
-      color: var(--ink);
+    .bar-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+    .bar-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #64748B;
+      border-left: 1px solid #E2E8F0;
+      padding-left: 10px;
+    }
+
+    .bar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bar-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748B;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: color 130ms ease, background 130ms ease;
+    }
+
+    .bar-nav a:hover {
+      color: #0F172A;
+      background: #F8FAFC;
+    }
+
+    .bar-nav a.active {
+      color: #0F172A;
+      background: #EEF2F7;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
 
     .bar-right {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .bar-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--line);
-      margin: 0 4px;
+    .bar-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 130ms ease, background 130ms ease;
+    }
+
+    .bar-gh:hover {
+      border-color: #0F172A;
+      background: #F8FAFC;
+    }
+
+    @media (max-width: 1080px) {
+      .bar-nav,
+      .bar-spec {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bar-gh span,
+      .bar-right > .ctrl-btn:first-child {
+        display: none;
+      }
     }
 
     .nav-seg {
@@ -129,7 +201,7 @@
       border-radius: 6px;
       background: transparent;
       color: var(--sec);
-      font-family: var(--font-sans);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -185,7 +257,7 @@
 
     .progress {
       position: fixed;
-      top: 46px;
+      top: 53px;
       left: 0;
       right: 0;
       height: 2px;
@@ -202,7 +274,7 @@
     /* Fixed Canonical 1280x720 Scaled Stage */
     .stage {
       position: fixed;
-      inset: 46px 0 0 0;
+      inset: 53px 0 0 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -530,7 +602,7 @@
       text-decoration: underline;
     }
 
-    /* Closing Summary Strip (Slide 10 — White Swiss Takeaway Slide) */
+    /* Closing Summary Strip (Slide 10: White Swiss Takeaway Slide) */
     .sum-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -963,7 +1035,7 @@
       letter-spacing: -0.01em;
     }
 
-    /* Team Slide (Slide 2 — Pure minimal: Photo, Name, Email, LinkedIn) */
+    /* Team Slide (Slide 2: Pure minimal: Photo, Name, Email, LinkedIn) */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1138,7 +1210,7 @@
     /* Grid Overview Modal */
     .overview {
       position: fixed;
-      inset: 46px 0 0 0;
+      inset: 53px 0 0 0;
       background: rgba(233, 237, 242, 0.97);
       z-index: 45;
       padding: 24px 32px;
@@ -1410,23 +1482,35 @@
 <body>
 
   <header class="bar">
-    <div class="bar-left">
-      <strong>AISCIA / SPARE</strong>
-      <span>Project Presentation · Team @francoistan</span>
-    </div>
-    <div class="bar-right">
-      <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
-      <div class="nav-seg" aria-label="Slide navigation">
-        <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)" aria-label="Previous slide">←</button>
-        <span class="counter tabular" id="counter">01 / 10</span>
-        <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)" aria-label="Next slide">→</button>
-      </div>
-      <span class="bar-sep" aria-hidden="true"></span>
-      <a class="ctrl-btn outline" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 13h10"/></svg>
-        Export PDF
+    <div class="bar-inner">
+      <a class="bar-left" href="index.html" aria-label="Low-Dose SEM Evaluator">
+        <img class="bar-logo" src="assets/aiscia-logo.png" alt="AISCIA" />
+        <span class="bar-spec">Slides · 10</span>
       </a>
-      <a class="ctrl-btn primary" href="index.html">Evaluator</a>
+
+      <nav class="bar-nav" aria-label="Sections">
+        <a href="index.html#workbench">Workbench</a>
+        <a href="index.html#validation">Validation</a>
+        <a href="index.html#burst">Raw Burst</a>
+        <a href="presentation.html" class="active" aria-current="page">Slides</a>
+      </nav>
+
+      <div class="bar-right">
+        <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
+        <div class="nav-seg" aria-label="Slide navigation">
+          <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)" aria-label="Previous slide">←</button>
+          <span class="counter tabular" id="counter">01 / 10</span>
+          <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)" aria-label="Next slide">→</button>
+        </div>
+        <a class="ctrl-btn outline" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 13h10"/></svg>
+          Export PDF
+        </a>
+        <a class="bar-gh" href="https://github.com/frannjs/Microscopy-Hackathon-26" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>Star on GitHub</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -1934,7 +2018,7 @@
       const scaler = document.getElementById("scaler");
       if (!scaler) return;
       const availW = window.innerWidth - 36;
-      const availH = window.innerHeight - 66;
+      const availH = window.innerHeight - 73;
       const s = Math.min(availW / 1280, availH / 720, 1.15);
       scaler.style.transform = `scale(${Math.max(0.25, s).toFixed(4)})`;
     }
