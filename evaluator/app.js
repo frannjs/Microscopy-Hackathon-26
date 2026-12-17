@@ -144,7 +144,7 @@ async function updateGithubButton(pattern) {
 }
 
 async function checkLiveEngine() {
-  if (location.protocol === "file:") {
+  if (location.protocol === "file:" || location.hostname.endsWith(".github.io")) {
     state.liveServer = false;
     updateLiveComposerUI();
     return;

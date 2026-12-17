@@ -2,6 +2,8 @@
 
 **Microscopy Hackathon 2026** · Franco Stratta & Kunhe Zhong (`@francoistan`)
 
+**Live Interactive Evaluator:** https://frannjs.github.io/Microscopy-Hackathon-26/ · **Slides:** https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html
+
 Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch/GPU runtime dependencies) for low-dose Scanning Electron Microscopy reconstruction and defect detection across **Pattern 1** (classical variable-projection MLE + 2nd-order Bayes MMSE) and **Pattern 2** (hybrid 231k-parameter NumPy U-Net + self-supervised charging-invariant non-local filtering), paired with an interactive local optical evaluator and presentation.
 
 ---
