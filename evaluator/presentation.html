@@ -1416,13 +1416,13 @@
               <div class="sem-well">
                 <div class="sem-inner pano"><img id="s1P2Raw" alt="P2 raw" /></div>
               </div>
-              <div class="sem-label">Raw 1f [slot 2]<span>27.8% clipped</span></div>
+              <div class="sem-label">Raw 1× 1 kV<span>27.8% clipped</span></div>
             </div>
             <div class="sem-frame">
               <div class="sem-well">
                 <div class="sem-inner pano" id="s1P2RecWrap"><img id="s1P2Rec" alt="P2 recon" /></div>
               </div>
-              <div class="sem-label">Ours · 1f Hybrid<span>E_clip 0.970 · 4/4 cuts</span></div>
+              <div class="sem-label">Ours · 1× 1 kV<span>SSIM 0.96 · 4/4 cuts</span></div>
             </div>
           </div>
         </div>
@@ -1497,7 +1497,7 @@
             <div class="pb-visual">
               <div class="sem-frame">
                 <div class="sem-well"><div class="sem-inner sq-xl pixelated"><img id="p1ProbRaw" alt="Raw 1× 500 V scan" /></div></div>
-                <div class="sem-label">Raw 1× 500 V scan<span>SSIM 0.77</span></div>
+                <div class="sem-label">Raw 1× 500 V scan<span>SSIM 0.773</span></div>
               </div>
             </div>
             <div class="pb-list">
@@ -1598,14 +1598,14 @@
                 <div class="sem-label">Ours · 1× 500 V<span>defect [44, 40]</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well"><div class="sem-inner sq-res pixelated"><img id="p1ResRef" alt="Multi-frame reference" /></div></div>
-                <div class="sem-label">Multi-frame reference<span>more dose</span></div>
+                <div class="sem-well"><div class="sem-inner sq-res pixelated"><img id="p1ResRef" alt="5× 1 kV reference" /></div></div>
+                <div class="sem-label">5× 1 kV reference<span>5 frames · 2× voltage</span></div>
               </div>
             </div>
             <div class="res-stats">
-              <div class="res-stat"><div class="v">0.9998</div><div class="l">SSIM vs. reference from a single scan</div></div>
+              <div class="res-stat"><div class="v">0.9998</div><div class="l">SSIM vs. 11-frame reference (1 scan)</div></div>
               <div class="res-stat"><div class="v">0 / 1,000</div><div class="l">False alarms on defect-free scans</div></div>
-              <div class="res-stat"><div class="v">~60 ms</div><div class="l">CPU runtime · 0.00 px split shift</div></div>
+              <div class="res-stat"><div class="v">~60 ms</div><div class="l">CPU runtime · no training data</div></div>
             </div>
           </div>
         </div>
@@ -1696,7 +1696,7 @@
               <div class="sol-arrow">→</div>
               <div class="sol-method"><strong>Non-local filtering (CI-VMF + BM3D)</strong><span>Removes charging, averages repeated structures across the chip.</span></div>
               <div class="sol-arrow">→</div>
-              <div class="sol-vis"><div class="vis-cell pano-cell"><div class="sem-well"><div class="sem-inner pano"><img id="p2SolDiff" alt="Removed noise · no structure leaks" /></div></div><div class="vis-cap">Removed noise · no structure leaks</div></div></div>
+              <div class="sol-vis"><div class="vis-cell pano-cell"><div class="sem-well"><div class="sem-inner pano"><img id="p2SolDiff" alt="Removed noise residual" /></div></div><div class="vis-cap">Removed noise residual</div></div></div>
             </div>
             <div class="sol-row">
               <div class="sol-prob"><div class="pb-num sm">3</div><p>Texture mimics defects</p></div>
@@ -1821,8 +1821,6 @@
               </tr>
             </tbody>
           </table>
-
-          <div class="sr-note">Pure NumPy + SciPy on CPU (zero PyTorch / GPU) · Open-source code &amp; evaluator: <code>frannjs/Microscopy-Hackathon-26</code></div>
         </div>
 
         <div class="s-foot">
