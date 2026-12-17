@@ -192,6 +192,12 @@ Microscopy-Hackathon-26/
 
 ---
 
+## License
+
+The code is released under the [MIT License](LICENSE). The SPARE SEM frames shown in the evaluator and the AISCIA logos belong to their respective owners and are not covered by it.
+
+---
+
 ## Authors
 
 - **Franco Stratta** · [franco.stratta@tum.de](mailto:franco.stratta@tum.de) · [LinkedIn](https://www.linkedin.com/in/francostratta/)
