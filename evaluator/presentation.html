@@ -1012,28 +1012,28 @@
         </div>
       </section>
 
-      <!-- SLIDE 08: PATTERN 2 — REAL SINGLE-FRAME DETECTION & 17-FRAME VALIDATION -->
-      <section class="slide" data-title="Pattern 2: Real 1f detection & validation">
+      <!-- SLIDE 08: PATTERN 2 — REAL SINGLE-FRAME DETECTION & IMPURITY STRESS TEST -->
+      <section class="slide" data-title="Pattern 2: Real 1f & impurity detection">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
-          <h2 class="s-title">Pattern 2: 4/4 real dark cuts from 1 scan &amp; 0.925 F1 across all 17</h2>
-          <p class="s-part">100% real <code>textured-public</code> frames · Single-frame reconstruction, noise separation, and multi-frame scaling</p>
+          <h2 class="s-title">Pattern 2: real cuts &amp; injected impurities detected from 1 scan</h2>
+          <p class="s-part">Real <code>textured-public</code> single frame + injected dark void &amp; bright particle impurity stress test (<code>0</code> FPs)</p>
         </div>
 
         <div class="s-body">
           <div class="grid-2">
             <div class="sem-frame">
               <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6F02Wrap"><img id="s6F02" alt="P2 real f02" /></div></div>
-              <div class="sem-label">Single-frame 1× 1 kV [slot 2]<span>E_clip 0.9700 · 4/4 cuts · 0 FP</span></div>
+              <div class="sem-label">Real single frame 1× 1 kV [slot 2]<span>E_clip 0.9700 · 4/4 cuts · 0 FP</span></div>
             </div>
             <div class="sem-frame">
               <div class="sem-well" style="padding:5px;"><div class="sem-inner pano"><img id="s6Diff" alt="P2 residual" /></div></div>
               <div class="sem-label">Removed scanline noise (f02)<span>Raw 1f − Clean (zero structure leak)</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6F09Wrap"><img id="s6F09" alt="P2 real f09" /></div></div>
-              <div class="sem-label">Burst midpoint 1× 1 kV [slot 9]<span>E_clip 0.9626 · 3/4 cuts · 0 FP</span></div>
+              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6ImpWrap"><img id="s6Imp" alt="P2 f02 + 2 impurities" /></div></div>
+              <div class="sem-label">Real 1f + 2 injected impurities (teal GT)<span>6/6 detected (4 cuts + 2 imp) · 0 FP</span></div>
             </div>
             <div class="sem-frame">
               <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6K2Wrap"><img id="s6K2" alt="P2 real 2f" /></div></div>
@@ -1043,32 +1043,32 @@
 
           <div class="crop-strip">
             <div class="crop-intro">
-              <strong>4/4 Real Cuts from 1 Scan</strong>
-              All 17 real single frames: <code>0.9638</code> mean <code>E_clip</code> SSIM, <code>62/68</code> cuts (<code>F1 = 0.9254</code>), <code>13/17</code> frames <code>0 FP</code>.
+              <strong>Real Cuts + Impurities (1f)</strong>
+              All 17 real frames: <code>0.9638</code> mean SSIM, <code>62/68</code> cuts (<code>F1 = 0.9254</code>), plus <code>2/2</code> injected impurities hit (<code>1.4–2.8 px</code>).
             </div>
             <div class="crop-card">
-              <div class="crop-card-head"><strong>Cut 1</strong><span id="s6C0Coord">[217, 57]</span></div>
+              <div class="crop-card-head"><strong>Real Cut 1</strong><span>[217, 57]</span></div>
               <div class="crop-trio">
                 <div class="crop-cell"><canvas id="s6C0Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
                 <div class="crop-cell"><canvas id="s6C0Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
               </div>
             </div>
             <div class="crop-card">
-              <div class="crop-card-head"><strong>Cut 2</strong><span id="s6C1Coord">[217, 204]</span></div>
+              <div class="crop-card-head"><strong>Real Cut 4</strong><span>[286, 155]</span></div>
               <div class="crop-trio">
                 <div class="crop-cell"><canvas id="s6C1Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
                 <div class="crop-cell"><canvas id="s6C1Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
               </div>
             </div>
             <div class="crop-card">
-              <div class="crop-card-head"><strong>Cut 3</strong><span id="s6C2Coord">[285, 8]</span></div>
+              <div class="crop-card-head"><strong>Dark Void (Imp)</strong><span>[139, 126]</span></div>
               <div class="crop-trio">
                 <div class="crop-cell"><canvas id="s6C2Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
                 <div class="crop-cell"><canvas id="s6C2Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
               </div>
             </div>
             <div class="crop-card">
-              <div class="crop-card-head"><strong>Cut 4</strong><span id="s6C3Coord">[286, 155]</span></div>
+              <div class="crop-card-head"><strong>Bright Particle</strong><span>[583, 87]</span></div>
               <div class="crop-trio">
                 <div class="crop-cell"><canvas id="s6C3Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
                 <div class="crop-cell"><canvas id="s6C3Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
@@ -1459,7 +1459,7 @@
       const p1A = D.p1.presets.p1_3x500_a;
       const p1B = D.p1.presets.p1_3x500_b;
       const p21f = D.p2.presets.p2_1f;
-      const p2F09 = D.p2.presets.p2_1f_f09 || p21f;
+      const p2Imp = D.p2.presets.p2_synth_imp || p21f;
       const p22f = D.p2.presets.p2_2f || p21f;
       const p24f = D.p2.presets.p2_4f_spaced || p21f;
       const p28f = D.p2.presets.p2_8f_even || p21f;
@@ -1503,12 +1503,12 @@
       document.getElementById("s5Rec4fWrap").insertAdjacentHTML("beforeend", svgOverlay(p24f, true, false));
       renderS5OodBars();
 
-      // Slide 8 P2 Real Single-Frame Detection & Validation
+      // Slide 8 P2 Real Single-Frame Detection & Impurity Stress Test
       document.getElementById("s6F02").src = p21f.recon_b64;
       document.getElementById("s6F02Wrap").insertAdjacentHTML("beforeend", svgOverlay(p21f, true, false));
       document.getElementById("s6Diff").src = p21f.diff_b64;
-      document.getElementById("s6F09").src = p2F09.recon_b64;
-      document.getElementById("s6F09Wrap").insertAdjacentHTML("beforeend", svgOverlay(p2F09, true, false));
+      document.getElementById("s6Imp").src = p2Imp.recon_b64;
+      document.getElementById("s6ImpWrap").insertAdjacentHTML("beforeend", svgOverlay(p2Imp, true, true));
       document.getElementById("s6K2").src = p22f.recon_b64;
       document.getElementById("s6K2Wrap").insertAdjacentHTML("beforeend", svgOverlay(p22f, true, false));
 
@@ -1518,25 +1518,28 @@
       document.getElementById("s7Fft").src = p28f.fft_recon_b64;
 
       // Pixel-exact zooms & 1D profile
-      const [bP1Raw, bP1Rec, bP1Ref, bP2Raw, bP2Rec] = await Promise.all([
+      const [bP1Raw, bP1Rec, bP1Ref, bP2Raw, bP2Rec, bImpRaw, bImpRec] = await Promise.all([
         loadImg(p1.raw_mean_b64),
         loadImg(p1.recon_b64),
         loadImg(p1.ref_b64),
         loadImg(p21f.raw_mean_b64),
         loadImg(p21f.recon_b64),
+        loadImg(p2Imp.raw_mean_b64),
+        loadImg(p2Imp.recon_b64),
       ]);
       renderS2Profile(bP1Raw, bP1Rec, bP1Ref, 40);
       drawCrop("s3ZoomRaw", bP1Raw, 44, 40, 20, false);
       drawCrop("s3ZoomRec", bP1Rec, 44, 40, 20, true);
       drawCrop("s3ZoomRef", bP1Ref, 44, 40, 20, true);
 
-      const cuts = (p21f.defects && p21f.defects.length) ? p21f.defects : [[217, 57], [217, 204], [285, 8], [286, 155]];
-      cuts.slice(0, 4).forEach(([cx, cy], idx) => {
-        drawCrop(`s6C${idx}Raw`, bP2Raw, cx, cy, 32, false);
-        drawCrop(`s6C${idx}Rec`, bP2Rec, cx, cy, 32, false);
-        const el = document.getElementById(`s6C${idx}Coord`);
-        if (el) el.textContent = `[${cx}, ${cy}]`;
-      });
+      drawCrop("s6C0Raw", bP2Raw, 217, 57, 32, false);
+      drawCrop("s6C0Rec", bP2Rec, 217, 57, 32, false);
+      drawCrop("s6C1Raw", bP2Raw, 286, 155, 32, false);
+      drawCrop("s6C1Rec", bP2Rec, 286, 155, 32, false);
+      drawCrop("s6C2Raw", bImpRaw, 139, 126, 32, false);
+      drawCrop("s6C2Rec", bImpRec, 139, 126, 32, false);
+      drawCrop("s6C3Raw", bImpRaw, 583, 87, 32, false);
+      drawCrop("s6C3Rec", bImpRec, 583, 87, 32, false);
     }
 
     fitStage();

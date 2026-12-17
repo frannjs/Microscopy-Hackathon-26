@@ -57,6 +57,7 @@ const CAPTIONS = {
   p2_2f: "<code>2× 1kV [1, 10]</code> · 2-frame hybrid reconstruction (E_clip SSIM 0.9789, 4/4 cuts, 0 FPs).",
   p2_4f_spaced: "<code>4× 1kV [2, 6, 11, 15]</code> · 4-frame hybrid reconstruction (E_clip SSIM 0.9834, 4/4 cuts, 0 FPs).",
   p2_8f_even: "<code>8× 1kV even8 [2,4..16]</code> · 8-frame hybrid reconstruction across full burst.",
+  p2_synth_imp: "<code>1× 1kV [slot 2] + 2 Impurities</code> · Real single scan with injected dark void [140, 125] &amp; bright particle [585, 85] (teal GT boxes); detects all 6/6 anomalies (4 real cuts + 2 impurities, 0 FPs).",
 };
 
 const SHORT_LABELS = {
@@ -73,6 +74,7 @@ const SHORT_LABELS = {
   p2_2f: "2× 1kV [1, 10]",
   p2_4f_spaced: "4× 1kV spaced",
   p2_8f_even: "8× 1kV even8",
+  p2_synth_imp: "1× 1kV + 2 impurities",
 };
 
 async function init() {
