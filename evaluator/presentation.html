@@ -406,6 +406,44 @@
 
     .takeaway { font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
 
+    /* Team Slide (Slide 2) */
+    .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .team-card {
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--blue);
+      padding: 24px 26px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .team-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .team-name { margin: 0; font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .team-affil { font-size: 14px; color: var(--sec); }
+    .team-email {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .team-email:hover { text-decoration: underline; }
+    .team-li { font-size: 12px; color: var(--muted); text-decoration: none; font-family: var(--font-mono); }
+    .team-li:hover { color: var(--blue); text-decoration: underline; }
+    .team-qr {
+      width: 108px;
+      height: 108px;
+      padding: 6px;
+      border: 1px solid var(--line-mid);
+      border-radius: 6px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: block;
+    }
+    .team-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+
     /* Grid Overview Modal */
     .overview {
       position: fixed;
@@ -464,7 +502,7 @@
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
       <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
-      <span class="counter tabular" id="counter">01 / 08</span>
+      <span class="counter tabular" id="counter">01 / 09</span>
       <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
       <button class="ctrl-btn" onclick="window.print()">Export PDF</button>
       <a class="ctrl-btn primary" href="index.html">Evaluator</a>
@@ -525,7 +563,67 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-            <span>1 / 8</span>
+            <span>1 / 9</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: ABOUT US -->
+      <section class="slide" data-title="About us · Team @francoistan">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+
+        <div class="s-head">
+          <h2 class="s-title">About us — Team <code>@francoistan</code></h2>
+          <p class="s-part">Technical University of Munich (TUM) · Microscopy Hackathon 2026</p>
+        </div>
+
+        <div class="s-body" style="gap: 28px;">
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-info">
+                <h3 class="team-name">Franco Stratta</h3>
+                <div class="team-affil">Technical University of Munich (TUM)</div>
+                <a class="team-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
+                <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
+              </div>
+              <a class="team-qr" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
+                <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
+              </a>
+            </div>
+
+            <div class="team-card">
+              <div class="team-info">
+                <h3 class="team-name">Kunhe Zhong</h3>
+                <div class="team-affil">Technical University of Munich (TUM)</div>
+                <a class="team-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
+                <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
+              </div>
+              <a class="team-qr" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
+                <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
+              </a>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-val">98.65 / 100</div>
+              <div class="stat-lbl">Best team on the Pattern 1 leaderboard using a single 500 V scan</div>
+            </div>
+            <div>
+              <div class="stat-val">100% Classical</div>
+              <div class="stat-lbl">Pure NumPy + SciPy physics-informed solvers — CPU-only, zero neural weights</div>
+            </div>
+            <div>
+              <div class="stat-val">Open Source</div>
+              <div class="stat-lbl">Both solvers &amp; interactive local SEM evaluator published on GitHub</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Team @francoistan</span>
+            <span>2 / 9</span>
           </div>
         </div>
       </section>
@@ -590,7 +688,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>2 / 8</span>
+            <span>3 / 9</span>
           </div>
         </div>
       </section>
@@ -674,7 +772,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>3 / 8</span>
+            <span>4 / 9</span>
           </div>
         </div>
       </section>
@@ -739,7 +837,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2 Forensics</span>
-            <span>4 / 8</span>
+            <span>5 / 9</span>
           </div>
         </div>
       </section>
@@ -810,7 +908,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>5 / 8</span>
+            <span>6 / 9</span>
           </div>
         </div>
       </section>
@@ -879,7 +977,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>6 / 8</span>
+            <span>7 / 9</span>
           </div>
         </div>
       </section>
@@ -932,7 +1030,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Open Tooling</span>
-            <span>7 / 8</span>
+            <span>8 / 9</span>
           </div>
         </div>
       </section>
@@ -971,7 +1069,7 @@
 
         <div class="s-run">
           <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-          <span>8 / 8</span>
+          <span>9 / 9</span>
         </div>
       </section>
 
