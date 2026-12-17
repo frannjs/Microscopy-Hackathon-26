@@ -11,7 +11,7 @@ Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch/GPU runtime dependencies) for l
 | Track | Acquisition | Approach | Reconstruction | Defect Detection | Runtime |
 |---|---|---|---|---|---|
 | **Pattern 1** | `1× 500 V` (slot 1) | Classical VarPro MLE + Group-SURE + 2nd-Order Bayes MMSE | `0.9998` SSIM vs 11f ref (`98.65 / 100`) | `[44, 40]` · `0.00 px` disjoint shift · `0 / 1,000` clean FPs | `~60 ms` CPU |
-| **Pattern 2** | `1× 1 kV` (single scan) | Hybrid 231k-param NumPy U-Net (`CI-VMF-UNet`) + `CI-BM3D` + Analytical `AB-C-BM3D` | `0.9638` mean `E_clip` SSIM across all 17 frames (`0.9701` best) | `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` frames `0` FP) | `~14–19 s` CPU |
+| **Pattern 2** | `1× 1 kV` (single scan) | Hybrid 231k-param NumPy U-Net (`CI-VMF-UNet`) + `CI-BM3D` + Analytical `AB-C-BM3D` | `77.98 / 100` (`0.9638` mean `E_clip` SSIM) | `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` frames `0` FP) | `~14–19 s` CPU |
 
 ---
 
@@ -32,7 +32,6 @@ Microscopy-Hackathon-26/
 ├── evaluator/
 │   ├── index.html            # Interactive optical SEM workbench
 │   ├── presentation.html     # 11-slide project presentation
-│   ├── speaker_notes.pdf     # 2-minute video speaker notes
 │   ├── server.py             # Local Python server for live run.py execution
 │   ├── build_data.py         # Precomputes static assets/manifest.js
 │   └── assets/               # Precomputed manifest, logos & portraits
