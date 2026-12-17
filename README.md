@@ -20,7 +20,7 @@ Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch or GPU runtime dependencies) fo
 | Track | Acquisition | Method | Official Score | Local Reconstruction | Defect Detection | CPU Runtime |
 |---|---|---|---:|---|---|---:|
 | **Pattern 1** | `1× 500 V` (slot 1, `64×64`) | Classical VarPro Harmonic MLE + Group-SURE + 2nd-Order Bayes MMSE | **98.65 / 100** | `0.9998` SSIM vs. 11f ref | `[44, 40]` · `0.00 px` disjoint shift · `0 / 1,000` clean FPs | `~60 ms` |
-| **Pattern 2** | `1× 1 kV` (single scan, `216×720`) | Hybrid 231k-param NumPy U-Net (`865 KB`) + Self-Supervised `CI-VMF-UNet` + `CI-BM3D` + Analytical `AB-C-BM3D` + Pre-Whitened Gate | **77.98 / 100** | `0.9638` mean `E_clip` SSIM (17 frames) | `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` frames `0` FP) · `6 / 6` OOD domains | `~14–19 s` |
+| **Pattern 2** | `1× 1 kV` slot 2 (`216×720`) | `FreqSEMUNetV8` + `CI-VMF` + `CI-BM3D` + pre-whitened gate, then contrast ×1.42 and cut restore | **81.13 / 100** | `0.9638` mean `E_clip` SSIM on the denoiser (17 frames) | `62 / 68` real cuts on the denoiser (`F1 = 0.9254`) · portal frame 2 keeps 4/4 | `~14–19 s` |
 
 ---
 
@@ -63,6 +63,10 @@ Forensic telemetry on the 17 real `1 kV` `textured-public` frames (`216 × 720 p
 2. **Self-Supervised `CI-VMF-UNet`** — Estimates 2D noise ACF online, strips low-frequency charging, and fuses uncorrelated full-chip structural twins via Kish `M_eff` weighting without diluting real defects.
 3. **RF-Blind `CI-BM3D` + Analytical `AB-C-BM3D`** — Suppresses residual CNN ripples with receptive-field-blind 3D-DCT (`dist ≥ 44 px`), fused `60 / 40` with analytical correlated-noise BM3D.
 4. **2D-PSD Pre-Whitened Raw-Evidence Gate** — Verifies candidate defects directly against the raw `1 kV` scan via pre-whitened matched filtering.
+5. **Contrast restore (×1.42)** — The posterior mean under-scales line contrast. Gain is applied about the image mean after reconstruction and before detection.
+6. **Defect-shape restore** — A gaussian pull toward black (radius 16, strength 1) around each confirmed cut, only where the raw scan is actually dark (`≤ 0.04`).
+
+The official **81.13 / 100** is SPARE submission **#163** (17 Dec 2026, 14:58 MEZ): one 1 kV frame, slot 2, model `FreqSEMUNetV8`. The local SSIM and 17-frame cut counts below are the denoiser checks from before that contrast and shape calibration.
 
 ### Local Verification & Out-of-Distribution Generalization (`1× 1 kV`)
 - **All 17 real `1 kV` frames:** `0.9638` mean `E_clip` SSIM (`0.9700` on `f02`), **`62 / 68` real dark cuts** (`F1 = 0.9254`, `13 / 17` frames with `0` FP).

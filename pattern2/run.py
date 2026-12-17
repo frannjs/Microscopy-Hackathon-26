@@ -53,17 +53,37 @@ from numpy.lib.stride_tricks import sliding_window_view
 from scipy.fft import dct
 from scipy.ndimage import (
     gaussian_filter,
+    gaussian_filter1d,
     maximum_filter,
     minimum_filter,
     rotate as ndi_rotate,
+    uniform_filter,
 )
 
 
 WEIGHTS_V8_PATH = Path(__file__).resolve().parent / "unet_v8_weights.npz"
+WEIGHTS_V10_PATH = Path(__file__).resolve().parent / "unet_v10_weights.npz"
 MAJOR_BREAKS_ONLY = False
+# Local search knobs. None / "blend" is the submitted default.
+FUSION_W_FC: float | None = None
+RECON_STAGE = "blend"
+ENABLE_DIAG_ROT = False
+CONTRAST_GAIN = 1.42
+RESIDUAL_SCALE = 1.0
+SHAPE_RADIUS = 16.0
+SHAPE_STRENGTH = 1.0
+# Flat-top radius. 0 keeps the gaussian mask. >0 is full pull inside, smooth to 0 at SHAPE_RADIUS.
+SHAPE_INNER = 0.0
+# Multiplies CI-BM3D posterior sigma. 1.0 is the submitted default.
+BM3D_SIG_SCALE = 1.0
+# Scanline U-Net mix for the pilot only. 0 keeps FreqSEMUNetV8 end to end.
+PILOT_V10_ALPHA = 0.0
+# Extra edge on the horizontal-line profile, after detection. 0 leaves the image alone.
+PROFILE_SHARP = 0.0
 
 _SQRT2 = math.sqrt(2.0)
 _WEIGHTS_V8_CACHE: dict[str, np.ndarray] | None = None
+_WEIGHTS_V10_CACHE: dict[str, np.ndarray] | None = None
 
 
 def _get_weights_v8() -> dict[str, np.ndarray]:
@@ -72,6 +92,14 @@ def _get_weights_v8() -> dict[str, np.ndarray]:
         with np.load(WEIGHTS_V8_PATH, allow_pickle=False) as d6:
             _WEIGHTS_V8_CACHE = {k: d6[k].astype(np.float32, copy=True) for k in d6.files}
     return _WEIGHTS_V8_CACHE
+
+
+def _get_weights_v10() -> dict[str, np.ndarray] | None:
+    global _WEIGHTS_V10_CACHE
+    if _WEIGHTS_V10_CACHE is None and WEIGHTS_V10_PATH.exists():
+        with np.load(WEIGHTS_V10_PATH, allow_pickle=False) as d10:
+            _WEIGHTS_V10_CACHE = {k: d10[k].astype(np.float32, copy=True) for k in d10.files}
+    return _WEIGHTS_V10_CACHE
 
 
 # ============================================================================
@@ -308,6 +336,8 @@ def _unet_v8_forward_np(x: np.ndarray, w_dict: dict[str, np.ndarray]) -> np.ndar
     delta = _conv2d_reflect_np(u1, w_dict["out.weight"], w_dict["out.bias"])[0]
     if pad_h or pad_w:
         delta = delta[:h, :w]
+    if RESIDUAL_SCALE != 1.0:
+        delta = delta * RESIDUAL_SCALE
     return np.clip(x[0] + delta, 0.0, 1.0).astype(np.float32)
 
 
@@ -317,9 +347,10 @@ def _denoise_v8_maps_tta(
     p1_m: np.ndarray,
     sy_m: np.ndarray,
     sx_m: np.ndarray,
+    weights: dict[str, np.ndarray] | None = None,
 ) -> np.ndarray:
     """4-way flip TTA inference with spatially-varying noise/censoring input channels."""
-    w8 = _get_weights_v8()
+    w8 = _get_weights_v8() if weights is None else weights
     acc = np.zeros(avg_m.shape, dtype=np.float64)
     for fv in (False, True):
         for fh in (False, True):
@@ -338,6 +369,25 @@ def _denoise_v8_maps_tta(
                 o = o[::-1, :]
             acc += o
     return np.clip(acc / 4.0, 0.0, 1.0)
+
+
+def _denoise_pilot(
+    avg_m: np.ndarray,
+    p0_m: np.ndarray,
+    p1_m: np.ndarray,
+    sy_m: np.ndarray,
+    sx_m: np.ndarray,
+) -> np.ndarray:
+    """Pilot denoiser. Virtual-multi-frame stage stays on V8."""
+    alpha = float(PILOT_V10_ALPHA)
+    w10 = _get_weights_v10()
+    if w10 is None or alpha <= 0.0:
+        return _denoise_v8_maps_tta(avg_m, p0_m, p1_m, sy_m, sx_m)
+    pilot = _denoise_v8_maps_tta(avg_m, p0_m, p1_m, sy_m, sx_m, weights=w10)
+    if alpha >= 0.999:
+        return pilot
+    base = _denoise_v8_maps_tta(avg_m, p0_m, p1_m, sy_m, sx_m)
+    return np.clip((1.0 - alpha) * base + alpha * pilot, 0.0, 1.0)
 
 
 # ============================================================================
@@ -920,12 +970,25 @@ def _ci_fc_bm3d_raw(
     return np.clip(lp_f + hp_out, 0.0, 1.0)
 
 
+def _horizontal_stripe_score(img: np.ndarray) -> float:
+    m = min(8, img.shape[0] // 8, img.shape[1] // 8)
+    sub = img[m:-m, m:-m] if m > 2 else img
+    vy = float(np.mean(np.diff(sub, axis=0) ** 2))
+    vx = float(np.mean(np.diff(sub, axis=1) ** 2))
+    return vy / (vx + 1e-12)
+
+
+def _rotate_keep(img: np.ndarray, angle: float, order: int = 1) -> np.ndarray:
+    return ndi_rotate(img, angle, reshape=False, order=order, mode="reflect", prefilter=True)
+
+
 def reconstruct_v9(
     aln_stack: np.ndarray,
     valid: np.ndarray,
     avg: np.ndarray,
     sy: float,
     sx: float,
+    _did_rotate: bool = False,
 ) -> tuple[np.ndarray, dict]:
     """Full v9 Hybrid Neural–Non-Local Reconstruction."""
     n, h, w = aln_stack.shape
@@ -938,12 +1001,40 @@ def reconstruct_v9(
     p1 = (aln_stack >= 1.0 - 1e-6).mean(axis=0).astype(np.float32)
     sy_m0 = np.full((h, w), sy, dtype=np.float32)
     sx_m0 = np.full((h, w), sx, dtype=np.float32)
-    u0 = _denoise_v8_maps_tta(avg, p0, p1, sy_m0, sx_m0)
+    u0 = _denoise_pilot(avg, p0, p1, sy_m0, sx_m0)
 
     # Auto-Orientation Canonical Horizontal Rescue (for 90-deg vertical-line fields!)
     hp_ori = u0 - gaussian_filter(u0, min(24.0, max(8.0, min(h, w) * 0.12)), mode="reflect")
     coh, stripe_ang = _structure_tensor_orientation(hp_ori)
     deg = math.degrees(stripe_ang)
+    # Diagonal fields are outside the U-Net's horizontal training pose. Rotate
+    # them flat, run the normal pipeline, and rotate the reconstruction back.
+    # Near-horizontal and near-vertical (lossless transpose) stay on the old path.
+    if (
+        not _did_rotate
+        and ENABLE_DIAG_ROT
+        and coh >= 0.28
+        and 18.0 <= abs(deg) <= 72.0
+        and max(sy, sx) >= 0.05
+        and min(h, w) >= 48
+    ):
+        cand = []
+        for ang in (-deg, deg):
+            pilot = _rotate_keep(u0, ang, order=1)
+            cand.append((_horizontal_stripe_score(pilot), ang))
+        ang = max(cand)[1]
+        aln_r = np.stack([_rotate_keep(f, ang, order=1) for f in aln_stack], axis=0).astype(np.float32)
+        val_r = np.stack(
+            [ndi_rotate(f, ang, reshape=False, order=0, mode="constant", cval=0.0) for f in valid],
+            axis=0,
+        ).astype(np.float32)
+        avg_r = _rotate_keep(avg, ang, order=1).astype(np.float32)
+        rec_r, meta_r = reconstruct_v9(aln_r, val_r, avg_r, sy, sx, _did_rotate=True)
+        rec = _rotate_keep(rec_r.astype(np.float64), -ang, order=1)
+        meta_r["rotated_canon"] = round(float(ang), 2)
+        meta_r["mode_recon"] = str(meta_r.get("mode_recon", "v9")) + "+rot"
+        return np.clip(rec, 0.0, 1.0).astype(np.float32), meta_r
+
     transposed_canon = (coh >= 0.30) and (abs(abs(deg) - 90.0) <= 12.0) and (max(sy, sx) >= 0.05)
     if transposed_canon:
         meta["transposed_canon"] = True
@@ -953,7 +1044,7 @@ def reconstruct_v9(
         p0_t, p1_t = p0.T.copy(), p1.T.copy()
         sy_t, sx_t, _ = _estimate_noise_sy_sx(aln_t, val_t)
         h, w = avg_t.shape
-        u0 = _denoise_v8_maps_tta(
+        u0 = _denoise_pilot(
             avg_t,
             p0_t,
             p1_t,
@@ -1100,15 +1191,29 @@ def reconstruct_v9(
     u_vmf = _denoise_v8_maps_tta(avg_v, p0_v, p1_v, sy_v, sx_v)
 
     # Stage 3: Charging-Invariant RF-Blind Collaborative 3D-DCT on hp(u_vmf)
-    sig_post = max(0.012, 0.025 * (nf_sc ** 0.5))
+    sig_post = max(0.012, 0.025 * (nf_sc ** 0.5)) * float(BM3D_SIG_SCALE)
     k_cb = 48 if (h * w > 600_000) else 64
     k_fc = 64 if (h * w > 600_000) else 96
+    if RECON_STAGE == "vmf":
+        out = u_vmf.T if transposed_canon else u_vmf
+        meta["mode_recon"] = "v9_vmf_only"
+        return np.clip(out, 0.0, 1.0).astype(np.float32), meta
+
     u_cb = _ci_bm3d_rf_blind(u_vmf, offs, sig_lp=sig_lp, sig_post=sig_post, k_max=k_cb, min_rf=44.0)
+    if RECON_STAGE == "cb":
+        out = u_cb.T if transposed_canon else u_cb
+        meta["mode_recon"] = "v9_cb_only"
+        return np.clip(out, 0.0, 1.0).astype(np.float32), meta
 
     # Stage 4: Charging-Invariant Full-Chip Analytical AB-C-BM3D directly on hp_raw + Adaptive Fusion
     u_fc = _ci_fc_bm3d_raw(avg_work, u_cb, offs, sig_lp=sig_lp, k_max=k_fc, ws=1.40, local_only=False)
-    w_fc = 0.40 / math.sqrt(max(n, 1))
+    if RECON_STAGE == "fc":
+        out = u_fc.T if transposed_canon else u_fc
+        meta["mode_recon"] = "v9_fc_only"
+        return np.clip(out, 0.0, 1.0).astype(np.float32), meta
+    w_fc = (0.40 / math.sqrt(max(n, 1))) if FUSION_W_FC is None else float(FUSION_W_FC)
     rec_work = (1.0 - w_fc) * u_cb + w_fc * u_fc
+    meta["w_fc"] = round(w_fc, 4)
 
     out = rec_work.T if transposed_canon else rec_work
     return np.clip(out, 0.0, 1.0).astype(np.float32), meta
@@ -1640,6 +1745,51 @@ def detect_defects_v9(
     }
 
 
+def _sharpen_line_profile(recon: np.ndarray, amount: float, sigma: float = 1.8) -> np.ndarray:
+    """Add a 1D edge boost shared by every column. No scan noise comes back."""
+    if amount <= 0.0:
+        return recon
+    img = recon.astype(np.float64)
+    profile = img.mean(axis=1)
+    detail = profile - gaussian_filter1d(profile, sigma)
+    return np.clip(img + float(amount) * detail[:, None], 0.0, 1.0).astype(np.float32)
+
+
+def _restore_defect_shape(
+    recon: np.ndarray,
+    raw: np.ndarray,
+    defects: list[list[int]],
+    radius: float = 10.0,
+    strength: float = 0.85,
+    inner: float = 0.0,
+) -> np.ndarray:
+    """Pull detected cuts back toward black where the raw scan is actually dark.
+
+    Global contrast leaves trenches filled in. A tight mask around each detection
+    restores defect shape without reintroducing scan noise elsewhere.
+    """
+    if not defects:
+        return recon
+    h, w = recon.shape
+    yy = np.arange(h, dtype=np.float64)[:, None]
+    xx = np.arange(w, dtype=np.float64)[None, :]
+    mask = np.zeros((h, w), dtype=np.float64)
+    inv = 1.0 / (2.0 * radius * radius)
+    for x, y in defects:
+        dist2 = (yy - y) ** 2 + (xx - x) ** 2
+        if inner > 0.0 and inner < radius:
+            dist = np.sqrt(dist2)
+            t = np.clip((radius - dist) / (radius - inner), 0.0, 1.0)
+            weight = t * t * (3.0 - 2.0 * t)
+        else:
+            weight = np.exp(-dist2 * inv)
+        mask = np.maximum(mask, weight)
+    dark = uniform_filter((raw.astype(np.float64) <= 0.04).astype(np.float64), size=3)
+    pull = np.clip(dark, 0.0, 1.0) * mask * strength
+    out = recon.astype(np.float64) * (1.0 - pull)
+    return np.clip(out, 0.0, 1.0).astype(np.float32)
+
+
 def reconstruct_and_detect(
     stacks_by_setting: dict[str, np.ndarray],
     major_breaks_only: bool = MAJOR_BREAKS_ONLY,
@@ -1650,12 +1800,22 @@ def reconstruct_and_detect(
     combined = np.concatenate(stacks, axis=0)
     aln_stack, valid, avg, sy, sx, _ = align_stack_gradient_gated(combined)
     recon, rmeta = reconstruct_v9(aln_stack, valid, avg, sy, sx)
+    # The U-Net's posterior mean under-scales line contrast by ~1.4x versus a
+    # clean target (synthetic SSIM 0.841 -> 0.923). Restore amplitude, keep structure.
+    gain = float(CONTRAST_GAIN)
+    center = float(recon.mean())
+    recon = np.clip((recon.astype(np.float64) - center) * gain + center, 0.0, 1.0).astype(np.float32)
+    rmeta["contrast_gain"] = gain
     defects, info = detect_defects_v9(
         recon,
         avg_raw=avg,
         major_breaks_only=major_breaks_only,
         n_frames=int(aln_stack.shape[0]),
         noise_level=max(sy, sx),
+    )
+    recon = _sharpen_line_profile(recon, PROFILE_SHARP)
+    recon = _restore_defect_shape(
+        recon, avg, defects, radius=SHAPE_RADIUS, strength=SHAPE_STRENGTH, inner=SHAPE_INNER
     )
     info["model"] = "v9-CI-VMF-UNet+CI-BM3D+CI-FC-BM3D"
     info["sig_y"] = round(sy, 5)
