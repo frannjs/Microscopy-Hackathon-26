@@ -52,14 +52,14 @@ const CAPTIONS = {
   p1_1x1k: "<code>1× 1kV [1]</code> · Single 1 kV acquisition (2.0× beam cost).",
   p1_mix: "<code>1× 500V + 1× 1kV</code> · Inverse-variance weighted multi-voltage fusion.",
   p1_5x1k: "<code>5× 1kV [1..5]</code> · Full 1 kV empirical reference stack.",
-  p2_8f_even: "<code>even8 [2,4,6,8,10,12,14,16]</code> · Clean SSIM 0.9628 vs 17f ref (sim64 0.6231, disj64U 0.6061), 0 FPs (+0.95σ).",
-  p2_8f_odd: "<code>odd8 [1,3,5,7,9,11,13,15]</code> · Disjoint 8-frame split. Clean SSIM 0.9634 (sim64 0.6251), 0 FPs (+0.66σ).",
-  p2_8f_spcd: "<code>spcd8 [1,3,5,8,10,12,15,17]</code> · Full-burst 8-frame span. Clean SSIM 0.9654 (sim64 0.6250), 0 FPs (+0.87σ).",
-  p2_6f: "<code>6f [2,5,8,11,14,16]</code> · 25% lower dose than 8f. Clean SSIM 0.9399, 0 FPs (+0.92σ).",
-  p2_4f_spaced: "<code>4f spaced [2,6,10,14]</code> · 50% lower dose, drift-centered, Clean SSIM 0.9239, 0 FPs (+0.65σ).",
-  p2_4f_early: "<code>4f early [1,2,3,4]</code> · Early-burst 4-frame control with +0.58 px lateral drift offset, 0 FPs.",
-  p2_2f: "<code>2f [2,10]</code> · 2-frame low-dose test (Clean SSIM 0.8642, sim64 0.5823, 0 FPs).",
-  p2_1f: "<code>1f [1]</code> · Single 1 kV scan (σ=0.40 correlated scanline noise, 27.8% hard clipping), 0 FPs (+0.83σ).",
+  p2_8f_even: "<code>even8 [2,4,6,8,10,12,14,16]</code> · Local SSIM 0.9628 vs 17-frame reference, 0 defects detected (+0.95σ margin).",
+  p2_8f_odd: "<code>odd8 [1,3,5,7,9,11,13,15]</code> · Disjoint 8-frame split. Local SSIM 0.9634 vs 17f ref, 0 defects (+0.66σ margin).",
+  p2_8f_spcd: "<code>spcd8 [1,3,5,8,10,12,15,17]</code> · Full-burst 8-frame span. Local SSIM 0.9654 vs 17f ref, 0 defects (+0.87σ margin).",
+  p2_6f: "<code>6f [2,5,8,11,14,16]</code> · 25% lower dose than 8f. Local SSIM 0.9399 vs 17f ref, 0 defects (+0.92σ margin).",
+  p2_4f_spaced: "<code>4f spaced [2,6,10,14]</code> · 50% lower dose, drift-centered. Local SSIM 0.9239 vs 17f ref, 0 defects (+0.65σ margin).",
+  p2_4f_early: "<code>4f early [1,2,3,4]</code> · Early-burst 4-frame control with lateral drift offset, 0 defects.",
+  p2_2f: "<code>2f [2,10]</code> · 2-frame low-dose test. Local SSIM 0.8642 vs 17f ref, 0 defects.",
+  p2_1f: "<code>1f [1]</code> · Single 1 kV scan (σ=0.40 correlated scanline noise, 27.8% hard clipping), Local SSIM 0.7963, 0 defects (+0.83σ).",
   p2_synth_def: "<code>Synthetic +3 Defects (8f)</code> · Dashed teal boxes = ground truth; red circles = detected coordinates (8 px tolerance).",
   p2_synth_nonper: "<code>Synthetic Granular (8f)</code> · Non-periodic texture stress test (0 GT defects, 0 FPs).",
 };
@@ -237,9 +237,7 @@ function renderPresetList() {
   document.getElementById("presetCountTag").textContent = presets.length;
   document.getElementById("presetList").innerHTML = presets.map(ev => {
     const isDemo = ev.mode && ev.mode !== "real";
-    const ssimDisp = ev.pattern === "p2" && ev.mode === "real"
-      ? `sim64 ${ev.metrics.ssim_vs_ref64_g15.toFixed(3)}`
-      : `SSIM ${ev.metrics.ssim_vs_ref.toFixed(3)}`;
+    const ssimDisp = `SSIM ${ev.metrics.ssim_vs_ref.toFixed(3)}`;
     const defDisp = ev.f1_stats ? `F1 ${ev.f1_stats.f1.toFixed(2)}` : `${ev.defects.length} def`;
     const label = SHORT_LABELS[ev.preset_id] || ev.preset_name;
     const tag = isDemo ? "synth" : `${ev.total_frames}f`;
@@ -899,17 +897,12 @@ function renderInspector() {
   const t = ev.telemetry || {};
 
   if (state.inspectorTab === "overview") {
-    const isP2Real = ev.pattern === "p2" && ev.mode === "real";
-    const keySsim = isP2Real ? m.ssim_vs_ref64_g15 : m.ssim_vs_ref;
-    const ssimPass = keySsim >= ev.ssim_gate;
-    const f1Pass = ev.f1_stats ? ev.f1_stats.f1 >= ev.f1_gate : (ev.pattern === "p2" ? ev.defects.length === 0 : ev.defects.length === 1);
-    const overallPass = ssimPass && f1Pass;
-
-    const verdictCls = overallPass ? "pass" : (ssimPass ? "warn" : "alert");
-    const verdictTxt = overallPass ? "PASS" : (ssimPass ? "CHECK F1" : "BELOW GATE");
-    const barScale = isP2Real ? 0.66 : 1.0;
-    const fillPct = Math.min(100, (keySsim / barScale) * 100);
-    const gatePct = Math.min(96, (ev.ssim_gate / barScale) * 100);
+    const isReal = ev.mode === "real";
+    const keySsim = m.ssim_vs_ref;
+    const fillPct = Math.min(100, Math.max(0, keySsim * 100));
+    const refTag = isReal
+      ? (ev.pattern === "p1" ? "Local vs 5×1kV raw mean" : "Local vs 17f denoised ref")
+      : "Exact synthetic GT";
 
     const zMargin = (t.z_thr && t.max_z != null) ? (t.z_thr - t.max_z) : null;
     const defStatus = ev.f1_stats
@@ -952,26 +945,25 @@ function renderInspector() {
     body.innerHTML = `
       <div class="insp-card">
         <div class="insp-card-header">
-          <span class="insp-card-title">${isP2Real ? "SSIM (sim64 G1.5)" : (ev.pattern === "p1" ? "SSIM vs 5×1kV Mean" : "SSIM vs Ground Truth")}</span>
-          <span class="status-tag ${verdictCls}">${verdictTxt}</span>
+          <span class="insp-card-title">${isReal ? "Local Ref SSIM" : "Synthetic GT SSIM"}</span>
+          <span class="status-tag neutral">${isReal ? "LOCAL REF" : "SYNTH GT"}</span>
         </div>
         <div class="score-hero">
           <span class="score-num tabular">${keySsim.toFixed(4)}</span>
-          <span class="score-sub mono">${isP2Real ? `17f clean ${m.ssim_vs_ref.toFixed(4)}` : `gate ≥ ${ev.ssim_gate.toFixed(2)}`}</span>
+          <span class="score-sub mono">${refTag}</span>
         </div>
         <div class="meter-bar">
-          <div class="meter-fill ${ssimPass ? "pass" : "hot"}" style="width:${fillPct.toFixed(1)}%;"></div>
-          <div class="meter-gate-line" style="left:${gatePct.toFixed(1)}%;" title="Gate ${ev.ssim_gate}"></div>
+          <div class="meter-fill" style="width:${fillPct.toFixed(1)}%;"></div>
         </div>
         <div class="meter-scale">
           <span>0.00</span>
-          <span>gate ${ev.ssim_gate.toFixed(2)}</span>
-          <span>${barScale.toFixed(2)}</span>
+          <span>raw ${m.ssim_raw_vs_ref.toFixed(3)}</span>
+          <span>1.00</span>
         </div>
 
         <div class="kv-grid">
-          <div class="kv-box"><div class="kv-k">SSIM Gain</div><div class="kv-v pass">+${Math.max(0, m.ssim_gain).toFixed(3)}</div></div>
-          <div class="kv-box"><div class="kv-k">PSNR</div><div class="kv-v">${m.psnr_vs_ref.toFixed(1)} dB</div></div>
+          <div class="kv-box"><div class="kv-k">Raw Mean SSIM</div><div class="kv-v">${m.ssim_raw_vs_ref.toFixed(3)}</div></div>
+          <div class="kv-box"><div class="kv-k">PSNR (Local)</div><div class="kv-v">${m.psnr_vs_ref.toFixed(1)} dB</div></div>
           <div class="kv-box"><div class="kv-k">Frames / Cost</div><div class="kv-v">${ev.total_frames}f · ${m.beam_cost.toFixed(1)}×</div></div>
           <div class="kv-box"><div class="kv-k">CPU Time</div><div class="kv-v">${m.runtime_ms < 1000 ? m.runtime_ms.toFixed(0) + " ms" : (m.runtime_ms / 1000).toFixed(2) + " s"}</div></div>
         </div>
@@ -1137,9 +1129,9 @@ const P1_BENCH_TABS = [
 ];
 
 const P2_BENCH_TABS = [
-  { id: "p2_pareto", title: "Frame & Dose Pareto", sub: "1f–8f sim64 SSIM" },
+  { id: "p2_pareto", title: "Frame & Dose Pareto", sub: "1f–8f local ref SSIM" },
   { id: "p2_domains", title: "8-Domain Reconstruction", sub: "Clean SSIM across regimes" },
-  { id: "p2_dualseed", title: "3-Seed Defect F1 Suite", sub: "Uncached multi-seed evaluation" },
+  { id: "p2_dualseed", title: "3-Seed Defect F1 Suite", sub: "Synthetic multi-seed evaluation" },
 ];
 
 const P1_ABLATION_DATA = [
@@ -1264,29 +1256,26 @@ function renderBenchmarkStage() {
       .filter(ev => ev.mode === "real")
       .map(ev => ({
         label: SHORT_LABELS[ev.preset_id] || ev.preset_name,
-        val: ev.metrics.ssim_vs_ref64_g15,
+        val: ev.metrics.ssim_vs_ref,
         hi: ev.preset_id === "p2_8f_even",
-        maxScale: 0.66,
-        gate: 0.56,
       }));
     stage.innerHTML = `
       <div>
-        <h3>Frame-Count &amp; Dose Tradeoff (Pattern 2)</h3>
-        <p class="val-stage-desc">Simulated 64-frame Gaussian SSIM across 1–8 frames. All multi-frame subsets (2f–8f) exceed the 0.56 gate with 0 false positives.</p>
+        <h3>Frame-Count &amp; Dose Tradeoff (Pattern 2 · Local Ref)</h3>
+        <p class="val-stage-desc">Local SSIM against the 17-frame denoised empirical reference across 1–8 frames (0 detections across all splits).</p>
       </div>
       <div class="hbar-list">
         ${rows.map(r => `
           <div class="hbar-row">
             <span class="hbar-label ${r.hi ? "hi" : ""}">${r.label}</span>
             <div class="hbar-track">
-              <div class="hbar-gate" style="left:${((r.gate / r.maxScale) * 100).toFixed(1)}%;"></div>
-              <div class="hbar-fill ${r.hi ? "hi" : ""}" style="width:${Math.min(100, (r.val / r.maxScale) * 100).toFixed(1)}%;"></div>
+              <div class="hbar-fill ${r.hi ? "hi" : ""}" style="width:${Math.min(100, r.val * 100).toFixed(1)}%;"></div>
             </div>
             <span class="hbar-val ${r.hi ? "hi" : ""} tabular">${r.val.toFixed(4)}</span>
           </div>
         `).join("")}
       </div>
-      <div class="val-footnote">Vertical rule = 0.56 Pattern 2 SSIM gate</div>
+      <div class="val-footnote">Measured locally against the 17-frame reference (no hidden ground truth)</div>
     `;
   } else if (tab === "p2_domains") {
     stage.innerHTML = `
@@ -1379,13 +1368,13 @@ function renderDisjointCards() {
 
       <div class="disjoint-card">
         <div class="disjoint-head">
-          <h4>Pattern 2 Summary (even8 · 8× 1kV)</h4>
-          <span class="status-tag pass">0 / 8 Real FPs</span>
+          <h4>Local Verification Summary (even8 · 8× 1kV)</h4>
+          <span class="status-tag neutral">LOCAL METRICS</span>
         </div>
         <div class="disjoint-metrics">
-          <div class="disjoint-stat"><span>disj64U (G1.5)</span><strong>0.6061</strong></div>
+          <div class="disjoint-stat"><span>17f Ref SSIM</span><strong>0.9628</strong></div>
           <div class="disjoint-stat"><span>Z-Score Margin</span><strong>+0.95σ</strong></div>
-          <div class="disjoint-stat"><span>3-Seed WELL-33</span><strong>0.8681</strong></div>
+          <div class="disjoint-stat"><span>Synth 3-Seed F1</span><strong>0.8681</strong></div>
         </div>
       </div>
     `;
