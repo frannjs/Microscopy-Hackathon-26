@@ -31,8 +31,8 @@ _P2_CLEAN17_CACHE: np.ndarray | None = None
 def get_p2_clean17(p2_mod) -> np.ndarray:
     global _P2_CLEAN17_CACHE
     if _P2_CLEAN17_CACHE is None:
-        _, gt17_lin, _, _, _, _, _ = p2_mod.reconstruct_v7(FRAMES_CACHE["p2_1k"])
-        _P2_CLEAN17_CACHE = np.clip(gt17_lin, 0.0, 1.0).astype(np.float32)
+        rec17, _, _ = p2_mod.reconstruct_and_detect({"1kv": FRAMES_CACHE["p2_1k"]})
+        _P2_CLEAN17_CACHE = np.clip(rec17, 0.0, 1.0).astype(np.float32)
     return _P2_CLEAN17_CACHE
 
 

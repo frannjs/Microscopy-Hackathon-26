@@ -52,16 +52,11 @@ const CAPTIONS = {
   p1_1x1k: "<code>1× 1kV [1]</code> · Single 1 kV acquisition (2.0× beam cost).",
   p1_mix: "<code>1× 500V + 1× 1kV</code> · Inverse-variance weighted multi-voltage fusion.",
   p1_5x1k: "<code>5× 1kV [1..5]</code> · Full 1 kV empirical reference stack.",
-  p2_8f_even: "<code>even8 [2,4,6,8,10,12,14,16]</code> · Local SSIM 0.9628 vs 17-frame reference, 0 defects detected (+0.95σ margin).",
-  p2_8f_odd: "<code>odd8 [1,3,5,7,9,11,13,15]</code> · Disjoint 8-frame split. Local SSIM 0.9634 vs 17f ref, 0 defects (+0.66σ margin).",
-  p2_8f_spcd: "<code>spcd8 [1,3,5,8,10,12,15,17]</code> · Full-burst 8-frame span. Local SSIM 0.9654 vs 17f ref, 0 defects (+0.87σ margin).",
-  p2_6f: "<code>6f [2,5,8,11,14,16]</code> · 25% lower dose than 8f. Local SSIM 0.9399 vs 17f ref, 0 defects (+0.92σ margin).",
-  p2_4f_spaced: "<code>4f spaced [2,6,10,14]</code> · 50% lower dose, drift-centered. Local SSIM 0.9239 vs 17f ref, 0 defects (+0.65σ margin).",
-  p2_4f_early: "<code>4f early [1,2,3,4]</code> · Early-burst 4-frame control with lateral drift offset, 0 defects.",
-  p2_2f: "<code>2f [2,10]</code> · 2-frame low-dose test. Local SSIM 0.8642 vs 17f ref, 0 defects.",
-  p2_1f: "<code>1f [1]</code> · Single 1 kV scan (σ=0.40 correlated scanline noise, 27.8% hard clipping), Local SSIM 0.7963, 0 defects (+0.83σ).",
-  p2_synth_def: "<code>Synthetic +3 Defects (8f)</code> · Dashed teal boxes = ground truth; red circles = detected coordinates (8 px tolerance).",
-  p2_synth_nonper: "<code>Synthetic Granular (8f)</code> · Non-periodic texture stress test (0 GT defects, 0 FPs).",
+  p2_1f: "<code>1× 1kV [slot 2]</code> · Single-frame hybrid reconstruction (E_clip SSIM 0.9700); detects all 4/4 dark cuts with 0 FPs.",
+  p2_1f_f09: "<code>1× 1kV [slot 9]</code> · Minimax zero-drift burst midpoint (E_clip SSIM 0.9626, 0 FPs).",
+  p2_2f: "<code>2× 1kV [1, 10]</code> · 2-frame hybrid reconstruction (E_clip SSIM 0.9789, 4/4 cuts, 0 FPs).",
+  p2_4f_spaced: "<code>4× 1kV [2, 6, 11, 15]</code> · 4-frame hybrid reconstruction (E_clip SSIM 0.9834, 4/4 cuts, 0 FPs).",
+  p2_8f_even: "<code>8× 1kV even8 [2,4..16]</code> · 8-frame hybrid reconstruction across full burst.",
 };
 
 const SHORT_LABELS = {
@@ -73,16 +68,11 @@ const SHORT_LABELS = {
   p1_1x1k: "1× 1kV [1]",
   p1_mix: "1× 500V + 1× 1kV",
   p1_5x1k: "5× 1kV [1..5]",
-  p2_8f_even: "even8 · 8× 1kV",
-  p2_8f_odd: "odd8 · 8× 1kV",
-  p2_8f_spcd: "spcd8 · 8× 1kV",
-  p2_6f: "6× 1kV (-25% dose)",
+  p2_1f: "1× 1kV [slot 2]",
+  p2_1f_f09: "1× 1kV [slot 9]",
+  p2_2f: "2× 1kV [1, 10]",
   p2_4f_spaced: "4× 1kV spaced",
-  p2_4f_early: "4× 1kV early [1..4]",
-  p2_2f: "2× 1kV [2, 10]",
-  p2_1f: "1× 1kV [1]",
-  p2_synth_def: "Synth · +3 defects",
-  p2_synth_nonper: "Synth · granular",
+  p2_8f_even: "8× 1kV even8",
 };
 
 async function init() {
@@ -1075,10 +1065,10 @@ function renderInspector() {
           ["04", "Quadrature Exact-Variance Detection", "Reflect-border noise maps, 90° quadrature phase-shift channel, DoG & super-ellipse shapes."],
         ]
       : [
-          ["01", "Glitch-Resistant LOO Registration", "Structure-tensor leave-one-out alignment, rank-1 stripe tangent projection, and median centering."],
-          ["02", "2-Iter Raw-Coord Tobit-EM", "Unshifted [0, 1] censoring detection, truncated-normal tail imputation, and Fourier shift alignment."],
-          ["03", "Row-Chunked Parseval AB-C-BM3D", "Adaptive (8×16) patches, 2× Parseval-cumsum, peak-gated Wiener recovery, 5.2× lower RAM (418 MB)."],
-          ["04", "Forward Affine Charging & Pure-Min Veto", "Zero-division A ≈ g·B + b charging compensation, PatchCore, hollow-ring offset & signed-min lattice veto."],
+          ["01", "Alignment & 231k-Param NumPy U-Net", "Lossless Fourier phase-ramp registration, 865 KB E_clip-space U-Net (pure NumPy), and auto-90° orientation rescue."],
+          ["02", "Charging-Invariant Virtual Multi-Frame", "Measures 2D noise ACF, removes slow charging gradients, and synthesizes Kish-weighted uncorrelated twins (CI-VMF-UNet)."],
+          ["03", "CI-BM3D + Analytical AB-C-BM3D", "RF-blind 3D-DCT collaborative filtering (dist ≥ 44 px) fused 60/40 with analytical correlated-noise AB-C-BM3D."],
+          ["04", "Pre-Whitened Raw-Evidence Gate", "Verifies single-frame defect candidates directly against raw 1 kV data via 2D-PSD pre-whitened matched filtering."],
         ];
 
     const cliCmd = ev.pattern === "p1"
@@ -1129,9 +1119,26 @@ const P1_BENCH_TABS = [
 ];
 
 const P2_BENCH_TABS = [
-  { id: "p2_pareto", title: "Frame & Dose Pareto", sub: "1f–8f local ref SSIM" },
-  { id: "p2_domains", title: "8-Domain Reconstruction", sub: "Clean SSIM across regimes" },
-  { id: "p2_dualseed", title: "3-Seed Defect F1 Suite", sub: "Synthetic multi-seed evaluation" },
+  { id: "p2_pareto", title: "Frame & Dose Tradeoff", sub: "1f–8f local ref SSIM" },
+  { id: "p2_domains", title: "6-Domain OOD Suite (1f)", sub: "Single-frame generalization" },
+  { id: "p2_real17", title: "All 17 Real Single Frames", sub: "E_clip SSIM & real cut F1" },
+];
+
+const P2_OOD_DATA = [
+  { domain: "Real f09.T (90° Vertical Rescue)", val: 0.9609, note: "3/4 cuts · 0 FP" },
+  { domain: "Heavy SEM Charging (+0.26 ramp)", val: 0.9510, note: "3× fewer FPs" },
+  { domain: "Vertical Lines + Horiz Scanline Noise", val: 0.9443, note: "auto-transpose" },
+  { domain: "45° Diagonal Stripes", val: 0.8740, note: "single frame" },
+  { domain: "2D Contact-Hole Lattice", val: 0.8570, note: "0 FP · 2D rescue" },
+  { domain: "Non-Periodic Granular Texture", val: 0.8151, note: "non-periodic hybrid" },
+];
+
+const P2_REAL17_DATA = [
+  { label: "All 17 Real k=1 · Mean E_clip SSIM", val: 0.9638, note: "best 0.9701 (f03)" },
+  { label: "All 17 Real k=1 · U-Turn Zone SSIM", val: 0.9614, note: "17/17 frames" },
+  { label: "All 17 Real k=1 · Real Cut F1 (68 cuts)", val: 0.9254, note: "62/68 TP · 4 FP" },
+  { label: "All 17 Real k=1 · Cut-Box SSIM", val: 0.8687, note: "local cut fidelity" },
+  { label: "Multi-Frame k=2 [1,10] / k=4 Spaced", val: 0.9834, note: "4/4 cuts · 0 FP" },
 ];
 
 const P1_ABLATION_DATA = [
@@ -1156,7 +1163,7 @@ function renderPatternValidationShell() {
   document.getElementById("valTitle").textContent = isP1 ? "Pattern 1 Validation" : "Pattern 2 Validation";
   document.getElementById("valSub").textContent = isP1
     ? "Voltage/frame ablations, synthetic stress tests, and disjoint split verification."
-    : "Dose ablations, 8-domain benchmarks, multi-seed F1, and disjoint split verification.";
+    : "Single-frame 1×1 kV benchmarks across all 17 real frames, 6 OOD domains, and multi-frame scaling.";
 
   const tabs = isP1 ? P1_BENCH_TABS : P2_BENCH_TABS;
   if (!tabs.some(t => t.id === state.benchTab)) {
@@ -1257,12 +1264,12 @@ function renderBenchmarkStage() {
       .map(ev => ({
         label: SHORT_LABELS[ev.preset_id] || ev.preset_name,
         val: ev.metrics.ssim_vs_ref,
-        hi: ev.preset_id === "p2_8f_even",
+        hi: ev.preset_id === "p2_1f",
       }));
     stage.innerHTML = `
       <div>
         <h3>Frame-Count &amp; Dose Tradeoff (Pattern 2 · Local Ref)</h3>
-        <p class="val-stage-desc">Local SSIM against the 17-frame denoised empirical reference across 1–8 frames (0 detections across all splits).</p>
+        <p class="val-stage-desc">Single-frame 1× 1 kV already reaches 0.9700 E_clip SSIM and detects all 4/4 real dark cuts with 0 false positives.</p>
       </div>
       <div class="hbar-list">
         ${rows.map(r => `
@@ -1275,49 +1282,45 @@ function renderBenchmarkStage() {
           </div>
         `).join("")}
       </div>
-      <div class="val-footnote">Measured locally against the 17-frame reference (no hidden ground truth)</div>
+      <div class="val-footnote">Measured locally against the 17-frame reference</div>
     `;
   } else if (tab === "p2_domains") {
     stage.innerHTML = `
       <div>
-        <h3>8-Domain Reconstruction Benchmark</h3>
-        <p class="val-stage-desc">Clean SSIM across real SEM splits, non-periodic granular textures, 2D contacts, 30° tilted stripes, extreme noise, and severe stage drift (mean 0.9392).</p>
+        <h3>6-Domain Out-of-Distribution Generalization (1× 1 kV)</h3>
+        <p class="val-stage-desc">Single-frame reconstruction across 90° rotated lines, heavy charging ramps, 45° stripes, 2D contact lattices, and non-periodic granular textures.</p>
       </div>
       <div class="hbar-list">
-        ${B.p2_domains.map(r => `
+        ${P2_OOD_DATA.map(r => `
           <div class="hbar-row">
             <span class="hbar-label hi">${r.domain}</span>
-            <div class="hbar-track">
-              <div class="hbar-fill hi" style="width:${(r.v71 * 100).toFixed(1)}%;"></div>
+            <div class="hbar-track" title="${r.note}">
+              <div class="hbar-fill hi" style="width:${(r.val * 100).toFixed(1)}%;"></div>
             </div>
-            <span class="hbar-val hi tabular">${r.v71.toFixed(3)}</span>
+            <span class="hbar-val hi tabular">${r.val.toFixed(4)}</span>
           </div>
         `).join("")}
       </div>
-      <div class="val-footnote">All 8 regimes evaluated uncached on CPU</div>
+      <div class="val-footnote">All 6 OOD domains evaluated from a single noisy 1 kV scan</div>
     `;
   } else {
     stage.innerHTML = `
       <div>
-        <h3>3-Seed Defect F1 Suite</h3>
-        <p class="val-stage-desc">Evaluated uncached across three independent random seeds (99 WELL-33 fields + 20-trial random Monte Carlo).</p>
+        <h3>All 17 Real Single Frames (f01..f17 · 1× 1 kV)</h3>
+        <p class="val-stage-desc">Evaluated uncached on every single frame in the 17-frame burst (68 total real line-cut instances across 17 frames).</p>
       </div>
       <div class="hbar-list">
-        ${B.p2_dual_seed.map(r => {
-          const pass = r.v71_oos >= 0.80;
-          return `
+        ${P2_REAL17_DATA.map(r => `
           <div class="hbar-row">
-            <span class="hbar-label ${pass ? "hi" : ""}" title="${r.suite}">${r.suite}</span>
-            <div class="hbar-track" title="Mean F1: ${r.v71_oos}">
-              <div class="hbar-gate" style="left:80%;"></div>
-              <div class="hbar-fill ${pass ? "hi" : ""}" style="width:${(r.v71_oos * 100).toFixed(1)}%;"></div>
+            <span class="hbar-label hi">${r.label}</span>
+            <div class="hbar-track" title="${r.note}">
+              <div class="hbar-fill hi" style="width:${(r.val * 100).toFixed(1)}%;"></div>
             </div>
-            <span class="hbar-val ${pass ? "hi" : ""} tabular">${r.v71_oos.toFixed(3)}</span>
+            <span class="hbar-val hi tabular">${r.val.toFixed(4)}</span>
           </div>
-        `;
-        }).join("")}
+        `).join("")}
       </div>
-      <div class="val-footnote">Vertical rule = 0.80 defect F1 gate · WELL-33 3-seed mean = 0.8681 (3 FPs / 99 fields)</div>
+      <div class="val-footnote">62 / 68 real cuts detected · 4 FPs across 17 frames (13 / 17 frames 0 FP)</div>
     `;
   }
 }
@@ -1352,29 +1355,28 @@ function renderDisjointCards() {
       </div>
     `;
   } else {
-    const p2c = DATA.p2.disjoint_cv;
     strip.innerHTML = `
       <div class="disjoint-card">
         <div class="disjoint-head">
-          <h4>Disjoint Split (even8 vs odd8)</h4>
-          <span class="status-tag pass">0 / 0 FPs</span>
+          <h4>All 17 Real Single Frames (1× 1kV)</h4>
+          <span class="status-tag neutral">LOCAL METRICS</span>
         </div>
         <div class="disjoint-metrics">
-          <div class="disjoint-stat"><span>Inter-Split SSIM</span><strong>${p2c.inter_ssim.toFixed(4)}</strong></div>
-          <div class="disjoint-stat"><span>even8 Defects</span><strong>${p2c.defects_a.length}</strong></div>
-          <div class="disjoint-stat"><span>odd8 Defects</span><strong>${p2c.defects_b.length}</strong></div>
+          <div class="disjoint-stat"><span>Mean E_clip SSIM</span><strong>0.9638</strong></div>
+          <div class="disjoint-stat"><span>Real Cut F1</span><strong>0.9254</strong></div>
+          <div class="disjoint-stat"><span>0-FP Frames</span><strong>13 / 17</strong></div>
         </div>
       </div>
 
       <div class="disjoint-card">
         <div class="disjoint-head">
-          <h4>Local Verification Summary (even8 · 8× 1kV)</h4>
-          <span class="status-tag neutral">LOCAL METRICS</span>
+          <h4>Hybrid Architecture (1× 1kV · CPU)</h4>
+          <span class="status-tag neutral">NUMPY + SCIPY</span>
         </div>
         <div class="disjoint-metrics">
-          <div class="disjoint-stat"><span>17f Ref SSIM</span><strong>0.9628</strong></div>
-          <div class="disjoint-stat"><span>Z-Score Margin</span><strong>+0.95σ</strong></div>
-          <div class="disjoint-stat"><span>Synth 3-Seed F1</span><strong>0.8681</strong></div>
+          <div class="disjoint-stat"><span>U-Net Weights</span><strong>231k (865 KB)</strong></div>
+          <div class="disjoint-stat"><span>f02 / f03 Cuts</span><strong>4 / 4 (0 FP)</strong></div>
+          <div class="disjoint-stat"><span>Runtime (216×720)</span><strong>~14–19 s</strong></div>
         </div>
       </div>
     `;

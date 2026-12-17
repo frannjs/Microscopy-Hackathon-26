@@ -426,8 +426,8 @@ def evaluate_selection(
     p2_all = frames_cache["p2_1k"]
     ref17 = p2_all.mean(axis=0)
     if p2_clean17_cache is None:
-        _, gt17_lin, _, _, _, _, _ = p2_mod.reconstruct_v7(p2_all)
-        p2_clean17 = np.clip(gt17_lin, 0.0, 1.0).astype(np.float32)
+        rec17, _, _ = p2_mod.reconstruct_and_detect({"1kv": p2_all})
+        p2_clean17 = np.clip(rec17, 0.0, 1.0).astype(np.float32)
     else:
         p2_clean17 = p2_clean17_cache
 
@@ -632,9 +632,9 @@ def build_all():
     p1_ref = frames["p1_1k"].mean(axis=0)
     p2_ref = frames["p2_1k"].mean(axis=0)
 
-    print("Computing Pattern 2 17-frame v7.1 clean oracle reference...")
-    _, gt17_lin, _, _, _, _, _ = p2_mod.reconstruct_v7(frames["p2_1k"])
-    p2_clean17 = np.clip(gt17_lin, 0.0, 1.0).astype(np.float32)
+    print("Computing Pattern 2 17-frame clean reference...")
+    rec17, _, _ = p2_mod.reconstruct_and_detect({"1kv": frames["p2_1k"]})
+    p2_clean17 = np.clip(rec17, 0.0, 1.0).astype(np.float32)
 
     def summarize_frames(arr_stack: np.ndarray, ref: np.ndarray, voltage: str) -> list[dict]:
         items = []

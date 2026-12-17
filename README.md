@@ -2,16 +2,16 @@
 
 **Microscopy Hackathon 2026** · Franco Stratta & Kunhe Zhong (`@francoistan`)
 
-Pure classical statistical signal processing (`NumPy` + `SciPy`, CPU-only, zero pretrained weights) for low-dose Scanning Electron Microscopy reconstruction and defect detection across **Pattern 1** and **Pattern 2**, paired with an interactive local optical evaluator and presentation.
+Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch/GPU runtime dependencies) for low-dose Scanning Electron Microscopy reconstruction and defect detection across **Pattern 1** (classical variable-projection MLE + 2nd-order Bayes MMSE) and **Pattern 2** (hybrid 231k-parameter NumPy U-Net + self-supervised charging-invariant non-local filtering), paired with an interactive local optical evaluator and presentation.
 
 ---
 
 ## Summary
 
-| Track | Acquisition | Reconstruction | Defect Detection | Runtime / Peak RAM |
-|---|---|---|---|---|
-| **Pattern 1** | `1× 500 V` (slot 1) | `0.9998` SSIM vs 11-frame ref (`98.65 / 100`) | `[44, 40]` · `0.00 px` disjoint shift · `0 / 1,000` clean FPs | `~60 ms` CPU |
-| **Pattern 2** | `8× 1 kV` (`even8`) | `0.6061` `disj64U` (`97.7%` oracle) · `0.9628` clean SSIM | `0 / 8` real split FPs · `0.8681` 3-seed `WELL-33` F1 | `~8–10 s` CPU · `418 MB` RAM |
+| Track | Acquisition | Approach | Reconstruction | Defect Detection | Runtime |
+|---|---|---|---|---|---|
+| **Pattern 1** | `1× 500 V` (slot 1) | Classical VarPro MLE + Group-SURE + 2nd-Order Bayes MMSE | `0.9998` SSIM vs 11f ref (`98.65 / 100`) | `[44, 40]` · `0.00 px` disjoint shift · `0 / 1,000` clean FPs | `~60 ms` CPU |
+| **Pattern 2** | `1× 1 kV` (single scan) | Hybrid 231k-param NumPy U-Net (`CI-VMF-UNet`) + `CI-BM3D` + Analytical `AB-C-BM3D` | `0.9638` mean `E_clip` SSIM across all 17 frames (`0.9701` best) | `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` frames `0` FP) | `~14–19 s` CPU |
 
 ---
 
@@ -20,20 +20,22 @@ Pure classical statistical signal processing (`NumPy` + `SciPy`, CPU-only, zero 
 ```text
 Microscopy-Hackathon-26/
 ├── pattern1/
-│   ├── run.py           # Standalone Pattern 1 solver
-│   ├── evaluate.py      # Local benchmarks & figure generation
-│   ├── figures/         # Reconstruction & voltage tradeoff plots
+│   ├── run.py                # Standalone Pattern 1 classical solver
+│   ├── evaluate.py           # Local benchmarks & figure generation
+│   ├── figures/              # Reconstruction & voltage tradeoff plots
 │   └── README.md
 ├── pattern2/
-│   ├── run.py           # Standalone Pattern 2 solver
-│   ├── evaluate.py      # Local multi-seed & ablation verification
+│   ├── run.py                # Standalone Pattern 2 hybrid neural + non-local solver
+│   ├── unet_v8_weights.npz   # 231k-parameter U-Net weights (865 KB, executed in NumPy)
+│   ├── evaluate.py           # Local verification scripts
 │   └── README.md
 ├── evaluator/
-│   ├── index.html       # Interactive optical SEM workbench
-│   ├── presentation.html# 8-slide 3-minute project presentation
-│   ├── server.py        # Local Python server for live run.py execution
-│   ├── build_data.py    # Precomputes static assets/manifest.js
-│   └── assets/          # Precomputed manifest & slide assets
+│   ├── index.html            # Interactive optical SEM workbench
+│   ├── presentation.html     # 11-slide project presentation
+│   ├── speaker_notes.pdf     # 2-minute video speaker notes
+│   ├── server.py             # Local Python server for live run.py execution
+│   ├── build_data.py         # Precomputes static assets/manifest.js
+│   └── assets/               # Precomputed manifest, logos & portraits
 └── requirements.txt
 ```
 
@@ -44,10 +46,10 @@ Microscopy-Hackathon-26/
 ```bash
 pip install -r requirements.txt
 
-# Pattern 1 standalone CLI
+# Pattern 1 standalone CLI (1x 500 V)
 python3 pattern1/run.py --inputs /path/to/spare-pattern-1-frames/inputs.json --output prediction_p1.zip
 
-# Pattern 2 standalone CLI
+# Pattern 2 standalone CLI (1x 1 kV)
 python3 pattern2/run.py --inputs /path/to/spare-pattern-2-frames/inputs.json --output prediction_p2.zip
 
 # Launch interactive evaluator & slides
