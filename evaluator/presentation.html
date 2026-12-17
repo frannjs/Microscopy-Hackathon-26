@@ -975,7 +975,14 @@
       font-size: 14px;
       font-weight: 500;
       color: var(--sec);
-      margin: 2px 0 6px;
+      margin: 2px 0 4px;
+    }
+
+    .team-bg {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--blue);
+      margin: 0 0 10px;
     }
 
     .team-email {
@@ -1287,21 +1294,14 @@
     }
     .sr-method {
       margin-top: 4px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--sec);
     }
-    .sr-score {
-      font-size: 30px;
-      font-weight: 700;
+    .sr-tech {
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--blue);
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .sr-score span {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--muted);
+      line-height: 1.4;
     }
     .sr-val {
       font-family: var(--font-mono);
@@ -1454,6 +1454,7 @@
               </div>
               <h3 class="team-name">Franco Stratta</h3>
               <div class="team-role">Undergraduate · TUM CIT</div>
+              <div class="team-bg">Geospatial AI &amp; Computer Vision</div>
               <a class="team-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
               <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank"
                 rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
@@ -1466,6 +1467,7 @@
               </div>
               <h3 class="team-name">Kunhe Zhong</h3>
               <div class="team-role">Undergraduate · TUM CIT</div>
+              <div class="team-bg">Physics &amp; Statistical Modeling</div>
               <a class="team-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
               <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank"
                 rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
@@ -1601,9 +1603,9 @@
               </div>
             </div>
             <div class="res-stats">
-              <div class="res-stat"><div class="v">98.65 / 100</div><div class="l">Official Pattern 1 score</div></div>
               <div class="res-stat"><div class="v">0.9998</div><div class="l">SSIM vs. reference from a single scan</div></div>
               <div class="res-stat"><div class="v">0 / 1,000</div><div class="l">False alarms on defect-free scans</div></div>
+              <div class="res-stat"><div class="v">~60 ms</div><div class="l">CPU runtime · 0.00 px split shift</div></div>
             </div>
           </div>
         </div>
@@ -1736,9 +1738,9 @@
               </div>
             </div>
             <div class="res-stats">
-              <div class="res-stat"><div class="v">81.13 / 100</div><div class="l">Official Pattern 2 score · slot 2</div></div>
               <div class="res-stat"><div class="v">0.9638</div><div class="l">Mean SSIM across all 17 single scans</div></div>
               <div class="res-stat"><div class="v">62 / 68</div><div class="l">Real cuts found (F1 = 0.93)</div></div>
+              <div class="res-stat"><div class="v">6 / 6</div><div class="l">Out-of-distribution layouts improved</div></div>
             </div>
           </div>
         </div>
@@ -1758,7 +1760,7 @@
 
         <div class="s-head">
           <h2 class="s-title">Summary of results</h2>
-          <p class="s-part">Single-frame reconstruction &amp; defect detection across both patterns</p>
+          <p class="s-part">Inputs, technologies, and single-frame results across both patterns</p>
         </div>
 
         <div class="s-body" style="gap: 28px;">
@@ -1767,61 +1769,54 @@
               <tr>
                 <th>Pattern</th>
                 <th>Input</th>
-                <th>Official score</th>
-                <th>SSIM</th>
-                <th>Defect detection</th>
-                <th>CPU runtime</th>
+                <th>Technologies used</th>
+                <th>Key results</th>
+                <th>Stack &amp; runtime</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
                   <div class="sr-track">Pattern 1</div>
-                  <div class="sr-method">VarPro MLE + Group-SURE + Bayes MMSE</div>
+                  <div class="sr-method">Classical statistical</div>
                 </td>
                 <td>
                   <div class="sr-val">1× 500 V</div>
-                  <div class="sr-sub">64 × 64 px</div>
+                  <div class="sr-sub">64 × 64 px · single scan</div>
                 </td>
                 <td>
-                  <div class="sr-score">98.65 <span>/ 100</span></div>
+                  <div class="sr-tech">VarPro Harmonic MLE · Group-SURE</div>
+                  <div class="sr-sub">Bayes MMSE + Exact-Variance Matched Filter</div>
                 </td>
                 <td>
-                  <div class="sr-val">0.9998</div>
-                  <div class="sr-sub">vs. 11-frame ref</div>
+                  <div class="sr-val">0.9998 SSIM</div>
+                  <div class="sr-sub">0 / 1,000 FP · 0.00 px shift</div>
                 </td>
                 <td>
-                  <div class="sr-val">0 / 1,000 FP</div>
-                  <div class="sr-sub">0.00 px split shift</div>
-                </td>
-                <td>
-                  <div class="sr-val">~60 ms</div>
-                  <div class="sr-sub">no training data</div>
+                  <div class="sr-val">~60 ms CPU</div>
+                  <div class="sr-sub">NumPy + SciPy · no training</div>
                 </td>
               </tr>
               <tr>
                 <td>
                   <div class="sr-track">Pattern 2</div>
-                  <div class="sr-method">NumPy U-Net + CI-VMF + BM3D + Whitened Gate</div>
+                  <div class="sr-method">Hybrid neural + non-local</div>
                 </td>
                 <td>
                   <div class="sr-val">1× 1 kV</div>
-                  <div class="sr-sub">216 × 720 px</div>
+                  <div class="sr-sub">216 × 720 px · single scan</div>
                 </td>
                 <td>
-                  <div class="sr-score">81.13 <span>/ 100</span></div>
+                  <div class="sr-tech">Clipping-Aware U-Net · CI-VMF + BM3D</div>
+                  <div class="sr-sub">231k NumPy CNN + 2D-PSD Pre-Whitened Gate</div>
                 </td>
                 <td>
-                  <div class="sr-val">0.9638</div>
-                  <div class="sr-sub">17-frame mean</div>
+                  <div class="sr-val">0.9638 SSIM</div>
+                  <div class="sr-sub">62 / 68 cuts (F1 0.93) · 6 / 6 OOD</div>
                 </td>
                 <td>
-                  <div class="sr-val">62 / 68 cuts</div>
-                  <div class="sr-sub">F1 = 0.93 · 6 / 6 OOD</div>
-                </td>
-                <td>
-                  <div class="sr-val">~15 s</div>
-                  <div class="sr-sub">865 KB weights</div>
+                  <div class="sr-val">~15 s CPU</div>
+                  <div class="sr-sub">NumPy + SciPy · 865 KB weights</div>
                 </td>
               </tr>
             </tbody>
