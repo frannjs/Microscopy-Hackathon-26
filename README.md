@@ -10,8 +10,6 @@
 [![Report](https://img.shields.io/badge/Report-2--Page_PDF-475569?style=flat-square)](https://github.com/frannjs/Microscopy-Hackathon-26/blob/main/submission/project-summary.pdf)
 [![Runtime](https://img.shields.io/badge/Runtime-NumPy_%2B_SciPy_CPU-0F766E?style=flat-square)](#quick-start-and-reproducibility)
 
-> **[Watch the Demo Video (YouTube) →](https://www.youtube.com/watch?v=LByx76paXo0)** · **[Open the Live Web Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View Presentation Slides →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)** · **[Read the 2-Page Report (PDF) →](https://github.com/frannjs/Microscopy-Hackathon-26/blob/main/submission/project-summary.pdf)**
-
 Lightweight, CPU-only solvers (`NumPy` + `SciPy`, zero PyTorch or GPU runtime dependencies) for reconstructing clean semiconductor Scanning Electron Microscopy (SEM) images and detecting nanometer-scale defects from a **single low-dose scan (1×)** across both SPARE challenge tracks, paired with a browser-based optical inspection workbench.
 
 ![Single-frame Pattern 1 and Pattern 2 reconstruction overview](docs/results_overview.png)
@@ -48,8 +46,11 @@ Pattern 1 (`64 × 64 px` periodic line-space grating) suffers from strong shot n
 | 1× 1 kV [1] | 1 | 0.9371 | 1.0000 | `[44, 40]` |
 | Synthetic check (`photon-patch`, seed 2026) | 1 | — | 0.9999 | `[120, 76]` (`0.0 px` err) |
 
+![Pattern 1 intensity profile, frame-count scaling, and disjoint verification](docs/pattern1_analysis.png)
+*Figure 2. Pattern 1 verification: (a) 1D intensity profile across row `y = 40` passing through the defect at `[44, 40]`, (b) fixed-voltage SSIM scaling from 1 to 6 scans against the 0.88 qualifying gate, and (c) disjoint half-stack consistency (`[1, 3, 5]` vs. `[2, 4, 6]`, `0.00 px` shift).*
+
 <details>
-<summary>Diagnostic figures (reconstruction comparison and dose-voltage tradeoff)</summary>
+<summary>Additional Pattern 1 diagnostic plots (full 12-panel comparison and voltage-mix bars)</summary>
 <br />
 
 ![Pattern 1 reconstruction comparison](pattern1/figures/fig1_reconstruction_comparison.png)
@@ -67,6 +68,9 @@ Forensic inspection of the 17 public `1 kV` frames (`216 × 720 px`) identified 
 - **Hard `[0, 1]` sensor clipping (`27.76%`):** `15.08%` clipped at `0.0` and `12.68%` at `1.0` on an 8-bit grid `u[k] = (5 + 17k) / 2078`, compressing plain frame averages by ~30%.
 - **Anisotropic 1D scanline noise:** Pre-clip `σ = 0.400 ± 0.005` with strong horizontal autocorrelation (`ACF_x = [0.75, 0.37, 0.16]`) vs. `ACF_y ≈ 0.00`.
 - **Charging and stage drift:** Multiplicative brightness variation (`A ≈ g·B + b`) and `-1.82 px` drift across the 17-frame burst.
+
+![Pattern 2 physical forensics: censoring map, 2D FFT, noise ACF, and stage drift](docs/pattern2_forensics.png)
+*Figure 3. Pattern 2 physical telemetry from `textured-public` (17 × 1 kV scans): (a) pixelwise `[0, 1]` censoring map (`27.76%` clipped), (b) 2D FFT revealing the `146.45 px` 2-hairpin unit cell, (c) strong horizontal scanline noise correlation vs. uncorrelated vertical noise, and (d) 17-frame subpixel stage drift trajectory.*
 
 ### Single-Frame Pipeline (`1× 1 kV`, slot `2`)
 1. **Clipping-Aware Pure-NumPy U-Net (`FreqSEMUNetV8`, 865 KB) [3, 5]:** 231k-parameter 4-scale residual U-Net trained in `E_clip`-space with automatic 90° structure-tensor canonicalization, executed strictly in `NumPy` + `SciPy`.
@@ -87,6 +91,9 @@ Forensic inspection of the 17 public `1 kV` frames (`216 × 720 px`) identified 
 | Curved paths | 0.141 | 0.461 | +0.320 |
 | Fine pitch (0.5×) | 0.172 | 0.463 | +0.291 |
 | Random granular texture | 0.071 | 0.305 | +0.234 |
+
+![Pattern 2 residual noise, zoomed defect crops, and 6-domain OOD generalization](docs/pattern2_validation.png)
+*Figure 4. Pattern 2 validation from a single `1 kV` scan: (a) removed scanline noise residual (`Raw − Clean`) confirming zero periodic structure leakage, (b) `32 × 32 px` raw vs. reconstructed defect crops for real cuts and added impurities, and (c) single-frame SSIM gains across all 6 unseen synthetic chip layouts.*
 
 ---
 
@@ -133,7 +140,10 @@ Microscopy-Hackathon-26/
 ├── README.md
 ├── requirements.txt
 ├── docs/
-│   └── results_overview.png          # Score-free single-frame reconstruction figure
+│   ├── results_overview.png          # Score-free single-frame reconstruction figure
+│   ├── pattern1_analysis.png         # Pattern 1 profile, scaling, and disjoint proof
+│   ├── pattern2_forensics.png        # Pattern 2 censoring, FFT, ACF, and drift telemetry
+│   └── pattern2_validation.png       # Pattern 2 residual, defect crops, and OOD bars
 ├── pattern1/
 │   ├── run.py                        # Standalone Pattern 1 statistical solver
 │   ├── submission_pattern1.zip       # Portal archive (run.py)
