@@ -3,11 +3,12 @@
 **AISCIA / SPARE · Microscopy Hackathon 2026**  
 **Team `@francoistan`** — Franco Stratta & Kunhe Zhong (TUM School of Computation, Information and Technology)
 
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube_2m21s-DC2626?style=flat-square)](https://www.youtube.com/watch?v=LByx76paXo0)
 [![Live Evaluator](https://img.shields.io/badge/Live_Evaluator-Interactive_Workbench-375C9E?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/)
 [![Presentation](https://img.shields.io/badge/Slides-10--Slide_Deck-162642?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)
 [![Runtime](https://img.shields.io/badge/Runtime-NumPy_%2B_SciPy_CPU-0F766E?style=flat-square)](#quick-start)
 
-> **[Open the Live Interactive SEM Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View the 10-Slide Project Presentation →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)**
+> **[Watch the Demo Video (YouTube) →](https://www.youtube.com/watch?v=LByx76paXo0)** · **[Open the Live Interactive SEM Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View the 10-Slide Project Presentation →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)**
 
 Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch or GPU runtime dependencies) for single-frame low-dose Scanning Electron Microscopy reconstruction and nanometer-scale defect detection across **Pattern 1** and **Pattern 2**, packaged together with an interactive optical SEM evaluator and presentation deck.
 
