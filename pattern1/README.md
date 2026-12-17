@@ -28,3 +28,5 @@ Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained
 ```bash
 python3 pattern1/run.py --inputs /path/to/inputs.json --output prediction_p1.zip
 ```
+
+The portal archive is [`submission_pattern1.zip`](submission_pattern1.zip): `run.py` only, at the archive root. That is the 98.65 run (one 500 V frame, slot 1).

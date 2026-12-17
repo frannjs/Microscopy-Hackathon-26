@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.zip
+!pattern1/submission_pattern1.zip
+!pattern2/submission_pattern2.zip
 .venv/
 venv/
 spare-pattern-1-frames/

@@ -136,12 +136,14 @@ Microscopy-Hackathon-26/
 │   └── results_overview.png      # Single-frame P1 & P2 results showcase
 ├── pattern1/
 │   ├── run.py                    # Standalone Pattern 1 classical solver
+│   ├── submission_pattern1.zip   # Portal archive, 98.65 run (run.py only)
 │   ├── evaluate.py               # Local benchmarks & figure generation
 │   ├── figures/                  # Reconstruction & voltage tradeoff plots
 │   └── README.md
 ├── pattern2/
 │   ├── run.py                    # Standalone Pattern 2 hybrid neural + non-local solver
 │   ├── unet_v8_weights.npz       # 231k-parameter U-Net weights (865 KB, pure NumPy)
+│   ├── submission_pattern2.zip   # Portal archive, 81.13 run (run.py + V8 weights)
 │   ├── evaluate.py               # Local verification scripts
 │   └── README.md
 ├── evaluator/

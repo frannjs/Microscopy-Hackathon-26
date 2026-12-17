@@ -30,11 +30,10 @@ Dose matters more than a second frame. Stay at exactly one frame, and use slot 2
 
 ## Usage
 
+The portal archive in this folder is [`submission_pattern2.zip`](submission_pattern2.zip). It contains only the 81.13 run: `run.py` and `unet_v8_weights.npz` at the archive root.
+
 ```bash
 python3 pattern2/run.py --inputs /path/to/inputs.json --output prediction_p2.zip
-
-# Portal archive: run.py and the V8 weights at the archive root
-zip -j -X pattern2/submission_pattern2.zip pattern2/run.py pattern2/unet_v8_weights.npz
 ```
 
 Declare frame `2` in the 1 kV field. The worker runs this file on the frames you list.
