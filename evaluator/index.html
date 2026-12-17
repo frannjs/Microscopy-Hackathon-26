@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISCIA / SPARE — Low-Dose SEM Evaluator</title>
+  <link rel="icon" type="image/png" href="assets/aiscia-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/aiscia-logo.png" alt="AISCIA" />
+        <span class="brand-wordmark"><span class="brand-slash">/</span> SPARE</span>
+        <span class="brand-spec mono" id="headerSpec">216×720 · 17×1kV</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#workbench" class="active">Workbench</a>
+        <a href="#validation">Validation</a>
+        <a href="#burst">Raw Burst</a>
+        <a href="presentation.html">Slides</a>
+      </nav>
+
+      <div class="top-right">
+        <div class="pattern-switch" role="tablist" aria-label="Dataset Pattern">
+          <button id="sw-p1" role="tab" aria-selected="false" onclick="setPattern('p1')">Pattern 1</button>
+          <button id="sw-p2" class="active" role="tab" aria-selected="true" onclick="setPattern('p2')">Pattern 2</button>
+        </div>
+
+        <a class="gh-btn" id="githubBtn" href="https://github.com/frannjs/Microscopy-Hackathon-26" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>Star on GitHub</span>
+          <span class="gh-stars mono" id="githubStars" style="display:none;"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- WORKBENCH -->
+    <section class="workbench-shell" id="workbench">
+
+      <!-- Left Rail: Runs & Custom Frame Selection -->
+      <aside class="left-rail" aria-label="Evaluated Runs and Frame Selector">
+        <div class="rail-block">
+          <div class="rail-heading">
+            <span>Presets</span>
+            <span class="mono" id="presetCountTag">10</span>
+          </div>
+          <div class="preset-list" id="presetList"></div>
+        </div>
+
+        <div class="slot-builder">
+          <div class="rail-heading" style="padding:0; margin-bottom:2px;">
+            <span>Frame Selector</span>
+            <span class="mono" id="slotBudgetLabel">8 / 8</span>
+          </div>
+          <div class="slot-budget-bar">
+            <div class="slot-budget-fill" id="slotBudgetFill" style="width:100%"></div>
+          </div>
+
+          <div id="slotGroup500Wrap" style="display:none;">
+            <div class="slot-group-label">
+              <span>500 V (1.0×)</span>
+              <span id="cnt500">0</span>
+            </div>
+            <div class="slot-grid" id="slotGrid500"></div>
+          </div>
+
+          <div>
+            <div class="slot-group-label">
+              <span>1 kV (<span id="cost1kLabel">1.0×</span>)</span>
+              <span id="cnt1k">8</span>
+            </div>
+            <div class="slot-grid" id="slotGrid1k"></div>
+          </div>
+
+          <div class="slot-actions">
+            <button class="btn-primary" id="runLiveBtn" onclick="runLiveCustom()">
+              <span id="runLiveBtnText">Run run.py</span>
+            </button>
+            <div class="slot-hint" id="liveComposerHint">
+              Checking local Python server…
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Optical Inspection Stage -->
+      <div class="center-stage">
+        <div class="stage-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="View Mode">
+            <button class="active" data-view="curtain" onclick="setViewMode('curtain')">Curtain</button>
+            <button data-view="side" onclick="setViewMode('side')">Side-by-Side</button>
+            <button data-view="matrix" onclick="setViewMode('matrix')">4-Panel</button>
+            <button data-view="noise" onclick="setViewMode('noise')">Residual</button>
+            <button data-view="clip" onclick="setViewMode('clip')">Clipping</button>
+            <button data-view="fft" onclick="setViewMode('fft')">2D FFT</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="toggle-chip active" id="chipPins">
+              <input type="checkbox" id="chkPins" checked onchange="onTogglePins()" />
+              Markers
+            </label>
+            <label class="toggle-chip active" id="chipLoupe">
+              <input type="checkbox" id="chkLoupe" checked onchange="onToggleLoupe()" />
+              4× Loupe
+            </label>
+            <button class="btn-outline btn-sm" id="btnInjectMode" onclick="toggleInjectMode()" title="Click the SEM scan to inject synthetic defects">
+              + Inject Defect
+            </button>
+          </div>
+        </div>
+
+        <div class="inject-bar" id="injectBar" style="display:none;">
+          <div class="inject-controls">
+            <strong>Synthetic Injector</strong>
+            <span>Click scan to place:</span>
+            <select id="injPolarity" aria-label="Defect polarity">
+              <option value="0.44">Bright (+0.44)</option>
+              <option value="-0.44">Dark (-0.44)</option>
+              <option value="0.36">Faint (+0.36)</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;">
+              r(px)
+              <input type="number" id="injRadius" value="4.0" min="2.0" max="7.5" step="0.5" style="width:56px;" />
+            </label>
+            <span class="mono" id="injCountBadge" style="color:var(--accent-ink);font-weight:600;">0 placed</span>
+          </div>
+          <div class="inject-controls">
+            <button class="btn-outline btn-sm" onclick="clearInjected()">Clear</button>
+            <button class="btn-primary btn-sm" id="btnRunInjected" onclick="runInjectedSandbox()">Evaluate</button>
+          </div>
+        </div>
+
+        <div class="sem-viewport">
+          <div id="stageMount" style="width:100%; display:flex; justify-content:center;"></div>
+
+          <div class="loupe-dock" id="loupeDock">
+            <div class="loupe-cell">
+              <canvas id="loupeRaw" width="112" height="112"></canvas>
+              <span>Raw 4×</span>
+            </div>
+            <div class="loupe-cell">
+              <canvas id="loupeRecon" width="112" height="112"></canvas>
+              <span>Recon 4×</span>
+            </div>
+            <div class="loupe-cell">
+              <canvas id="loupeRef" width="112" height="112"></canvas>
+              <span>Ref 4×</span>
+            </div>
+            <div class="loupe-meta" id="loupeMeta">
+              Hover scan to inspect intensities. Click to lock scanline.
+            </div>
+          </div>
+
+          <div class="pixel-hud" id="pixelHud">
+            <div class="hud-group">
+              <span>XY <b id="hudXY">—</b></span>
+              <span>RAW <b id="hudRaw">—</b></span>
+              <span>RECON <b id="hudRecon">—</b></span>
+              <span>Δ <b id="hudDiff">—</b></span>
+              <span>REF <b id="hudRef">—</b></span>
+            </div>
+            <div class="hud-group">
+              <span id="hudLockHint">Hover to probe · Click to lock</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-panel">
+          <div class="profile-header">
+            <div class="profile-title">
+              <span>Scanline Profile</span>
+              <span class="mono row-tag" id="profileRowTag">y = 108</span>
+              <input type="range" id="profileRowSlider" min="0" max="215" value="108" style="width:128px; accent-color:var(--accent);" oninput="setProfileRow(parseInt(this.value,10))" aria-label="Scanline row Y" />
+            </div>
+            <div class="profile-legend">
+              <span class="legend-dot"><i style="background:#94A3B8;"></i>Raw</span>
+              <span class="legend-dot"><i style="background:#2563EB;"></i>Recon</span>
+              <span class="legend-dot"><i style="background:#0F766E;"></i>Ref</span>
+            </div>
+          </div>
+          <div class="profile-svg-wrap">
+            <svg id="profileSvg" viewBox="0 0 720 112" preserveAspectRatio="none" aria-label="1D intensity cross-section"></svg>
+          </div>
+        </div>
+
+        <div class="stage-caption" id="scenarioCaption"></div>
+      </div>
+
+      <!-- Right Rail: Quantitative Inspector -->
+      <aside class="right-rail" aria-label="Metrics Inspector">
+        <div class="inspector-tabs" role="tablist">
+          <button class="active" data-tab="overview" onclick="setInspectorTab('overview')">Summary</button>
+          <button data-tab="forensics" onclick="setInspectorTab('forensics')">Signal</button>
+          <button data-tab="pipeline" onclick="setInspectorTab('pipeline')">Method</button>
+        </div>
+        <div class="inspector-body" id="inspectorBody"></div>
+      </aside>
+
+    </section>
+
+    <!-- VALIDATION & LIVE LEADERBOARD (Pattern-Specific) -->
+    <section class="panel-section" id="validation">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="valTitle">Pattern 2 Validation</h2>
+          <p class="panel-sub" id="valSub">Ablations, multi-domain benchmarks, disjoint splits, and live portal standings.</p>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="btnRefreshLb" onclick="fetchLiveLeaderboard(true)">
+          ↻ Refresh Leaderboard
+        </button>
+      </div>
+
+      <div class="val-card">
+        <div class="val-layout">
+          <div class="val-tabs" id="valTabs"></div>
+          <div class="val-stage" id="valStage"></div>
+        </div>
+        <div class="disjoint-strip" id="disjointStrip"></div>
+      </div>
+    </section>
+
+    <!-- RAW ACQUISITION BURST -->
+    <section class="panel-section" id="burst">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="burstTitle">Raw Acquisition Sequence</h2>
+          <p class="panel-sub" id="burstSub">Per-frame noise, clipping fraction, and subpixel stage drift across the burst.</p>
+        </div>
+      </div>
+
+      <div class="burst-card">
+        <div class="burst-controls">
+          <button class="btn-primary btn-sm" id="playBtn" onclick="togglePlay()" style="min-width:86px;">▶ Play</button>
+          <input class="burst-scrubber" type="range" id="frameSlider" min="0" max="16" value="0" oninput="jumpFrame(parseInt(this.value, 10))" aria-label="Frame scrubber" />
+          <div class="burst-readout tabular" id="filmReadout"><strong>1KV #01</strong></div>
+          <button class="btn-outline btn-sm" onclick="toggleCurrentBurstSlot()">+ Toggle Slot</button>
+        </div>
+
+        <div class="burst-body">
+          <div class="burst-stage">
+            <img id="burstImg" alt="Raw SEM frame" />
+          </div>
+
+          <div class="burst-telemetry">
+            <div>
+              <h4>Stage Drift (dx, dy)</h4>
+              <div class="drift-chart-box">
+                <svg id="driftSvg" viewBox="0 0 320 110" preserveAspectRatio="none" aria-label="Stage drift plot"></svg>
+              </div>
+            </div>
+
+            <div>
+              <h4>Frame Statistics</h4>
+              <div class="kv-grid" id="burstFrameStats"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-sheet">
+          <div class="sheet-grid" id="contactGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tech-footer">
+      <span>AISCIA / SPARE Low-Dose SEM Evaluator</span>
+      <span class="mono" id="footerMeta">NumPy + SciPy</span>
+    </footer>
+
+  </main>
+
+  <div class="live-toast" id="liveToast" role="status" aria-live="polite">
+    <span class="spinner" id="toastSpinner"></span>
+    <span id="toastText">Running evaluation…</span>
+  </div>
+
+  <script src="assets/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.zip
+.venv/
+venv/
+spare-pattern-1-frames/
+spare-pattern-2-frames/
