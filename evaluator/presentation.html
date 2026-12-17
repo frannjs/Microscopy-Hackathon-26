@@ -406,43 +406,58 @@
 
     .takeaway { font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
 
-    /* Team Slide (Slide 2) */
-    .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-    .team-card {
-      border: 1px solid var(--line);
-      border-top: 2.5px solid var(--blue);
-      padding: 24px 26px;
-      background: #FFFFFF;
+    /* Team Slide (Slide 2 — Pure minimal: Photo, Name, Email, LinkedIn) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .team-person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .team-photo {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      border: 2px solid var(--line-mid);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: -0.02em;
     }
-    .team-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .team-name { margin: 0; font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-    .team-affil { font-size: 14px; color: var(--sec); }
+    .team-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .team-name { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
     .team-email {
-      margin-top: 6px;
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--blue);
       text-decoration: none;
       font-weight: 500;
     }
     .team-email:hover { text-decoration: underline; }
-    .team-li { font-size: 12px; color: var(--muted); text-decoration: none; font-family: var(--font-mono); }
+    .team-li { font-size: 13px; color: var(--sec); text-decoration: none; font-family: var(--font-mono); }
     .team-li:hover { color: var(--blue); text-decoration: underline; }
-    .team-qr {
-      width: 108px;
-      height: 108px;
-      padding: 6px;
-      border: 1px solid var(--line-mid);
-      border-radius: 6px;
-      background: #FFFFFF;
-      flex-shrink: 0;
-      display: block;
-    }
-    .team-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
     /* Grid Overview Modal */
     .overview {
@@ -569,53 +584,34 @@
       </section>
 
       <!-- SLIDE 02: ABOUT US -->
-      <section class="slide" data-title="About us · Team @francoistan">
+      <section class="slide" data-title="Team @francoistan">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
-          <h2 class="s-title">About us — Team <code>@francoistan</code></h2>
-          <p class="s-part">Technical University of Munich (TUM) · Microscopy Hackathon 2026</p>
+          <h2 class="s-title">Team <code>@francoistan</code></h2>
+          <p class="s-part">Technical University of Munich (TUM)</p>
         </div>
 
-        <div class="s-body" style="gap: 28px;">
+        <div class="s-body">
           <div class="team-grid">
-            <div class="team-card">
-              <div class="team-info">
-                <h3 class="team-name">Franco Stratta</h3>
-                <div class="team-affil">Technical University of Munich (TUM)</div>
-                <a class="team-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
-                <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
+            <div class="team-person">
+              <div class="team-photo">
+                <span>FS</span>
+                <img src="assets/photo-franco.jpg" alt="Franco Stratta" onerror="this.style.display='none'" />
               </div>
-              <a class="team-qr" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
-                <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
-              </a>
+              <h3 class="team-name">Franco Stratta</h3>
+              <a class="team-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
+              <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
             </div>
 
-            <div class="team-card">
-              <div class="team-info">
-                <h3 class="team-name">Kunhe Zhong</h3>
-                <div class="team-affil">Technical University of Munich (TUM)</div>
-                <a class="team-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
-                <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
+            <div class="team-person">
+              <div class="team-photo">
+                <span>KZ</span>
+                <img src="assets/photo-kunhe.jpg" alt="Kunhe Zhong" onerror="this.style.display='none'" />
               </div>
-              <a class="team-qr" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
-                <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
-              </a>
-            </div>
-          </div>
-
-          <div class="stat-row">
-            <div>
-              <div class="stat-val">98.65 / 100</div>
-              <div class="stat-lbl">Best team on the Pattern 1 leaderboard using a single 500 V scan</div>
-            </div>
-            <div>
-              <div class="stat-val">100% Classical</div>
-              <div class="stat-lbl">Pure NumPy + SciPy physics-informed solvers — CPU-only, zero neural weights</div>
-            </div>
-            <div>
-              <div class="stat-val">Open Source</div>
-              <div class="stat-lbl">Both solvers &amp; interactive local SEM evaluator published on GitHub</div>
+              <h3 class="team-name">Kunhe Zhong</h3>
+              <a class="team-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
+              <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
             </div>
           </div>
         </div>
