@@ -13,7 +13,7 @@ from pptx.util import Inches
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BASE_URL = "http://127.0.0.1:8765/presentation.html"
-NUM_SLIDES = 11
+NUM_SLIDES = 10
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"

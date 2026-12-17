@@ -1199,6 +1199,65 @@
       }
     }
 
+
+    /* Pattern flow: Problem -> Solution -> Result (identical for P1 and P2) */
+    .phase-tag {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue);
+      margin-bottom: 7px;
+    }
+    .phase-steps { display: inline-flex; gap: 4px; }
+    .phase-steps i { width: 22px; height: 3px; border-radius: 2px; background: var(--line-mid); display: inline-block; }
+    .phase-steps i.on { background: var(--blue); }
+
+    .pb-grid { display: grid; gap: 48px; align-items: center; }
+    .pb-visual { display: flex; flex-direction: column; }
+    .pb-visual .sem-frame:has(.sq-xl) { align-self: center; width: max-content; }
+    .pb-list { display: flex; flex-direction: column; gap: 22px; }
+    .pb-item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .pb-num {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #FFFFFF;
+      font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pb-num.sm { width: 28px; height: 28px; font-size: 13px; }
+    .pb-title { margin: 3px 0 4px; font-size: 18.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .pb-desc { margin: 0; font-size: 14px; color: var(--sec); line-height: 1.45; }
+    .goal-line { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; font-weight: 600; color: var(--blue); }
+    .sem-inner.sq-xl { width: 330px; height: 330px; }
+    .sem-inner.sq-res { width: 300px; height: 300px; }
+    .sem-inner.sq-sol { width: 112px; height: 112px; }
+
+    .sol-table { display: flex; flex-direction: column; }
+    .sol-row {
+      display: grid; grid-template-columns: 250px 26px 290px 26px 1fr;
+      gap: 0 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line);
+    }
+    .sol-head-row { padding: 0 0 6px; border-top: none; }
+    .sol-head-row span {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--sec);
+    }
+    .sol-prob { display: flex; align-items: center; gap: 12px; }
+    .sol-prob p { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .sol-arrow { font-size: 20px; color: var(--blue); text-align: center; }
+    .sol-method { background: var(--blue-soft); border-left: 3px solid var(--blue); padding: 11px 14px; }
+    .sol-method strong { display: block; font-size: 15px; color: var(--blue); margin-bottom: 3px; }
+    .sol-method span { font-size: 12.5px; color: var(--sec); line-height: 1.4; }
+    .sol-vis { display: flex; align-items: center; gap: 10px; }
+    .sol-vis .sem-well { padding: 3px; }
+    .vis-cell { display: flex; flex-direction: column; gap: 3px; }
+    .pano-cell { width: 400px; }
+    .vis-cap { font-family: var(--font-mono); font-size: 10px; color: var(--sec); }
+    .pair-arrow { font-size: 16px; color: var(--sec); }
+
+    .res-grid { display: grid; gap: 44px; align-items: center; }
+    .res-vis { display: flex; gap: 16px; }
+    .res-stats { display: flex; flex-direction: column; gap: 26px; }
+    .res-stat { border-left: 3px solid var(--blue); padding-left: 16px; }
+    .res-stat .v { font-size: 38px; font-weight: 700; color: var(--blue); letter-spacing: -0.02em; line-height: 1; }
+    .res-stat .l { margin-top: 6px; font-size: 13.5px; color: var(--sec); }
+
     /* Clean 1280x720 screenshot export mode (?clean=1) */
     body.clean-export {
       background: transparent;
@@ -1236,7 +1295,7 @@
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
       <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
-      <span class="counter tabular" id="counter">01 / 11</span>
+      <span class="counter tabular" id="counter">01 / 10</span>
       <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
       <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pptx" download="AISCIA_Microscopy_Hackathon_2026.pptx" title="Download 16:9 PowerPoint deck">Export PPTX</a>
       <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">Export PDF</a>
@@ -1264,8 +1323,6 @@
           <div>
             <p class="kicker">AISCIA / SPARE · Microscopy Hackathon 2026</p>
             <h1 class="cover-title">Low-Dose SEM Reconstruction &amp; Defect Detection</h1>
-            <p class="cover-sub">Single-frame reconstruction &amp; defect detection: classical MLE (Pattern 1) and
-              hybrid neural–non-local modeling (Pattern 2).</p>
 
             <div class="cover-meta">
               <div class="cover-authors">Franco Stratta &amp; Kunhe Zhong · Team <code>@francoistan</code></div>
@@ -1310,7 +1367,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-            <span>1 / 11</span>
+            <span>1 / 10</span>
           </div>
         </div>
       </section>
@@ -1356,569 +1413,277 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Team @francoistan</span>
-            <span>2 / 11</span>
+            <span>2 / 10</span>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 03: THE PROBLEM -->
-      <section class="slide" data-title="The problem: Low-dose SEM">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
+      <!-- PATTERN 1 · 1 PROBLEM -->
+      <section class="slide" data-title="Pattern 1: Problem">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <div class="s-head">
-          <h2 class="s-title">The problem: dose vs. fidelity in semiconductor SEM</h2>
-          <p class="s-part">Why low-dose wafer inspection breaks standard denoisers — and what our solvers must recover
-          </p>
-        </div>
-
-        <div class="s-body" style="gap: 20px;">
-          <div class="prob-grid">
-            <div class="prob-card">
-              <span class="prob-num">01 · DOSE &amp; THROUGHPUT</span>
-              <h3 class="prob-title">High electron dose damages wafers</h3>
-              <p class="prob-desc">Acquiring long multi-frame high-voltage stacks shrinks delicate resist lines and
-                bottlenecks inline fab metrology. We must work from minimal scans.</p>
-            </div>
-            <div class="prob-card">
-              <span class="prob-num">02 · NOISE &amp; CLIPPING</span>
-              <h3 class="prob-title">Low dose buries true structure</h3>
-              <p class="prob-desc">Dropping dose introduces severe shot noise, horizontally correlated scanline noise
-                (<code>σ = 0.40</code>), and up to <code>27.8%</code> hard <code>[0, 1]</code> sensor clipping.</p>
-            </div>
-            <div class="prob-card">
-              <span class="prob-num">03 · DRIFT &amp; FALSE ALARMS</span>
-              <h3 class="prob-title">Artifacts mimic real defects</h3>
-              <p class="prob-desc">Subpixel stage drift (<code>-1.8 px</code>), local SEM charging shadows, and periodic
-                line layouts easily trigger false alarms or hide true nanometer defects.</p>
-            </div>
-          </div>
-
-          <div class="case-row">
-            <div class="case-box">
-              <div class="sem-well" style="padding:5px;">
-                <div class="sem-inner sq-sm pixelated"><img id="s3ProbP1" alt="Raw Pattern 1" /></div>
-              </div>
-              <div class="case-text">
-                <div class="case-kicker">Case 1 · Pattern 1 (64×64, 500 V)</div>
-                <h4>Single-frame periodic stripes</h4>
-                <p>Goal: reconstruct the full film and localize a subtle nanometer defect from just <strong>1× 500 V
-                    scan</strong> without multi-frame 1 kV averaging.</p>
-              </div>
-            </div>
-
-            <div class="case-box pano-case">
-              <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                <span class="case-kicker">Case 2 · Pattern 2 (216×720, 1 kV) — Textured CD-SEM</span>
-                <span class="mono" style="font-size:10.5px; color:var(--sec);">Raw 1f · 27.8% clipped · ≤ 8 scans</span>
-              </div>
-              <div class="sem-well" style="padding:4px;">
-                <div class="sem-inner pano"><img id="s3ProbP2" alt="Raw Pattern 2" /></div>
-              </div>
-              <div class="case-text">
-                <p>Goal: jointly de-clip, register drifting frames, preserve 2-hairpin textures &amp; charging
-                  boundaries, and detect true anomalies with zero false positives.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="takeaway">Goal: recover clean structure and defect coordinates from as few low-dose scans as
-            possible.</div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Problem Statement</span>
-            <span>3 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 02: PATTERN 1 — VISUAL RESULTS + METHOD -->
-      <section class="slide" data-title="Pattern 1: Visuals & method">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Pattern 1: one 500 V scan recovers film &amp; defect cleanly</h2>
-          <p class="s-part">Real <code>pattern-1</code> (64×64 px, ~60 ms CPU) · shared [0, 1] grayscale scale</p>
+          <div class="phase-tag">Pattern 1 · Problem<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
+          <h2 class="s-title">Pattern 1: find one defect in a single noisy 500 V scan</h2>
+          <p class="s-part">64 × 64 px periodic grating · one scan at the lowest dose</p>
         </div>
 
         <div class="s-body">
-          <div class="grid-4">
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner sq-lg pixelated"><img id="s2Raw" alt="P1 raw" /></div>
-              </div>
-              <div class="sem-label">Raw 1× 500 V [1]<span>SSIM 0.7732</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner sq-lg pixelated" id="s2ReconWrap"><img id="s2Recon" alt="P1 recon" /></div>
-              </div>
-              <div class="sem-label">Reconstructed (Ours)<span>SSIM 0.9998</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner sq-lg pixelated"><img id="s2Diff" alt="P1 residual" /></div>
-              </div>
-              <div class="sem-label">Removed Noise<span>Zero structure</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner sq-lg pixelated"><img id="s2Ref" alt="P1 ref" /></div>
-              </div>
-              <div class="sem-label">5× 1 kV Reference<span>Empirical ref</span></div>
-            </div>
-          </div>
-
-          <div class="split-2" style="grid-template-columns: 1.16fr 0.84fr; align-items: stretch;">
-            <div class="chart-box" style="justify-content:space-between;">
-              <div class="profile-head">
-                <strong>1D intensity cross-section across defect (y = 40, hit at [44, 40])</strong>
-                <span class="mono" style="font-size:10px;"><span style="color:#9AA5B1;">—</span> Raw &nbsp;<span
-                    style="color:#375C9E;">—</span> Ours &nbsp;<span style="color:#171717;">—</span> Ref</span>
-              </div>
-              <svg id="s2ProfileSvg" viewBox="0 0 640 112" preserveAspectRatio="none"></svg>
-            </div>
-
-            <div class="chart-box" style="justify-content:center;">
-              <div class="mini-steps">
-                <div class="mini-step">
-                  <span class="mini-idx">01</span>
-                  <p><strong>VarPro MLE &amp; Group-SURE:</strong> Analytical <code>L-BFGS-B</code> 2D frequencies +
-                    periodic harmonic shrinkage (<code>p&lt;10⁻⁶</code>).</p>
-                </div>
-                <div class="mini-step">
-                  <span class="mini-idx">02</span>
-                  <p><strong>2nd-Order Bayes MMSE:</strong> Unscented Laplace predictive mean — beats an 8-param CRLB
-                    oracle (<code>0.99514</code> vs <code>0.99472</code>).</p>
-                </div>
-                <div class="mini-step">
-                  <span class="mini-idx">03</span>
-                  <p><strong>Exact-Variance Detection:</strong> Reflect-border noise map + 90° quadrature phase channel
-                    &amp; BMA shapes.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>4 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 03: PATTERN 1 — QUANTITATIVE PROOF + ZOOMS + CURVE -->
-      <section class="slide" data-title="Pattern 1: Efficiency & proof">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Pattern 1: 98.65 / 100 at minimum dose, 0 / 1,000 FPs</h2>
-          <p class="s-part">Single-frame 500 V matches multi-frame 1 kV quality across disjoint splits &amp; synthetic
-            benchmarks</p>
-        </div>
-
-        <div class="s-body">
-          <div class="split-2" style="grid-template-columns: 0.96fr 1.04fr; align-items: stretch;">
-            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-              <div class="chart-box">
-                <div class="chart-head">Defect-Box 4× Zoom ([34..54, 30..50])<span>boxSSIM 0.9973</span></div>
-                <div class="grid-3" style="gap:10px;">
-                  <div class="sem-frame">
-                    <div class="sem-well">
-                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRaw" width="104" height="104"></canvas>
-                      </div>
-                    </div>
-                    <div class="sem-label" style="font-size:10.5px;">Raw 500V<span>1f</span></div>
-                  </div>
-                  <div class="sem-frame">
-                    <div class="sem-well">
-                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRec" width="104" height="104"></canvas>
-                      </div>
-                    </div>
-                    <div class="sem-label" style="font-size:10.5px;">Ours<span>1f</span></div>
-                  </div>
-                  <div class="sem-frame">
-                    <div class="sem-well">
-                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRef" width="104" height="104"></canvas>
-                      </div>
-                    </div>
-                    <div class="sem-label" style="font-size:10.5px;">5×1kV Ref<span>ref</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="chart-box">
-                <div class="chart-head">Disjoint 500 V Splits · Inter-Split SSIM 0.9998<span>0.00 px shift</span></div>
-                <div style="display:grid; grid-template-columns: auto auto 1fr; gap:12px; align-items:center;">
-                  <div class="sem-frame">
-                    <div class="sem-well" style="padding:4px;">
-                      <div class="sem-inner sq-xs pixelated" id="s3SplitAWrap"><img id="s3SplitA" alt="Split A" /></div>
-                    </div>
-                    <div class="sem-label" style="font-size:10px;">Split A [1,3,5]<span>[44,40]</span></div>
-                  </div>
-                  <div class="sem-frame">
-                    <div class="sem-well" style="padding:4px;">
-                      <div class="sem-inner sq-xs pixelated" id="s3SplitBWrap"><img id="s3SplitB" alt="Split B" /></div>
-                    </div>
-                    <div class="sem-label" style="font-size:10px;">Split B [2,4,6]<span>[44,40]</span></div>
-                  </div>
-                  <div style="font-size:11.8px; color:var(--sec); line-height:1.45;">
-                    Zero shared frames between splits yet identical <code>[44, 40]</code> hit; <code>0.0 px</code> error
-                    on <code>photon-patch</code> &amp; <code>F1=1.00</code> on 60-field stress suite.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="chart-box" style="justify-content:space-between;">
-              <div class="chart-head">Acquisition Efficiency · SSIM vs. Frame Count<span>11-frame reference</span></div>
-              <svg id="s3CurveSvg" viewBox="0 0 540 275" preserveAspectRatio="xMidYMid meet"></svg>
-              <div
-                style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--sec); white-space:nowrap;">
-                <span><b style="color:#375C9E;">●</b> Ours (500 V)</span>
-                <span><b style="color:#64748B;">--■--</b> Simple Avg (1 kV)</span>
-                <span><b style="color:#D97706;">--●--</b> Simple Avg (500 V)</span>
-                <span><b style="color:#DC2626;">···</b> Gate 0.88</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="stat-row">
-            <div>
-              <div class="stat-val">98.65 / 100</div>
-              <div class="stat-lbl">Pattern 1 score using a single 500 V scan (slot 1)</div>
-            </div>
-            <div>
-              <div class="stat-val">0.00 px</div>
-              <div class="stat-lbl">Coordinate shift between disjoint splits A [1,3,5] and B [2,4,6]</div>
-            </div>
-            <div>
-              <div class="stat-val">0 / 1,000</div>
-              <div class="stat-lbl">False positives across 1,000 defect-free single-frame 500 V trials</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>5 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 04: PATTERN 2 FORENSICS (4 LIVE DIAGNOSTICS) -->
-      <section class="slide" data-title="Pattern 2: Physical forensics">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Pattern 2 forensics: 3 hidden physical distortions</h2>
-          <p class="s-part">Live telemetry from <code>textured-public</code> (17 × 1 kV frames, 216 × 720 px) driving
-            our physics model</p>
-        </div>
-
-        <div class="s-body">
-          <div class="grid-2">
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner pano"><img id="s4Clip" alt="P2 clipping map" /></div>
-              </div>
-              <div class="sem-label">1. Pixelwise censoring map<span>15.08% at 0.0 · 12.68% at 1.0</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well">
-                <div class="sem-inner pano"><img id="s4Fft" alt="P2 FFT" /></div>
-              </div>
-              <div class="sem-label">2. 2D FFT power spectrum<span>P₁ = 73.2 px · P₂ = 146.45 px</span></div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">3. Measured Noise Spatial ACF (lags 1–6 px)<span><b style="color:#375C9E;">■</b> X
-                  (scanline) &nbsp;<b style="color:#0F766E;">■</b> Y (vertical)</span></div>
-              <svg id="s4AcfSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
-            </div>
-            <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">4. 17-Frame Subpixel Stage Drift Trajectory<span><b style="color:#375C9E;">—</b>
-                  dx &nbsp;<b style="color:#0F766E;">—</b> dy (px)</span></div>
-              <svg id="s4DriftSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
-            </div>
-          </div>
-
-          <div class="forensic-strip">
-            <div class="f-item">
-              <div class="f-num">1</div>
-              <div>
-                <div class="f-title">27.76% hard [0, 1] clipping</div>
-                <div class="f-desc">Exact 8-bit grid <code>u[k] = (5+17k)/2078</code>. Simple averaging compresses true
-                  contrast by ~30%.</div>
-              </div>
-            </div>
-            <div class="f-item">
-              <div class="f-num">2</div>
-              <div>
-                <div class="f-title">Correlated 1D scanline noise</div>
-                <div class="f-desc">Pre-clip <code>σ = 0.400 ± 0.005</code> with <code>ACF_x = [0.75, 0.37, 0.16]</code>
-                  vs. <code>ACF_y ≈ 0.00</code>.</div>
-              </div>
-            </div>
-            <div class="f-item">
-              <div class="f-num">3</div>
-              <div>
-                <div class="f-title">2P unit cell, charging &amp; drift</div>
-                <div class="f-desc"><code>146.45 px</code> 2-hairpin period, multiplicative charging
-                  <code>A ≈ g·B + b</code>, and <code>-1.82 px</code> drift.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Pattern 2 Forensics</span>
-            <span>6 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 07: PATTERN 2 — HYBRID NEURAL + NON-LOCAL ARCHITECTURE -->
-      <section class="slide" data-title="Pattern 2: Hybrid neural–non-local architecture">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Pattern 2: hybrid NumPy U-Net + non-local filtering from 1 scan</h2>
-          <p class="s-part">Single-frame <code>1× 1 kV</code> combines a compact 231k-param U-Net (<code>865 KB</code>)
-            with self-supervised virtual multi-frame BM3D</p>
-        </div>
-
-        <div class="s-body">
-          <div class="split-2" style="grid-template-columns: 0.82fr 1.18fr; align-items: stretch;">
-            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div class="pb-grid" style="grid-template-columns: 0.78fr 1.22fr;">
+            <div class="pb-visual">
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;">
-                  <div class="sem-inner pano"><img id="s5Raw1f" alt="P2 raw 1f" /></div>
+                <div class="sem-well"><div class="sem-inner sq-xl pixelated"><img id="p1ProbRaw" alt="Raw 1× 500 V scan" /></div></div>
+                <div class="sem-label">Raw 1× 500 V scan<span>SSIM 0.77</span></div>
+              </div>
+            </div>
+            <div class="pb-list">
+              <div class="pb-item">
+                <div class="pb-num">1</div>
+                <div>
+                  <h3 class="pb-title">Unknown grating geometry</h3>
+                  <p class="pb-desc">Pitch, angle and line profile must be estimated from the noisy scan itself.</p>
                 </div>
-                <div class="sem-label">Raw single 1 kV scan [slot 2]<span>27.8% clipped · σ = 0.40</span></div>
+              </div>
+              <div class="pb-item">
+                <div class="pb-num">2</div>
+                <div>
+                  <h3 class="pb-title">Heavy shot noise at 500 V</h3>
+                  <p class="pb-desc">Low dose keeps the wafer safe but buries the lines in pixel noise.</p>
+                </div>
+              </div>
+              <div class="pb-item">
+                <div class="pb-num">3</div>
+                <div>
+                  <h3 class="pb-title">One subtle defect, no false alarms</h3>
+                  <p class="pb-desc">A tiny bump must be located exactly without flagging noise.</p>
+                </div>
+              </div>
+              <div class="goal-line">Goal: clean image + exact defect location, without extra dose.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Pattern 1 · Problem</span>
+            <span>3 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATTERN 1 · 2 SOLUTION -->
+      <section class="slide" data-title="Pattern 1: Solution">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="s-head">
+          <div class="phase-tag">Pattern 1 · Solution<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
+          <h2 class="s-title">Pattern 1: one method per problem</h2>
+          <p class="s-part">Pure NumPy + SciPy · ~60 ms on CPU · no training data</p>
+        </div>
+
+        <div class="s-body">
+          <div class="sol-table">
+            <div class="sol-row sol-head-row">
+              <span>Problem</span><span></span><span>Method</span><span></span><span>What it does</span>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">1</div><p>Unknown grating geometry</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>VarPro harmonic MLE</strong><span>Fits pitch, angle and harmonic profile directly from the scan.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><img id="p1SolFftRaw" alt="Raw spectrum" /></div></div><div class="vis-cap">Raw spectrum</div></div><div class="pair-arrow">→</div><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><img id="p1SolFftRec" alt="Fitted harmonics" /></div></div><div class="vis-cap">Fitted harmonics</div></div></div>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">2</div><p>Heavy shot noise at 500&nbsp;V</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>Group-SURE + Bayes MMSE</strong><span>Shrinks noise in harmonic space, keeps sharp line edges.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><img id="p1SolRaw" alt="Raw 500 V" /></div></div><div class="vis-cap">Raw 500 V</div></div><div class="pair-arrow">→</div><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><img id="p1SolRec" alt="Denoised" /></div></div><div class="vis-cap">Denoised</div></div></div>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">3</div><p>One subtle defect, no false alarms</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>Exact-variance matched filter</strong><span>Tests the residual against the exact noise map per pixel.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><canvas id="p1SolZoomRaw" width="112" height="112"></canvas></div></div><div class="vis-cap">Raw zoom</div></div><div class="pair-arrow">→</div><div class="vis-cell"><div class="sem-well"><div class="sem-inner sq-sol pixelated"><canvas id="p1SolZoomRec" width="112" height="112"></canvas></div></div><div class="vis-cap">Defect [44, 40]</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Pattern 1 · Solution</span>
+            <span>4 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATTERN 1 · 3 RESULT -->
+      <section class="slide" data-title="Pattern 1: Result">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="s-head">
+          <div class="phase-tag">Pattern 1 · Result<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
+          <h2 class="s-title">Pattern 1: one 500 V scan matches the multi-frame reference</h2>
+          <p class="s-part">Real <code>pattern-1</code> data · slot 1 only</p>
+        </div>
+
+        <div class="s-body">
+          <div class="res-grid" style="grid-template-columns: 1.2fr 0.8fr;">
+            <div class="res-vis" style="flex-direction:row;">
+              <div class="sem-frame">
+                <div class="sem-well"><div class="sem-inner sq-res pixelated" id="p1ResRecWrap"><img id="p1ResRec" alt="Ours · 1× 500 V" /></div></div>
+                <div class="sem-label">Ours · 1× 500 V<span>defect [44, 40]</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;">
-                  <div class="sem-inner pano" id="s5Rec1fWrap"><img id="s5Rec1f" alt="P2 hybrid 1f" /></div>
+                <div class="sem-well"><div class="sem-inner sq-res pixelated"><img id="p1ResRef" alt="Multi-frame reference" /></div></div>
+                <div class="sem-label">Multi-frame reference<span>more dose</span></div>
+              </div>
+            </div>
+            <div class="res-stats">
+              <div class="res-stat"><div class="v">98.65 / 100</div><div class="l">Official Pattern 1 score</div></div>
+              <div class="res-stat"><div class="v">0.9998</div><div class="l">SSIM vs. reference from a single scan</div></div>
+              <div class="res-stat"><div class="v">0 / 1,000</div><div class="l">False alarms on defect-free scans</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Pattern 1 · Result</span>
+            <span>5 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATTERN 2 · 1 PROBLEM -->
+      <section class="slide" data-title="Pattern 2: Problem">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="s-head">
+          <div class="phase-tag">Pattern 2 · Problem<span class="phase-steps"><i class="on"></i><i></i><i></i></span></div>
+          <h2 class="s-title">Pattern 2: recover every cut from one clipped, streaky 1 kV scan</h2>
+          <p class="s-part">216 × 720 px textured CD-SEM · one scan</p>
+        </div>
+
+        <div class="s-body">
+          <div class="pb-grid" style="grid-template-columns: 1.25fr 0.75fr;">
+            <div class="pb-visual">
+              <div class="sem-frame">
+                <div class="sem-well"><div class="sem-inner pano"><img id="p2ProbRaw" alt="Raw 1× 1 kV scan" /></div></div>
+                <div class="sem-label">Raw 1× 1 kV scan<span>27.8% clipped</span></div>
+              </div>
+            </div>
+            <div class="pb-list">
+              <div class="pb-item">
+                <div class="pb-num">1</div>
+                <div>
+                  <h3 class="pb-title">27.8% of pixels clipped</h3>
+                  <p class="pb-desc">The sensor saturates at 0 and 1, so plain averaging loses ~30% contrast.</p>
                 </div>
-                <div class="sem-label">Ours · 1× 1 kV Hybrid (f02)<span>E_clip 0.970 · 4/4 cuts · 0 FP</span></div>
+              </div>
+              <div class="pb-item">
+                <div class="pb-num">2</div>
+                <div>
+                  <h3 class="pb-title">Streaky noise + charging</h3>
+                  <p class="pb-desc">Noise (σ = 0.40) is correlated along scan lines; brightness drifts slowly.</p>
+                </div>
+              </div>
+              <div class="pb-item">
+                <div class="pb-num">3</div>
+                <div>
+                  <h3 class="pb-title">Texture mimics defects</h3>
+                  <p class="pb-desc">Leftover streaks and drift look like cuts and trigger false alarms.</p>
+                </div>
+              </div>
+              <div class="goal-line">Goal: clean image + every real cut, without false alarms.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Pattern 2 · Problem</span>
+            <span>6 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATTERN 2 · 2 SOLUTION -->
+      <section class="slide" data-title="Pattern 2: Solution">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="s-head">
+          <div class="phase-tag">Pattern 2 · Solution<span class="phase-steps"><i></i><i class="on"></i><i></i></span></div>
+          <h2 class="s-title">Pattern 2: one method per problem</h2>
+          <p class="s-part">231k-param U-Net executed in NumPy · ~15 s on CPU</p>
+        </div>
+
+        <div class="s-body">
+          <div class="sol-table">
+            <div class="sol-row sol-head-row">
+              <span>Problem</span><span></span><span>Method</span><span></span><span>What it does</span>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">1</div><p>27.8% of pixels clipped</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>Clipping-aware U-Net</strong><span>Small U-Net trained on the clipped-signal model, run in pure NumPy.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell pano-cell"><div class="sem-well"><div class="sem-inner pano"><img id="p2SolClip" alt="Clipped pixels · orange = 1, teal = 0" /></div></div><div class="vis-cap">Clipped pixels · orange = 1, teal = 0</div></div></div>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">2</div><p>Streaky noise + charging</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>Non-local filtering (CI-VMF + BM3D)</strong><span>Removes charging, averages repeated structures across the chip.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell pano-cell"><div class="sem-well"><div class="sem-inner pano"><img id="p2SolDiff" alt="Removed noise · no structure leaks" /></div></div><div class="vis-cap">Removed noise · no structure leaks</div></div></div>
+            </div>
+            <div class="sol-row">
+              <div class="sol-prob"><div class="pb-num sm">3</div><p>Texture mimics defects</p></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-method"><strong>Pre-whitened evidence gate</strong><span>Keeps a cut only if the raw scan confirms it after whitening.</span></div>
+              <div class="sol-arrow">→</div>
+              <div class="sol-vis"><div class="vis-cell pano-cell"><div class="sem-well"><div class="sem-inner pano" id="p2SolRecWrap"><img id="p2SolRec" alt="4 / 4 cuts · 0 false alarms" /></div></div><div class="vis-cap">4 / 4 cuts · 0 false alarms</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Pattern 2 · Solution</span>
+            <span>7 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATTERN 2 · 3 RESULT -->
+      <section class="slide" data-title="Pattern 2: Result">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="s-head">
+          <div class="phase-tag">Pattern 2 · Result<span class="phase-steps"><i></i><i></i><i class="on"></i></span></div>
+          <h2 class="s-title">Pattern 2: one 1 kV scan, clean structure and every cut</h2>
+          <p class="s-part">Real <code>textured-public</code> frames · plus 2 injected impurities</p>
+        </div>
+
+        <div class="s-body">
+          <div class="res-grid" style="grid-template-columns: 1.3fr 0.7fr;">
+            <div class="res-vis" style="flex-direction:column;">
+              <div class="sem-frame">
+                <div class="sem-well"><div class="sem-inner pano" id="p2ResRecWrap"><img id="p2ResRec" alt="Ours · real 1× 1 kV scan" /></div></div>
+                <div class="sem-label">Ours · real 1× 1 kV scan<span>4 / 4 cuts · 0 FP</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;">
-                  <div class="sem-inner pano" id="s5Rec4fWrap"><img id="s5Rec4f" alt="P2 hybrid 4f" /></div>
-                </div>
-                <div class="sem-label">Ours · 4× 1 kV Hybrid<span>E_clip 0.983 · 4/4 cuts · 0 FP</span></div>
+                <div class="sem-well"><div class="sem-inner pano" id="p2ResImpWrap"><img id="p2ResImp" alt="Ours · same scan + 2 injected impurities" /></div></div>
+                <div class="sem-label">Ours · same scan + 2 injected impurities<span>6 / 6 found · 0 FP</span></div>
               </div>
             </div>
-
-            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-              <div class="chart-box">
-                <div class="chart-head">6-Domain Single-Frame OOD Generalization (1× 1 kV)<span>All 6/6 domains
-                    improved</span></div>
-                <svg id="s5OodSvg" viewBox="0 0 540 176" preserveAspectRatio="xMidYMid meet"></svg>
-              </div>
-
-              <div class="chart-box" style="flex:1; justify-content:center;">
-                <div class="chart-head" style="margin-bottom:2px;">4-Stage Hybrid Pipeline (~14–19 s CPU · Pure NumPy +
-                  SciPy)<span>865 KB weights</span></div>
-                <div class="mini-steps">
-                  <div class="mini-step">
-                    <span class="mini-idx">01</span>
-                    <p><strong>231k-Param Pure-NumPy U-Net:</strong> 4-scale residual U-Net trained in
-                      <code>E_clip</code>-space + auto-<code>90°</code> orientation rescue (<code>+0.117</code> SSIM).
-                    </p>
-                  </div>
-                  <div class="mini-step">
-                    <span class="mini-idx">02</span>
-                    <p><strong>Self-Supervised CI-VMF-UNet:</strong> Measures 2D noise ACF, strips slow charging, fuses
-                      uncorrelated full-chip twins via Kish <code>M_eff</code> without diluting defects.</p>
-                  </div>
-                  <div class="mini-step">
-                    <span class="mini-idx">03</span>
-                    <p><strong>CI-BM3D + Analytical AB-C-BM3D:</strong> RF-blind 3D-DCT (<code>dist ≥ 44 px</code>)
-                      removes CNN ripples, fused <code>60/40</code> with analytical correlated-noise BM3D.</p>
-                  </div>
-                  <div class="mini-step">
-                    <span class="mini-idx">04</span>
-                    <p><strong>Pre-Whitened Raw-Evidence Gate:</strong> Verifies single-frame candidates directly
-                      against raw 1 kV data via 2D-PSD matched filtering.</p>
-                  </div>
-                </div>
-              </div>
+            <div class="res-stats">
+              <div class="res-stat"><div class="v">77.98 / 100</div><div class="l">Official Pattern 2 score</div></div>
+              <div class="res-stat"><div class="v">0.9638</div><div class="l">Mean SSIM across all 17 single scans</div></div>
+              <div class="res-stat"><div class="v">62 / 68</div><div class="l">Real cuts found (F1 = 0.93)</div></div>
             </div>
           </div>
         </div>
 
         <div class="s-foot">
           <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>7 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 08: PATTERN 2 — REAL SINGLE-FRAME DETECTION & IMPURITY STRESS TEST -->
-      <section class="slide" data-title="Pattern 2: Real 1f & impurity detection">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Pattern 2: real cuts &amp; injected impurities detected from 1 scan</h2>
-          <p class="s-part">Real <code>textured-public</code> single frame + injected dark void &amp; bright particle
-            impurity stress test (<code>0</code> FPs)</p>
-        </div>
-
-        <div class="s-body">
-          <div class="grid-2">
-            <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;">
-                <div class="sem-inner pano" id="s6F02Wrap"><img id="s6F02" alt="P2 real f02" /></div>
-              </div>
-              <div class="sem-label">Real single frame 1× 1 kV [slot 2]<span>E_clip 0.9700 · 4/4 cuts · 0 FP</span>
-              </div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;">
-                <div class="sem-inner pano"><img id="s6Diff" alt="P2 residual" /></div>
-              </div>
-              <div class="sem-label">Removed scanline noise (f02)<span>Raw 1f − Clean (zero structure leak)</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;">
-                <div class="sem-inner pano" id="s6ImpWrap"><img id="s6Imp" alt="P2 f02 + 2 impurities" /></div>
-              </div>
-              <div class="sem-label">Real 1f + 2 injected impurities (teal GT)<span>6/6 detected (4 cuts + 2 imp) · 0
-                  FP</span></div>
-            </div>
-            <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;">
-                <div class="sem-inner pano" id="s6K2Wrap"><img id="s6K2" alt="P2 real 2f" /></div>
-              </div>
-              <div class="sem-label">Multi-frame 2× 1 kV [1, 10]<span>E_clip 0.9789 · 4/4 cuts · 0 FP</span></div>
-            </div>
-          </div>
-
-          <div class="crop-strip">
-            <div class="crop-intro">
-              <strong>Real Cuts + Impurities (1f)</strong>
-              All 17 real frames: <code>0.9638</code> mean SSIM, <code>62/68</code> cuts (<code>F1 = 0.9254</code>),
-              plus <code>2/2</code> injected impurities hit (<code>1.4–2.8 px</code>).
-            </div>
-            <div class="crop-card">
-              <div class="crop-card-head"><strong>Real Cut 1</strong><span>[217, 57]</span></div>
-              <div class="crop-trio">
-                <div class="crop-cell"><canvas id="s6C0Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
-                <div class="crop-cell"><canvas id="s6C0Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
-              </div>
-            </div>
-            <div class="crop-card">
-              <div class="crop-card-head"><strong>Real Cut 4</strong><span>[286, 155]</span></div>
-              <div class="crop-trio">
-                <div class="crop-cell"><canvas id="s6C1Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
-                <div class="crop-cell"><canvas id="s6C1Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
-              </div>
-            </div>
-            <div class="crop-card">
-              <div class="crop-card-head"><strong>Dark Void (Imp)</strong><span>[139, 126]</span></div>
-              <div class="crop-trio">
-                <div class="crop-cell"><canvas id="s6C2Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
-                <div class="crop-cell"><canvas id="s6C2Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
-              </div>
-            </div>
-            <div class="crop-card">
-              <div class="crop-card-head"><strong>Bright Particle</strong><span>[583, 87]</span></div>
-              <div class="crop-trio">
-                <div class="crop-cell"><canvas id="s6C3Raw" width="58" height="58"></canvas><span>Raw 1f</span></div>
-                <div class="crop-cell"><canvas id="s6C3Rec" width="58" height="58"></canvas><span>Ours 1f</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>8 / 11</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 09: OPEN TOOLING & REPRODUCIBILITY -->
-      <section class="slide" data-title="Open-source evaluator & code">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
-            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-
-        <div class="s-head">
-          <h2 class="s-title">Open-source code &amp; interactive SEM evaluator</h2>
-          <p class="s-part">Reproducible NumPy + SciPy solvers (zero PyTorch/GPU runtime), local evaluator, and figures
-            in one repository</p>
-        </div>
-
-        <div class="s-body">
-          <div class="roadmap-grid">
-            <div class="rm-col">
-              <div class="rm-top">
-                <div class="rm-circle">1</div>
-                <h3 class="rm-title">Optical workbench</h3>
-              </div>
-              <div class="sem-well" style="height:132px;">
-                <div class="sem-inner pano"><img id="s7Clip" alt="Clipping view" /></div>
-              </div>
-              <p class="rm-desc">Split curtain, 4-panel decomposition, censoring map, 2D FFT spectrum, 4× synchronized
-                loupe, and 1D scanline profiles.</p>
-              <div class="rm-meta"><a href="https://frannjs.github.io/Microscopy-Hackathon-26/" target="_blank"
-                  rel="noopener noreferrer"
-                  style="color:var(--blue);text-decoration:none;">frannjs.github.io/Microscopy-Hackathon-26 ↗</a></div>
-            </div>
-
-            <div class="rm-col">
-              <div class="rm-top">
-                <div class="rm-circle">2</div>
-                <h3 class="rm-title">Live run.py server</h3>
-              </div>
-              <div class="sem-well" style="height:132px;">
-                <div class="sem-inner pano"><img id="s7Recon" alt="Live recon" /></div>
-              </div>
-              <p class="rm-desc">Select any ≤8-frame subset across voltages or inject synthetic defects and run either
-                solver locally.</p>
-              <div class="rm-meta">python3 evaluator/server.py</div>
-            </div>
-
-            <div class="rm-col">
-              <div class="rm-top">
-                <div class="rm-circle">3</div>
-                <h3 class="rm-title">Unified GitHub repo</h3>
-              </div>
-              <div class="sem-well" style="height:132px;">
-                <div class="sem-inner pano"><img id="s7Fft" alt="2D FFT" /></div>
-              </div>
-              <p class="rm-desc">Pattern 1 classical solver + Pattern 2 hybrid NumPy U-Net (<code>865 KB</code>)
-                alongside the evaluator and slides.</p>
-              <div class="rm-meta">github.com/frannjs/Microscopy-Hackathon-26</div>
-            </div>
-          </div>
-
-          <div class="takeaway">Built with NumPy and SciPy — every image and plot in this deck is rendered directly from
-            our solver outputs.</div>
-        </div>
-
-        <div class="s-foot">
-          <div class="s-run">
-            <span>AISCIA / SPARE Challenge · Open Tooling</span>
-            <span>9 / 11</span>
+            <span>AISCIA / SPARE Challenge · Pattern 2 · Result</span>
+            <span>8 / 10</span>
           </div>
         </div>
       </section>
@@ -1962,7 +1727,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Summary</span>
-            <span>10 / 11</span>
+            <span>9 / 10</span>
           </div>
         </div>
       </section>
@@ -2006,7 +1771,7 @@
 
         <div class="s-run">
           <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-          <span>11 / 11</span>
+          <span>10 / 10</span>
         </div>
       </section>
 
@@ -2253,90 +2018,46 @@
       const D = window.SPARE_DATA;
       if (!D) return;
       const p1 = D.p1.presets.p1_1x500;
-      const p1A = D.p1.presets.p1_3x500_a;
-      const p1B = D.p1.presets.p1_3x500_b;
       const p21f = D.p2.presets.p2_1f;
       const p2Imp = D.p2.presets.p2_synth_imp || p21f;
-      const p22f = D.p2.presets.p2_2f || p21f;
-      const p24f = D.p2.presets.p2_4f_spaced || p21f;
-      const p28f = D.p2.presets.p2_8f_even || p21f;
+      const set = (id, src) => { const el = document.getElementById(id); if (el && src) el.src = src; };
+      const ov = (id, ev, preds, gt) => {
+        const el = document.getElementById(id);
+        if (el) el.insertAdjacentHTML("beforeend", svgOverlay(ev, preds, gt));
+      };
 
-      // Slide 1 Cover
-      document.getElementById("s1P1Raw").src = p1.raw_mean_b64;
-      document.getElementById("s1P1Rec").src = p1.recon_b64;
-      document.getElementById("s1P1RecWrap").insertAdjacentHTML("beforeend", svgOverlay(p1, true, false));
-      document.getElementById("s1P2Raw").src = p21f.raw_mean_b64;
-      document.getElementById("s1P2Rec").src = p21f.recon_b64;
-      document.getElementById("s1P2RecWrap").insertAdjacentHTML("beforeend", svgOverlay(p21f, true, false));
+      // Cover
+      set("s1P1Raw", p1.raw_mean_b64);
+      set("s1P1Rec", p1.recon_b64);
+      ov("s1P1RecWrap", p1, true, false);
+      set("s1P2Raw", p21f.raw_mean_b64);
+      set("s1P2Rec", p21f.recon_b64);
+      ov("s1P2RecWrap", p21f, true, false);
 
-      // Slide 3 Problem raw examples
-      document.getElementById("s3ProbP1").src = p1.raw_mean_b64;
-      document.getElementById("s3ProbP2").src = p21f.raw_mean_b64;
+      // Pattern 1: problem, solution, result
+      set("p1ProbRaw", p1.raw_mean_b64);
+      set("p1SolFftRaw", p1.fft_raw_b64);
+      set("p1SolFftRec", p1.fft_recon_b64);
+      set("p1SolRaw", p1.raw_mean_b64);
+      set("p1SolRec", p1.recon_b64);
+      set("p1ResRec", p1.recon_b64);
+      ov("p1ResRecWrap", p1, true, false);
+      set("p1ResRef", p1.ref_b64);
 
-      // Slide 4 P1 Visuals
-      document.getElementById("s2Raw").src = p1.raw_mean_b64;
-      document.getElementById("s2Recon").src = p1.recon_b64;
-      document.getElementById("s2ReconWrap").insertAdjacentHTML("beforeend", svgOverlay(p1, true, false));
-      document.getElementById("s2Diff").src = p1.diff_b64;
-      document.getElementById("s2Ref").src = p1.ref_b64;
+      // Pattern 2: problem, solution, result
+      set("p2ProbRaw", p21f.raw_mean_b64);
+      set("p2SolClip", p21f.clip_map_b64);
+      set("p2SolDiff", p21f.diff_b64);
+      set("p2SolRec", p21f.recon_b64);
+      ov("p2SolRecWrap", p21f, true, false);
+      set("p2ResRec", p21f.recon_b64);
+      ov("p2ResRecWrap", p21f, true, false);
+      set("p2ResImp", p2Imp.recon_b64);
+      ov("p2ResImpWrap", p2Imp, true, true);
 
-      // Slide 5 P1 Disjoint + Curve
-      document.getElementById("s3SplitA").src = p1A.recon_b64;
-      document.getElementById("s3SplitAWrap").insertAdjacentHTML("beforeend", svgOverlay(p1A, true, false));
-      document.getElementById("s3SplitB").src = p1B.recon_b64;
-      document.getElementById("s3SplitBWrap").insertAdjacentHTML("beforeend", svgOverlay(p1B, true, false));
-      renderS3Curve();
-
-      // Slide 6 P2 Forensics
-      document.getElementById("s4Clip").src = p28f.clip_map_b64;
-      document.getElementById("s4Fft").src = p28f.fft_recon_b64;
-      renderS4Diagnostics(p28f, D.p2.frames_1kv);
-
-      // Slide 7 P2 Hybrid Architecture + OOD Bars
-      document.getElementById("s5Raw1f").src = p21f.raw_mean_b64;
-      document.getElementById("s5Rec1f").src = p21f.recon_b64;
-      document.getElementById("s5Rec1fWrap").insertAdjacentHTML("beforeend", svgOverlay(p21f, true, false));
-      document.getElementById("s5Rec4f").src = p24f.recon_b64;
-      document.getElementById("s5Rec4fWrap").insertAdjacentHTML("beforeend", svgOverlay(p24f, true, false));
-      renderS5OodBars();
-
-      // Slide 8 P2 Real Single-Frame Detection & Impurity Stress Test
-      document.getElementById("s6F02").src = p21f.recon_b64;
-      document.getElementById("s6F02Wrap").insertAdjacentHTML("beforeend", svgOverlay(p21f, true, false));
-      document.getElementById("s6Diff").src = p21f.diff_b64;
-      document.getElementById("s6Imp").src = p2Imp.recon_b64;
-      document.getElementById("s6ImpWrap").insertAdjacentHTML("beforeend", svgOverlay(p2Imp, true, true));
-      document.getElementById("s6K2").src = p22f.recon_b64;
-      document.getElementById("s6K2Wrap").insertAdjacentHTML("beforeend", svgOverlay(p22f, true, false));
-
-      // Slide 9 Tooling
-      document.getElementById("s7Clip").src = p28f.clip_map_b64;
-      document.getElementById("s7Recon").src = p21f.recon_b64;
-      document.getElementById("s7Fft").src = p28f.fft_recon_b64;
-
-      // Pixel-exact zooms & 1D profile
-      const [bP1Raw, bP1Rec, bP1Ref, bP2Raw, bP2Rec, bImpRaw, bImpRec] = await Promise.all([
-        loadImg(p1.raw_mean_b64),
-        loadImg(p1.recon_b64),
-        loadImg(p1.ref_b64),
-        loadImg(p21f.raw_mean_b64),
-        loadImg(p21f.recon_b64),
-        loadImg(p2Imp.raw_mean_b64),
-        loadImg(p2Imp.recon_b64),
-      ]);
-      renderS2Profile(bP1Raw, bP1Rec, bP1Ref, 40);
-      drawCrop("s3ZoomRaw", bP1Raw, 44, 40, 20, false);
-      drawCrop("s3ZoomRec", bP1Rec, 44, 40, 20, true);
-      drawCrop("s3ZoomRef", bP1Ref, 44, 40, 20, true);
-
-      drawCrop("s6C0Raw", bP2Raw, 217, 57, 32, false);
-      drawCrop("s6C0Rec", bP2Rec, 217, 57, 32, false);
-      drawCrop("s6C1Raw", bP2Raw, 286, 155, 32, false);
-      drawCrop("s6C1Rec", bP2Rec, 286, 155, 32, false);
-      drawCrop("s6C2Raw", bImpRaw, 139, 126, 32, false);
-      drawCrop("s6C2Rec", bImpRec, 139, 126, 32, false);
-      drawCrop("s6C3Raw", bImpRaw, 583, 87, 32, false);
-      drawCrop("s6C3Rec", bImpRec, 583, 87, 32, false);
+      const [bRaw, bRec] = await Promise.all([loadImg(p1.raw_mean_b64), loadImg(p1.recon_b64)]);
+      drawCrop("p1SolZoomRaw", bRaw, 44, 40, 20, false);
+      drawCrop("p1SolZoomRec", bRec, 44, 40, 20, true);
     }
 
     if (location.search.includes("clean=1")) {

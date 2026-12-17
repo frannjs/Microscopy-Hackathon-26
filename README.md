@@ -4,10 +4,10 @@
 **Team `@francoistan`** — Franco Stratta & Kunhe Zhong (TUM School of Computation, Information and Technology)
 
 [![Live Evaluator](https://img.shields.io/badge/Live_Evaluator-Interactive_Workbench-375C9E?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/)
-[![Presentation](https://img.shields.io/badge/Slides-11--Slide_Deck-162642?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)
+[![Presentation](https://img.shields.io/badge/Slides-10--Slide_Deck-162642?style=flat-square)](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)
 [![Runtime](https://img.shields.io/badge/Runtime-NumPy_%2B_SciPy_CPU-0F766E?style=flat-square)](#quick-start)
 
-> **[Open the Live Interactive SEM Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View the 11-Slide Project Presentation →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)**
+> **[Open the Live Interactive SEM Evaluator →](https://frannjs.github.io/Microscopy-Hackathon-26/)** · **[View the 10-Slide Project Presentation →](https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html)**
 
 Pure `NumPy` + `SciPy` CPU solvers (zero PyTorch or GPU runtime dependencies) for single-frame low-dose Scanning Electron Microscopy reconstruction and nanometer-scale defect detection across **Pattern 1** and **Pattern 2**, packaged together with an interactive optical SEM evaluator and presentation deck.
 
@@ -142,7 +142,7 @@ Microscopy-Hackathon-26/
 │   └── README.md
 ├── evaluator/
 │   ├── index.html                # Interactive optical SEM workbench
-│   ├── presentation.html         # 11-slide project presentation
+│   ├── presentation.html         # 10-slide project presentation
 │   ├── app.js / styles.css       # Frontend logic & optical UI
 │   ├── server.py                 # Local HTTP server for live run.py execution
 │   ├── build_data.py             # Precomputes static assets/manifest.js
