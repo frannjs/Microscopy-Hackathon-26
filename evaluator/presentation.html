@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --blue: #0065BD;
-      --blue-soft: #EEF5FC;
-      --navy: #0B1F3A;
-      --sky: #60A5FA;
+      --blue: #375C9E;
+      --blue-soft: #EEF2F9;
+      --navy: #162642;
+      --sky: #8EB2E5;
       --teal: #0F766E;
       --red: #DC2626;
       --ink: #171717;
@@ -430,7 +430,7 @@
       gap: 4px;
     }
     .ov-item.is-dark { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
-    .ov-item.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 101, 189, 0.2); }
+    .ov-item.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(55, 92, 158, 0.22); }
     .ov-item .n { font-family: var(--font-mono); font-size: 10.5px; color: var(--blue); font-weight: 600; }
     .ov-item.is-dark .n { color: var(--sky); }
     .ov-item .t { font-size: 13px; font-weight: 700; }
@@ -563,7 +563,7 @@
             <div class="chart-box" style="justify-content:space-between;">
               <div class="profile-head">
                 <strong>1D intensity cross-section across defect (y = 40, hit at [44, 40])</strong>
-                <span class="mono" style="font-size:10px;"><span style="color:#9AA5B1;">—</span> Raw &nbsp;<span style="color:#0065BD;">—</span> Ours &nbsp;<span style="color:#171717;">—</span> Ref</span>
+                <span class="mono" style="font-size:10px;"><span style="color:#9AA5B1;">—</span> Raw &nbsp;<span style="color:#375C9E;">—</span> Ours &nbsp;<span style="color:#171717;">—</span> Ref</span>
               </div>
               <svg id="s2ProfileSvg" viewBox="0 0 640 112" preserveAspectRatio="none"></svg>
             </div>
@@ -647,7 +647,7 @@
               <div class="chart-head">Acquisition Efficiency · SSIM vs. Frame Count<span>11-frame reference</span></div>
               <svg id="s3CurveSvg" viewBox="0 0 540 275" preserveAspectRatio="xMidYMid meet"></svg>
               <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--sec); white-space:nowrap;">
-                <span><b style="color:#0065BD;">●</b> Ours (500 V)</span>
+                <span><b style="color:#375C9E;">●</b> Ours (500 V)</span>
                 <span><b style="color:#64748B;">--■--</b> Simple Avg (1 kV)</span>
                 <span><b style="color:#D97706;">--●--</b> Simple Avg (500 V)</span>
                 <span><b style="color:#DC2626;">···</b> Gate 0.88</span>
@@ -702,11 +702,11 @@
 
           <div class="grid-2">
             <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">3. Measured Noise Spatial ACF (lags 1–6 px)<span><b style="color:#0065BD;">■</b> X (scanline) &nbsp;<b style="color:#0F766E;">■</b> Y (vertical)</span></div>
+              <div class="chart-head">3. Measured Noise Spatial ACF (lags 1–6 px)<span><b style="color:#375C9E;">■</b> X (scanline) &nbsp;<b style="color:#0F766E;">■</b> Y (vertical)</span></div>
               <svg id="s4AcfSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
             </div>
             <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">4. 17-Frame Subpixel Stage Drift Trajectory<span><b style="color:#0065BD;">—</b> dx &nbsp;<b style="color:#0F766E;">—</b> dy (px)</span></div>
+              <div class="chart-head">4. 17-Frame Subpixel Stage Drift Trajectory<span><b style="color:#375C9E;">—</b> dx &nbsp;<b style="color:#0F766E;">—</b> dy (px)</span></div>
               <svg id="s4DriftSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
             </div>
           </div>
@@ -775,7 +775,7 @@
                 <div class="chart-head">Disjoint 64-Frame SSIM vs. Frame Budget (k = 1..8)<span>97.7% of 0.620 oracle</span></div>
                 <svg id="s5DoseSvg" viewBox="0 0 540 190" preserveAspectRatio="xMidYMid meet"></svg>
                 <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--sec);">
-                  <span><b style="color:#0065BD;">●</b> Ours (Tobit-EM + BM3D)</span>
+                  <span><b style="color:#375C9E;">●</b> Ours (Tobit-EM + BM3D)</span>
                   <span><b style="color:#64748B;">--■--</b> Simple Avg</span>
                   <span><b style="color:#0F766E;">···</b> Oracle 0.620</span>
                   <span><b style="color:#DC2626;">- -</b> Gate 0.56</span>
@@ -1103,14 +1103,14 @@
         <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="#DFE4E8"/>
         <line x1="${pL}" y1="${pT+ph/2}" x2="${W-pR}" y2="${pT+ph/2}" stroke="#DFE4E8" stroke-dasharray="3,3"/>
         <line x1="${pL}" y1="${pT+ph}" x2="${W-pR}" y2="${pT+ph}" stroke="#DFE4E8"/>
-        <rect x="${(dx-12).toFixed(1)}" y="${pT}" width="24" height="${ph}" fill="rgba(0,101,189,0.10)"/>
+        <rect x="${(dx-12).toFixed(1)}" y="${pT}" width="24" height="${ph}" fill="rgba(55,92,158,0.12)"/>
         <path d="${toPath(bRaw)}" fill="none" stroke="#9AA5B1" stroke-width="1.3"/>
         <path d="${toPath(bRef)}" fill="none" stroke="#171717" stroke-width="1.6" stroke-opacity="0.85"/>
-        <path d="${toPath(bRec)}" fill="none" stroke="#0065BD" stroke-width="2.2"/>
+        <path d="${toPath(bRec)}" fill="none" stroke="#375C9E" stroke-width="2.2"/>
         <text x="${pL-4}" y="${pT+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">1.0</text>
         <text x="${pL-4}" y="${pT+ph/2+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.5</text>
         <text x="${pL-4}" y="${pT+ph+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
-        <text x="${dx.toFixed(1)}" y="${H-3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#0065BD">defect x=44</text>
+        <text x="${dx.toFixed(1)}" y="${H-3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">defect x=44</text>
       `;
     }
 
@@ -1136,11 +1136,11 @@
         <text x="${W-pR-2}" y="${(my(0.88)-5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#DC2626">Gate 0.88</text>
         <path d="${poly(avg500)}" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="${poly(avg1k)}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,3"/>
-        <path d="${poly(ours)}" fill="none" stroke="#0065BD" stroke-width="2.6"/>
+        <path d="${poly(ours)}" fill="none" stroke="#375C9E" stroke-width="2.6"/>
         ${avg500.map(([k,v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="3.5" fill="#D97706"/>`).join("")}
         ${avg1k.map(([k,v]) => `<rect x="${(mx(k)-3.2).toFixed(1)}" y="${(my(v)-3.2).toFixed(1)}" width="6.4" height="6.4" fill="#64748B"/>`).join("")}
-        ${ours.map(([k,v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#0065BD"/>`).join("")}
-        <text x="${mx(1)+8}" y="${(my(0.9998)+14).toFixed(1)}" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0065BD">0.9998 (1×500V)</text>
+        ${ours.map(([k,v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#375C9E"/>`).join("")}
+        <text x="${mx(1)+8}" y="${(my(0.9998)+14).toFixed(1)}" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#375C9E">0.9998 (1×500V)</text>
       `;
     }
 
@@ -1160,9 +1160,9 @@
           const cx = pL + i * colW + colW / 2;
           const hx = Math.max(2, vx * ph), hy = Math.max(2, vy * ph);
           return `
-            <rect x="${(cx-15).toFixed(1)}" y="${(pT+ph-hx).toFixed(1)}" width="13" height="${hx.toFixed(1)}" fill="#0065BD" rx="1.5"/>
+            <rect x="${(cx-15).toFixed(1)}" y="${(pT+ph-hx).toFixed(1)}" width="13" height="${hx.toFixed(1)}" fill="#375C9E" rx="1.5"/>
             <rect x="${(cx+2).toFixed(1)}" y="${(pT+ph-hy).toFixed(1)}" width="13" height="${hy.toFixed(1)}" fill="#0F766E" rx="1.5"/>
-            <text x="${(cx-8.5).toFixed(1)}" y="${(pT+ph-hx-3).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#0065BD">${vx.toFixed(2)}</text>
+            <text x="${(cx-8.5).toFixed(1)}" y="${(pT+ph-hx-3).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">${vx.toFixed(2)}</text>
             <text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Lag ${i+1}</text>
           `;
         }).join("")}
@@ -1178,10 +1178,10 @@
         <text x="${pL-5}" y="${pT+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">+${maxAbs.toFixed(1)}</text>
         <text x="${pL-5}" y="${(myD(0)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
         <text x="${pL-5}" y="${(pT+ph+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">-${maxAbs.toFixed(1)}</text>
-        <path d="${pDx}" fill="none" stroke="#0065BD" stroke-width="2"/>
+        <path d="${pDx}" fill="none" stroke="#375C9E" stroke-width="2"/>
         <path d="${pDy}" fill="none" stroke="#0F766E" stroke-width="2"/>
         ${frames.map((f, i) => `
-          <circle cx="${mxD(i).toFixed(1)}" cy="${myD(f.dx).toFixed(1)}" r="2.4" fill="#0065BD"/>
+          <circle cx="${mxD(i).toFixed(1)}" cy="${myD(f.dx).toFixed(1)}" r="2.4" fill="#375C9E"/>
           <circle cx="${mxD(i).toFixed(1)}" cy="${myD(f.dy).toFixed(1)}" r="2.4" fill="#0F766E"/>
         `).join("")}
         <text x="${pL}" y="${H-3}" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 1</text>
@@ -1207,15 +1207,15 @@
         <line x1="${pL}" y1="${my(0.6202).toFixed(1)}" x2="${W-pR}" y2="${my(0.6202).toFixed(1)}" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="2,3"/>
         <line x1="${pL}" y1="${my(0.56).toFixed(1)}" x2="${W-pR}" y2="${my(0.56).toFixed(1)}" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="5,3"/>
         <path d="${poly(avg)}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
-        <path d="${poly(ours)}" fill="none" stroke="#0065BD" stroke-width="2.6"/>
+        <path d="${poly(ours)}" fill="none" stroke="#375C9E" stroke-width="2.6"/>
         ${avg.map(([k,v]) => `<rect x="${(mx(k)-3).toFixed(1)}" y="${(my(v)-3).toFixed(1)}" width="6" height="6" fill="#64748B"/>`).join("")}
         ${ours.map(([k,v]) => {
           const lx = k === 1 ? mx(k) + 8 : (k === 8 ? mx(k) - 2 : mx(k));
           const ly = (k === 1 || k === 2) ? my(v) + 15 : my(v) - 10;
           const anchor = k === 1 ? "start" : (k === 8 ? "end" : "middle");
           return `
-          <circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#0065BD"/>
-          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-family="IBM Plex Mono" font-size="9" font-weight="600" fill="#0065BD">${v.toFixed(3)}</text>
+          <circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#375C9E"/>
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-family="IBM Plex Mono" font-size="9" font-weight="600" fill="#375C9E">${v.toFixed(3)}</text>
         `;
         }).join("")}
       `;

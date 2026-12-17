@@ -933,17 +933,8 @@ code, pre, .mono { font-family: var(--font-mono); }
   align-items: start;
 }
 
-.footer-brand { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
-.footer-logo-row { display: flex; align-items: center; gap: 10px; }
-.footer-logo-img { height: 20px; width: auto; display: block; }
-.footer-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  border-left: 1px solid var(--border-strong);
-  padding-left: 10px;
-  letter-spacing: -0.01em;
-}
+.footer-brand { display: flex; flex-direction: column; gap: 10px; max-width: 400px; align-items: flex-start; }
+.footer-logo-img { height: 22px; width: auto; display: block; }
 .footer-desc { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
 .footer-col { display: flex; flex-direction: column; gap: 6px; }
