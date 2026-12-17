@@ -1,6 +1,5 @@
 /* ==========================================================================
-   AISCIA / SPARE — Low-Dose SEM Technical Evaluator
-   Clean, flat, public-ready scientific interface (AISCIA palette)
+   Low-Dose SEM Evaluator
    ========================================================================== */
 
 :root {
@@ -87,19 +86,11 @@ code, pre, .mono { font-family: var(--font-mono); }
   flex-shrink: 0;
 }
 
-.brand-logo-img { height: 24px; width: auto; display: block; flex-shrink: 0; }
-
 .brand-wordmark {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
-}
-
-.brand-slash {
-  color: var(--faint);
-  font-weight: 400;
-  padding: 0 2px;
 }
 
 .brand-spec {
@@ -288,7 +279,7 @@ code, pre, .mono { font-family: var(--font-mono); }
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: 306px;
+  max-height: 368px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -848,21 +839,6 @@ code, pre, .mono { font-family: var(--font-mono); }
 .hbar-val { font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-align: right; color: var(--ink-2); white-space: nowrap; }
 .hbar-val.hi { color: var(--accent-ink); }
 .hbar-delta { display: inline-block; min-width: 44px; text-align: right; font-size: 10px; color: var(--muted); }
-
-.lb-meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.lb-link { font-family: var(--font-mono); font-size: 11px; color: var(--accent-ink); text-decoration: none; }
-.lb-link:hover { text-decoration: underline; }
-.lb-row-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-left: 6px; font-weight: 400; }
-
-.lb-empty-box {
-  background: var(--subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 16px 18px;
-}
-
-.lb-empty-box strong { font-size: 13px; color: var(--ink); display: block; margin-bottom: 4px; }
-.lb-empty-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
 /* Disjoint Split Verification Row */
 .disjoint-strip {
