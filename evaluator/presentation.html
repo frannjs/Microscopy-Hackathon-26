@@ -398,11 +398,42 @@
     }
 
     /* Closer Contact & QR Strip */
-    .div-title { margin: 0; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
-    .div-sub { margin: 14px 0 0; font-size: 20px; color: #CBD5E1; }
-    .div-meta { margin: 22px 0 0; font-size: 14px; font-family: var(--font-mono); color: #93C5FD; }
-    .contact-strip { margin-top: 38px; display: flex; align-items: center; gap: 44px; flex-wrap: wrap; }
-    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .div-title {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1.08;
+    }
+
+    .div-sub {
+      margin: 14px 0 0;
+      font-size: 20px;
+      color: #CBD5E1;
+    }
+
+    .div-meta {
+      margin: 22px 0 0;
+      font-size: 14px;
+      font-family: var(--font-mono);
+      color: #93C5FD;
+    }
+
+    .contact-strip {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .qr-box {
       width: 78px;
       height: 78px;
@@ -1161,6 +1192,36 @@
         page-break-after: always;
         break-after: page;
       }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Clean 1280x720 screenshot export mode (?clean=1) */
+    body.clean-export {
+      background: transparent;
+      overflow: hidden;
+    }
+    body.clean-export .bar,
+    body.clean-export .progress,
+    body.clean-export .overview {
+      display: none !important;
+    }
+    body.clean-export .stage {
+      inset: 0;
+      padding: 0;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    body.clean-export .scaler {
+      transform: none !important;
+      width: 1280px;
+      height: 720px;
+    }
+    body.clean-export .slide {
+      box-shadow: none;
     }
   </style>
 </head>
@@ -1177,7 +1238,8 @@
       <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
       <span class="counter tabular" id="counter">01 / 11</span>
       <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
-      <button class="ctrl-btn" onclick="window.print()">Export PDF</button>
+      <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pptx" download="AISCIA_Microscopy_Hackathon_2026.pptx" title="Download 16:9 PowerPoint deck">Export PPTX</a>
+      <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">Export PDF</a>
       <a class="ctrl-btn primary" href="index.html">Evaluator</a>
     </div>
   </header>
@@ -1910,7 +1972,9 @@
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
             class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <h2 class="div-title">Thank you</h2>
-        <p class="div-sub">Microscopy Hackathon 2026 · <a href="https://frannjs.github.io/Microscopy-Hackathon-26/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;"><code>frannjs.github.io/Microscopy-Hackathon-26</code></a></p>
+        <p class="div-sub">Microscopy Hackathon 2026 · <a href="https://frannjs.github.io/Microscopy-Hackathon-26/"
+            target="_blank" rel="noopener noreferrer"
+            style="color:inherit;text-decoration:none;"><code>frannjs.github.io/Microscopy-Hackathon-26</code></a></p>
 
         <div class="contact-strip">
           <div class="contact-item">
@@ -2275,6 +2339,9 @@
       drawCrop("s6C3Rec", bImpRec, 583, 87, 32, false);
     }
 
+    if (location.search.includes("clean=1")) {
+      document.body.classList.add("clean-export");
+    }
     fitStage();
     buildOverview();
     const initHash = parseInt(location.hash.replace("#", ""), 10);
