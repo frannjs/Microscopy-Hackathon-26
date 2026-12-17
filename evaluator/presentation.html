@@ -63,14 +63,15 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 44px;
-      background: rgba(255, 255, 255, 0.96);
+      height: 46px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      padding: 0 20px;
       gap: 12px;
     }
 
@@ -85,62 +86,106 @@
     .bar-left strong {
       color: var(--ink);
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .bar-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+    }
+
+    .bar-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--line);
+      margin: 0 4px;
+    }
+
+    .nav-seg {
+      display: inline-flex;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .counter {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
+      font-weight: 500;
       color: var(--sec);
-      min-width: 54px;
+      min-width: 52px;
       text-align: center;
+      user-select: none;
     }
 
     .ctrl-btn {
       height: 28px;
-      padding: 0 10px;
-      border: 1px solid var(--line-mid);
-      border-radius: 5px;
-      background: #FFFFFF;
-      color: var(--ink);
+      padding: 0 11px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--sec);
+      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
     }
 
     .ctrl-btn:hover {
+      background: #F1F5F9;
+      color: var(--ink);
+    }
+
+    .nav-seg .ctrl-btn {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 4px;
+    }
+
+    .ctrl-btn.outline {
+      border-color: var(--line-mid);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .ctrl-btn.outline:hover {
       border-color: var(--blue);
       color: var(--blue);
+      background: #F8FAFC;
     }
 
     .ctrl-btn.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      padding: 0 13px;
+    }
+
+    .ctrl-btn.primary:hover {
       background: var(--blue);
       border-color: var(--blue);
       color: #FFFFFF;
     }
 
-    .ctrl-btn.primary:hover {
-      filter: brightness(0.92);
-      color: #FFFFFF;
-    }
-
     .ctrl-btn:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       cursor: not-allowed;
+      background: transparent;
     }
 
     .progress {
       position: fixed;
-      top: 44px;
+      top: 46px;
       left: 0;
       right: 0;
       height: 2px;
@@ -1371,11 +1416,16 @@
     </div>
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
-      <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
-      <span class="counter tabular" id="counter">01 / 10</span>
-      <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
-      <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pptx" download="AISCIA_Microscopy_Hackathon_2026.pptx" title="Download 16:9 PowerPoint deck">Export PPTX</a>
-      <a class="ctrl-btn" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">Export PDF</a>
+      <div class="nav-seg" aria-label="Slide navigation">
+        <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)" aria-label="Previous slide">←</button>
+        <span class="counter tabular" id="counter">01 / 10</span>
+        <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)" aria-label="Next slide">→</button>
+      </div>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <a class="ctrl-btn outline" href="assets/AISCIA_Microscopy_Hackathon_2026.pdf" download="AISCIA_Microscopy_Hackathon_2026.pdf" title="Download 16:9 PDF deck">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 13h10"/></svg>
+        Export PDF
+      </a>
       <a class="ctrl-btn primary" href="index.html">Evaluator</a>
     </div>
   </header>
