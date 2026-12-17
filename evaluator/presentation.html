@@ -273,33 +273,23 @@
     .contact-li { font-size: 12px; color: rgba(255, 255, 255, 0.72); text-decoration: none; }
     .contact-li:hover { color: #FFFFFF; text-decoration: underline; }
 
-    /* Closing Summary Strip (Dark Slide 10) */
+    /* Closing Summary Strip (Slide 10 — White Swiss Takeaway Slide) */
     .sum-grid {
-      margin-top: 26px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px;
+      align-items: start;
     }
     .sum-col {
-      border-top: 1.5px solid rgba(142, 178, 229, 0.45);
-      padding-top: 12px;
+      border-top: 2px solid var(--blue);
+      padding-top: 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 8px;
     }
-    .sum-k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--sky); text-transform: uppercase; letter-spacing: 0.06em; }
-    .sum-v { font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
-    .sum-d { margin: 0; font-size: 12.8px; color: #CBD5E1; line-height: 1.45; }
-    .closer-foot-row {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
+    .sum-k { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sum-v { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
+    .sum-d { margin: 0; font-size: 13.8px; color: var(--sec); line-height: 1.52; }
 
     /* Layout Helpers */
     .split-2 { display: grid; gap: 22px; align-items: center; min-height: 0; }
@@ -573,7 +563,7 @@
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
       <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
-      <span class="counter tabular" id="counter">01 / 10</span>
+      <span class="counter tabular" id="counter">01 / 11</span>
       <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
       <button class="ctrl-btn" onclick="window.print()">Export PDF</button>
       <a class="ctrl-btn primary" href="index.html">Evaluator</a>
@@ -601,7 +591,7 @@
 
             <div class="cover-meta">
               <div class="cover-authors">Franco Stratta &amp; Kunhe Zhong · Team <code>@francoistan</code></div>
-              <div class="cover-course">Best team on the Pattern 1 leaderboard · 98.65 / 100</div>
+              <div class="cover-course">TUM School of Computation, Information and Technology (CIT)</div>
               <div class="cover-date">17.12.2026</div>
             </div>
           </div>
@@ -634,7 +624,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-            <span>1 / 10</span>
+            <span>1 / 11</span>
           </div>
         </div>
       </section>
@@ -677,7 +667,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Team @francoistan</span>
-            <span>2 / 10</span>
+            <span>2 / 11</span>
           </div>
         </div>
       </section>
@@ -738,7 +728,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Problem Statement</span>
-            <span>3 / 10</span>
+            <span>3 / 11</span>
           </div>
         </div>
       </section>
@@ -803,7 +793,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>4 / 10</span>
+            <span>4 / 11</span>
           </div>
         </div>
       </section>
@@ -871,7 +861,7 @@
           <div class="stat-row">
             <div>
               <div class="stat-val">98.65 / 100</div>
-              <div class="stat-lbl">Best team on the Pattern 1 leaderboard (<code>@francoistan</code>, 1 × 500 V)</div>
+              <div class="stat-lbl">Pattern 1 score using a single 500 V scan (slot 1)</div>
             </div>
             <div>
               <div class="stat-val">0.00 px</div>
@@ -887,7 +877,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>5 / 10</span>
+            <span>5 / 11</span>
           </div>
         </div>
       </section>
@@ -952,7 +942,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2 Forensics</span>
-            <span>6 / 10</span>
+            <span>6 / 11</span>
           </div>
         </div>
       </section>
@@ -1023,7 +1013,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>7 / 10</span>
+            <span>7 / 11</span>
           </div>
         </div>
       </section>
@@ -1092,7 +1082,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>8 / 10</span>
+            <span>8 / 11</span>
           </div>
         </div>
       </section>
@@ -1145,64 +1135,84 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Open Tooling</span>
-            <span>9 / 10</span>
+            <span>9 / 11</span>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 10: SUMMARY & CLOSING (DARK AISCIA INDIGO BOOKEND + LINKEDIN QRs + TUM EMAILS) -->
-      <section class="slide dark closer" data-title="Summary & thank you">
+      <!-- SLIDE 10: KEY TAKEAWAYS (WHITE SWISS SUMMARY SLIDE) -->
+      <section class="slide" data-title="Key takeaways">
         <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
-        <p class="kicker">Summary · Team @francoistan</p>
-        <h2 class="div-title">Key takeaways &amp; thank you</h2>
 
-        <div class="sum-grid">
-          <div class="sum-col">
-            <span class="sum-k">Pattern 1</span>
-            <div class="sum-v">98.65 / 100 · 1× 500 V</div>
-            <p class="sum-d">Best team on the Pattern 1 leaderboard. 0.9998 SSIM vs. 11f reference, 0.00 px disjoint shift, and 0 / 1,000 clean false positives in ~60 ms CPU.</p>
-          </div>
-          <div class="sum-col">
-            <span class="sum-k">Pattern 2</span>
-            <div class="sum-v">97.7% Oracle · 418 MB</div>
-            <p class="sum-d">Raw Tobit-EM, row-chunked Parseval AB-C-BM3D (5.2× lower RAM), and forward affine charging: 0 / 8 real split FPs and 0.868 3-seed F1.</p>
-          </div>
-          <div class="sum-col">
-            <span class="sum-k">Open &amp; Classical</span>
-            <div class="sum-v">Pure NumPy + SciPy</div>
-            <p class="sum-d">Runs locally on a standard CPU with NumPy and SciPy. Both solvers and the evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
-          </div>
+        <div class="s-head">
+          <h2 class="s-title">Key takeaways</h2>
+          <p class="s-part">Summary across Pattern 1, Pattern 2, and open-source tooling</p>
         </div>
 
-        <div class="closer-foot-row">
-          <div class="contact-strip" style="margin-top:0;">
-            <div class="contact-item">
-              <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
-                <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
-              </a>
-              <div class="contact-text">
-                <span class="contact-name">Franco Stratta</span>
-                <a class="contact-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
-                <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              </div>
+        <div class="s-body" style="gap: 32px;">
+          <div class="sum-grid">
+            <div class="sum-col">
+              <span class="sum-k">01 · Pattern 1</span>
+              <div class="sum-v">98.65 / 100 · 1× 500 V</div>
+              <p class="sum-d">0.9998 SSIM vs. 11f reference, 0.00 px disjoint shift, and 0 / 1,000 clean false positives in ~60 ms CPU.</p>
             </div>
+            <div class="sum-col">
+              <span class="sum-k">02 · Pattern 2</span>
+              <div class="sum-v">97.7% Oracle · 418 MB</div>
+              <p class="sum-d">Raw Tobit-EM, row-chunked Parseval AB-C-BM3D (5.2× lower RAM), and forward affine charging: 0 / 8 real split FPs and 0.868 3-seed F1.</p>
+            </div>
+            <div class="sum-col">
+              <span class="sum-k">03 · Open &amp; Reproducible</span>
+              <div class="sum-v">Pure NumPy + SciPy</div>
+              <p class="sum-d">Runs locally on a standard CPU. Both solvers and the interactive SEM evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
+            </div>
+          </div>
 
-            <div class="contact-item">
-              <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
-                <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
-              </a>
-              <div class="contact-text">
-                <span class="contact-name">Kunhe Zhong</span>
-                <a class="contact-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
-                <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              </div>
+          <div class="takeaway">Modeling the exact SEM noise, clipping, and drift recovers nanometer structure cleanly at minimal electron dose.</div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Summary</span>
+            <span>10 / 11</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: THANK YOU (DARK AISCIA INDIGO CLOSER + LINKEDIN QRs + TUM EMAILS) -->
+      <section class="slide dark closer" data-title="Thank you">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <p class="kicker">Team @francoistan · TUM CIT</p>
+        <h2 class="div-title">Thank you</h2>
+        <p class="div-sub">Microscopy Hackathon 2026 · <code>github.com/frannjs/Microscopy-Hackathon-26</code></p>
+
+        <div class="contact-strip">
+          <div class="contact-item">
+            <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
+              <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
+            </a>
+            <div class="contact-text">
+              <span class="contact-name">Franco Stratta</span>
+              <a class="contact-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
+              <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
+              <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
+            </a>
+            <div class="contact-text">
+              <span class="contact-name">Kunhe Zhong</span>
+              <a class="contact-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
+              <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
           </div>
         </div>
 
         <div class="s-run">
           <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-          <span>10 / 10</span>
+          <span>11 / 11</span>
         </div>
       </section>
 
