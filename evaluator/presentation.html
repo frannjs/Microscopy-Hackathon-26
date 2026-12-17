@@ -459,6 +459,33 @@
     .team-li { font-size: 13px; color: var(--sec); text-decoration: none; font-family: var(--font-mono); }
     .team-li:hover { color: var(--blue); text-decoration: underline; }
 
+    /* Problem Slide (Slide 3) */
+    .prob-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .prob-card {
+      border-top: 2px solid var(--blue);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prob-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--blue); }
+    .prob-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .prob-desc { margin: 0; font-size: 13px; color: var(--sec); line-height: 1.48; }
+    .case-row { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 18px; }
+    .case-box {
+      border: 1px solid var(--line);
+      background: #FAFBFC;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .case-box.pano-case { grid-template-columns: 1fr; gap: 8px; }
+    .case-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .case-text h4 { margin: 3px 0 4px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .case-text p { margin: 0; font-size: 12.2px; color: var(--sec); line-height: 1.44; }
+
     /* Grid Overview Modal */
     .overview {
       position: fixed;
@@ -517,7 +544,7 @@
     <div class="bar-right">
       <button class="ctrl-btn" onclick="toggleOverview()" title="Grid overview (G)">Grid</button>
       <button class="ctrl-btn" id="btnPrev" onclick="step(-1)" title="Previous (←)">← Prev</button>
-      <span class="counter tabular" id="counter">01 / 09</span>
+      <span class="counter tabular" id="counter">01 / 10</span>
       <button class="ctrl-btn" id="btnNext" onclick="step(1)" title="Next (→)">Next →</button>
       <button class="ctrl-btn" onclick="window.print()">Export PDF</button>
       <a class="ctrl-btn primary" href="index.html">Evaluator</a>
@@ -578,7 +605,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-            <span>1 / 9</span>
+            <span>1 / 10</span>
           </div>
         </div>
       </section>
@@ -619,7 +646,68 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Team @francoistan</span>
-            <span>2 / 9</span>
+            <span>2 / 10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: THE PROBLEM -->
+      <section class="slide" data-title="The problem: Low-dose SEM">
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+
+        <div class="s-head">
+          <h2 class="s-title">The problem: dose vs. fidelity in semiconductor SEM</h2>
+          <p class="s-part">Why low-dose wafer inspection breaks standard denoisers — and what our solvers must recover</p>
+        </div>
+
+        <div class="s-body" style="gap: 20px;">
+          <div class="prob-grid">
+            <div class="prob-card">
+              <span class="prob-num">01 · DOSE &amp; THROUGHPUT</span>
+              <h3 class="prob-title">High electron dose damages wafers</h3>
+              <p class="prob-desc">Acquiring long multi-frame high-voltage stacks shrinks delicate resist lines and bottlenecks inline fab metrology. We must work from minimal scans.</p>
+            </div>
+            <div class="prob-card">
+              <span class="prob-num">02 · NOISE &amp; CLIPPING</span>
+              <h3 class="prob-title">Low dose buries true structure</h3>
+              <p class="prob-desc">Dropping dose introduces severe shot noise, horizontally correlated scanline noise (<code>σ = 0.40</code>), and up to <code>27.8%</code> hard <code>[0, 1]</code> sensor clipping.</p>
+            </div>
+            <div class="prob-card">
+              <span class="prob-num">03 · DRIFT &amp; FALSE ALARMS</span>
+              <h3 class="prob-title">Artifacts mimic real defects</h3>
+              <p class="prob-desc">Subpixel stage drift (<code>-1.8 px</code>), local SEM charging shadows, and periodic line layouts easily trigger false alarms or hide true nanometer defects.</p>
+            </div>
+          </div>
+
+          <div class="case-row">
+            <div class="case-box">
+              <div class="sem-well" style="padding:5px;"><div class="sem-inner sq-sm pixelated"><img id="s3ProbP1" alt="Raw Pattern 1" /></div></div>
+              <div class="case-text">
+                <div class="case-kicker">Case 1 · Pattern 1 (64×64, 500 V)</div>
+                <h4>Single-frame periodic stripes</h4>
+                <p>Goal: reconstruct the full film and localize a subtle nanometer defect from just <strong>1× 500 V scan</strong> without multi-frame 1 kV averaging.</p>
+              </div>
+            </div>
+
+            <div class="case-box pano-case">
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span class="case-kicker">Case 2 · Pattern 2 (216×720, 1 kV) — Textured CD-SEM</span>
+                <span class="mono" style="font-size:10.5px; color:var(--sec);">Raw 1f · 27.8% clipped · ≤ 8 scans</span>
+              </div>
+              <div class="sem-well" style="padding:4px;"><div class="sem-inner pano"><img id="s3ProbP2" alt="Raw Pattern 2" /></div></div>
+              <div class="case-text">
+                <p>Goal: jointly de-clip, register drifting frames, preserve 2-hairpin textures &amp; charging boundaries, and detect true anomalies with zero false positives.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway">Objective: recover clean structure and exact defect coordinates at minimal electron dose using pure physics-informed signal processing.</div>
+        </div>
+
+        <div class="s-foot">
+          <div class="s-run">
+            <span>AISCIA / SPARE Challenge · Problem Statement</span>
+            <span>3 / 10</span>
           </div>
         </div>
       </section>
@@ -684,7 +772,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>3 / 9</span>
+            <span>4 / 10</span>
           </div>
         </div>
       </section>
@@ -768,7 +856,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 1</span>
-            <span>4 / 9</span>
+            <span>5 / 10</span>
           </div>
         </div>
       </section>
@@ -833,7 +921,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2 Forensics</span>
-            <span>5 / 9</span>
+            <span>6 / 10</span>
           </div>
         </div>
       </section>
@@ -904,7 +992,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>6 / 9</span>
+            <span>7 / 10</span>
           </div>
         </div>
       </section>
@@ -973,7 +1061,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Pattern 2</span>
-            <span>7 / 9</span>
+            <span>8 / 10</span>
           </div>
         </div>
       </section>
@@ -1026,7 +1114,7 @@
         <div class="s-foot">
           <div class="s-run">
             <span>AISCIA / SPARE Challenge · Open Tooling</span>
-            <span>8 / 9</span>
+            <span>9 / 10</span>
           </div>
         </div>
       </section>
@@ -1065,7 +1153,7 @@
 
         <div class="s-run">
           <span>AISCIA / SPARE Challenge · Microscopy Hackathon 2026</span>
-          <span>9 / 9</span>
+          <span>10 / 10</span>
         </div>
       </section>
 
@@ -1335,7 +1423,11 @@
       document.getElementById("s1P2Raw").src = p21f.raw_mean_b64;
       document.getElementById("s1P2Rec").src = p2.recon_b64;
 
-      // Slide 2 P1 Visuals
+      // Slide 3 Problem raw examples
+      document.getElementById("s3ProbP1").src = p1.raw_mean_b64;
+      document.getElementById("s3ProbP2").src = p21f.raw_mean_b64;
+
+      // Slide 4 P1 Visuals
       document.getElementById("s2Raw").src = p1.raw_mean_b64;
       document.getElementById("s2Recon").src = p1.recon_b64;
       document.getElementById("s2ReconWrap").insertAdjacentHTML("beforeend", svgOverlay(p1, true, false));
