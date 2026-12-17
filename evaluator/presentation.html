@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <link rel="icon" type="image/png" href="assets/aiscia-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --blue: #375C9E;
@@ -26,8 +29,14 @@
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -38,13 +47,22 @@
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
-    code, .mono { font-family: var(--font-mono); }
-    .tabular { font-variant-numeric: tabular-nums; }
+
+    code,
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
 
     /* Presenter Bar */
     .bar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 44px;
       background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--line);
@@ -55,10 +73,33 @@
       padding: 0 18px;
       gap: 12px;
     }
-    .bar-left { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--sec); }
-    .bar-left strong { color: var(--ink); font-weight: 600; }
-    .bar-right { display: flex; align-items: center; gap: 7px; }
-    .counter { font-family: var(--font-mono); font-size: 11.5px; color: var(--sec); min-width: 54px; text-align: center; }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--sec);
+    }
+
+    .bar-left strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--sec);
+      min-width: 54px;
+      text-align: center;
+    }
 
     .ctrl-btn {
       height: 28px;
@@ -75,13 +116,43 @@
       align-items: center;
       gap: 5px;
     }
-    .ctrl-btn:hover { border-color: var(--blue); color: var(--blue); }
-    .ctrl-btn.primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
-    .ctrl-btn.primary:hover { filter: brightness(0.92); color: #FFFFFF; }
-    .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .progress { position: fixed; top: 44px; left: 0; right: 0; height: 2px; background: var(--line); z-index: 50; }
-    .progress-fill { height: 100%; background: var(--blue); transition: width 180ms ease; }
+    .ctrl-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(0.92);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .progress {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--line);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      transition: width 180ms ease;
+    }
 
     /* Fixed Canonical 1280x720 Scaled Stage */
     .stage {
@@ -92,6 +163,7 @@
       justify-content: center;
       overflow: hidden;
     }
+
     .scaler {
       width: 1280px;
       height: 720px;
@@ -112,7 +184,10 @@
       justify-content: space-between;
       overflow: hidden;
     }
-    .slide.active { display: flex; }
+
+    .slide.active {
+      display: flex;
+    }
 
     .slide.dark {
       background: var(--navy);
@@ -120,7 +195,10 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .slide.dark.closer { justify-content: center; }
+
+    .slide.dark.closer {
+      justify-content: center;
+    }
 
     /* Official AISCIA Logo Top-Right */
     .aiscia-logo {
@@ -131,13 +209,31 @@
       align-items: center;
       user-select: none;
     }
-    .aiscia-logo img { height: 30px; width: auto; display: block; }
-    .aiscia-logo .logo-white { display: none; }
-    .slide.dark .aiscia-logo .logo-color { display: none; }
-    .slide.dark .aiscia-logo .logo-white { display: block; opacity: 0.96; }
+
+    .aiscia-logo img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .aiscia-logo .logo-white {
+      display: none;
+    }
+
+    .slide.dark .aiscia-logo .logo-color {
+      display: none;
+    }
+
+    .slide.dark .aiscia-logo .logo-white {
+      display: block;
+      opacity: 0.96;
+    }
 
     /* Header */
-    .s-head { padding-right: 210px; }
+    .s-head {
+      padding-right: 210px;
+    }
+
     .s-title {
       margin: 0;
       font-size: 27px;
@@ -146,14 +242,22 @@
       line-height: 1.16;
       color: var(--ink);
     }
+
     .s-part {
       margin: 5px 0 0;
       font-size: 13.5px;
       font-weight: 400;
       color: var(--sec);
     }
-    code { font-size: 0.91em; color: var(--ink); }
-    .slide.dark code { color: #93C5FD; }
+
+    code {
+      font-size: 0.91em;
+      color: var(--ink);
+    }
+
+    .slide.dark code {
+      color: #93C5FD;
+    }
 
     /* Body */
     .s-body {
@@ -167,7 +271,12 @@
     }
 
     /* Footer */
-    .s-foot { display: flex; flex-direction: column; gap: 4px; }
+    .s-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .s-run {
       display: flex;
       align-items: center;
@@ -177,10 +286,12 @@
       border-top: 1px solid var(--line);
       padding-top: 7px;
     }
+
     .slide.dark .s-run {
       color: rgba(255, 255, 255, 0.65);
       border-top-color: rgba(255, 255, 255, 0.16);
     }
+
     .slide.dark.closer .s-run {
       position: absolute;
       left: 76px;
@@ -201,7 +312,14 @@
       align-items: center;
       gap: 10px;
     }
-    .kicker::before { content: ""; width: 26px; height: 2px; background: var(--sky); display: inline-block; }
+
+    .kicker::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--sky);
+      display: inline-block;
+    }
 
     .cover-grid {
       display: grid;
@@ -210,6 +328,7 @@
       align-items: center;
       margin: auto 0;
     }
+
     .cover-title {
       margin: 0;
       font-size: 42px;
@@ -218,6 +337,7 @@
       line-height: 1.09;
       color: #FFFFFF;
     }
+
     .cover-sub {
       margin: 15px 0 0;
       font-size: 17.5px;
@@ -225,10 +345,32 @@
       color: #CBD5E1;
       line-height: 1.48;
     }
-    .cover-meta { margin-top: 32px; display: flex; flex-direction: column; gap: 6px; }
-    .cover-authors { font-size: 16px; font-weight: 600; color: #FFFFFF; }
-    .cover-course { font-size: 14px; color: #93C5FD; font-family: var(--font-mono); }
-    .cover-date { margin-top: 12px; font-size: 12.5px; color: #94A3B8; font-family: var(--font-mono); }
+
+    .cover-meta {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cover-authors {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .cover-course {
+      font-size: 14px;
+      color: #93C5FD;
+      font-family: var(--font-mono);
+    }
+
+    .cover-date {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+    }
 
     .cover-visual {
       display: flex;
@@ -237,6 +379,7 @@
       border-left: 1px solid rgba(255, 255, 255, 0.16);
       padding-left: 26px;
     }
+
     .cover-vis-head {
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -245,43 +388,31 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .cover-p1-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .slide.dark .sem-well { background: #05080E; border-color: rgba(255, 255, 255, 0.14); }
-    .slide.dark .sem-label { color: #F1F5F9; }
-    .slide.dark .sem-label span { color: #94A3B8; }
+
+    .cover-p1-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .slide.dark .sem-well {
+      background: #05080E;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .slide.dark .sem-label {
+      color: #F1F5F9;
+    }
+
+    .slide.dark .sem-label span {
+      color: #94A3B8;
+    }
 
     /* Closer Contact & QR Strip */
     .div-title { margin: 0; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
-    .div-sub { margin: 14px 0 0; font-size: 18px; color: #CBD5E1; }
-    .div-links { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .div-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      text-decoration: none;
-      color: #F8FAFC;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .div-link:hover { background: rgba(255, 255, 255, 0.14); }
-    .div-link.primary {
-      background: rgba(55, 92, 158, 0.42);
-      border-color: rgba(147, 197, 253, 0.55);
-      color: #FFFFFF;
-    }
-    .div-link-k {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #93C5FD;
-    }
+    .div-sub { margin: 14px 0 0; font-size: 20px; color: #CBD5E1; }
     .div-meta { margin: 22px 0 0; font-size: 14px; font-family: var(--font-mono); color: #93C5FD; }
-    .contact-strip { margin-top: 34px; display: flex; align-items: center; gap: 44px; flex-wrap: wrap; }
+    .contact-strip { margin-top: 38px; display: flex; align-items: center; gap: 44px; flex-wrap: wrap; }
     .contact-item { display: flex; align-items: center; gap: 14px; }
     .qr-box {
       width: 78px;
@@ -292,13 +423,47 @@
       flex-shrink: 0;
       display: block;
     }
-    .qr-box img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-    .contact-text { display: flex; flex-direction: column; gap: 3px; }
-    .contact-name { font-size: 15.5px; font-weight: 600; color: #FFFFFF; }
-    .contact-email { font-family: var(--font-mono); font-size: 13px; color: rgba(255, 255, 255, 0.9); text-decoration: none; }
-    .contact-email:hover { text-decoration: underline; }
-    .contact-li { font-size: 12px; color: rgba(255, 255, 255, 0.72); text-decoration: none; }
-    .contact-li:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .contact-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contact-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+
+    .contact-li {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+    }
+
+    .contact-li:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
 
     /* Closing Summary Strip (Slide 10 — White Swiss Takeaway Slide) */
     .sum-grid {
@@ -307,6 +472,7 @@
       gap: 28px;
       align-items: start;
     }
+
     .sum-col {
       border-top: 2px solid var(--blue);
       padding-top: 16px;
@@ -314,18 +480,65 @@
       flex-direction: column;
       gap: 8px;
     }
-    .sum-k { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
-    .sum-v { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-    .sum-d { margin: 0; font-size: 13.8px; color: var(--sec); line-height: 1.52; }
+
+    .sum-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sum-v {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .sum-d {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--sec);
+      line-height: 1.52;
+    }
 
     /* Layout Helpers */
-    .split-2 { display: grid; gap: 22px; align-items: center; min-height: 0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .split-2 {
+      display: grid;
+      gap: 22px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
 
     /* SEM Image Frames */
-    .sem-frame { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .sem-frame {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
     .sem-well {
       background: var(--sem-bg);
       padding: 6px;
@@ -334,17 +547,76 @@
       justify-content: center;
       border: 1px solid var(--line);
     }
-    .sem-inner { position: relative; line-height: 0; width: 100%; }
-    .sem-inner.sq-lg { width: 186px; height: 186px; }
-    .sem-inner.sq-md { width: 132px; height: 132px; }
-    .sem-inner.sq-sm { width: 104px; height: 104px; }
-    .sem-inner.sq-xs { width: 88px; height: 88px; }
-    .sem-inner.pano { width: 100%; aspect-ratio: 720 / 216; }
-    .sem-inner img, .sem-inner canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .sem-inner.pixelated img, .sem-inner.pixelated canvas { image-rendering: pixelated; }
-    .sem-inner svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .sem-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.6px; color: var(--ink); font-weight: 600; gap: 6px; }
-    .sem-label span { font-family: var(--font-mono); font-size: 10.3px; font-weight: 400; color: var(--sec); white-space: nowrap; }
+
+    .sem-inner {
+      position: relative;
+      line-height: 0;
+      width: 100%;
+    }
+
+    .sem-inner.sq-lg {
+      width: 186px;
+      height: 186px;
+    }
+
+    .sem-inner.sq-md {
+      width: 132px;
+      height: 132px;
+    }
+
+    .sem-inner.sq-sm {
+      width: 104px;
+      height: 104px;
+    }
+
+    .sem-inner.sq-xs {
+      width: 88px;
+      height: 88px;
+    }
+
+    .sem-inner.pano {
+      width: 100%;
+      aspect-ratio: 720 / 216;
+    }
+
+    .sem-inner img,
+    .sem-inner canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sem-inner.pixelated img,
+    .sem-inner.pixelated canvas {
+      image-rendering: pixelated;
+    }
+
+    .sem-inner svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .sem-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.6px;
+      color: var(--ink);
+      font-weight: 600;
+      gap: 6px;
+    }
+
+    .sem-label span {
+      font-family: var(--font-mono);
+      font-size: 10.3px;
+      font-weight: 400;
+      color: var(--sec);
+      white-space: nowrap;
+    }
 
     /* Flat Swiss Card */
     .chart-box {
@@ -355,6 +627,7 @@
       flex-direction: column;
       gap: 6px;
     }
+
     .chart-head {
       display: flex;
       justify-content: space-between;
@@ -364,16 +637,57 @@
       font-weight: 600;
       color: var(--ink);
     }
-    .chart-head span { font-family: var(--font-mono); font-size: 10.3px; font-weight: 400; color: var(--sec); }
-    .chart-box svg { width: 100%; display: block; }
+
+    .chart-head span {
+      font-family: var(--font-mono);
+      font-size: 10.3px;
+      font-weight: 400;
+      color: var(--sec);
+    }
+
+    .chart-box svg {
+      width: 100%;
+      display: block;
+    }
 
     /* Method Mini-Steps */
-    .mini-steps { display: flex; flex-direction: column; gap: 8px; }
-    .mini-step { display: flex; gap: 10px; align-items: baseline; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
-    .mini-step:last-child { border-bottom: none; padding-bottom: 0; }
-    .mini-idx { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
-    .mini-step p { margin: 0; font-size: 12px; color: var(--sec); line-height: 1.42; }
-    .mini-step strong { color: var(--ink); }
+    .mini-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-step {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mini-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .mini-step p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--sec);
+      line-height: 1.42;
+    }
+
+    .mini-step strong {
+      color: var(--ink);
+    }
 
     /* Forensic 3-Col Strip */
     .forensic-strip {
@@ -383,14 +697,47 @@
       border-top: 1px solid var(--line);
       padding-top: 10px;
     }
-    .f-item { display: flex; gap: 10px; align-items: flex-start; }
-    .f-num { font-size: 20px; font-weight: 700; color: var(--blue); line-height: 1; flex-shrink: 0; }
-    .f-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .f-desc { margin-top: 3px; font-size: 11.8px; color: var(--sec); line-height: 1.4; }
+
+    .f-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .f-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .f-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .f-desc {
+      margin-top: 3px;
+      font-size: 11.8px;
+      color: var(--sec);
+      line-height: 1.4;
+    }
 
     /* Profile Strip */
-    .profile-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.8px; color: var(--sec); }
-    .profile-head strong { color: var(--ink); }
+    .profile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.8px;
+      color: var(--sec);
+    }
+
+    .profile-head strong {
+      color: var(--ink);
+    }
 
     /* Big Metric Row */
     .stat-row {
@@ -400,8 +747,21 @@
       border-top: 1px solid var(--line);
       padding-top: 12px;
     }
-    .stat-val { font-size: 26px; font-weight: 700; color: var(--blue); font-family: var(--font-mono); letter-spacing: -0.02em; }
-    .stat-lbl { margin-top: 3px; font-size: 12px; color: var(--sec); line-height: 1.38; }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue);
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-lbl {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--sec);
+      line-height: 1.38;
+    }
 
     /* Magnified Crop Strip (4 Real Dark Cuts: Raw 1f vs Ours 1f) */
     .crop-strip {
@@ -412,8 +772,20 @@
       gap: 10px;
       align-items: center;
     }
-    .crop-intro { font-size: 10.8px; color: var(--sec); line-height: 1.38; }
-    .crop-intro strong { display: block; font-size: 11.8px; color: var(--ink); margin-bottom: 2px; }
+
+    .crop-intro {
+      font-size: 10.8px;
+      color: var(--sec);
+      line-height: 1.38;
+    }
+
+    .crop-intro strong {
+      display: block;
+      font-size: 11.8px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
     .crop-card {
       border: 1px solid var(--line);
       padding: 5px 7px;
@@ -422,19 +794,72 @@
       flex-direction: column;
       gap: 4px;
     }
-    .crop-card-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 600; color: var(--ink); }
-    .crop-card-head span { font-family: var(--font-mono); font-size: 9.5px; color: var(--blue); }
-    .crop-trio { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .crop-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .crop-cell canvas { width: 58px; height: 58px; background: #000; border: 1px solid var(--line-mid); image-rendering: pixelated; display: block; }
-    .crop-cell span { font-family: var(--font-mono); font-size: 9px; color: var(--sec); }
+
+    .crop-card-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .crop-card-head span {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--blue);
+    }
+
+    .crop-trio {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .crop-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .crop-cell canvas {
+      width: 58px;
+      height: 58px;
+      background: #000;
+      border: 1px solid var(--line-mid);
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .crop-cell span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--sec);
+    }
 
     /* Roadmap / Tooling 3-Col */
-    .roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
-    .rm-col { display: flex; flex-direction: column; gap: 10px; }
-    .rm-top { display: flex; align-items: center; gap: 11px; }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .rm-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rm-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
     .rm-circle {
-      width: 36px; height: 36px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 2px solid var(--blue);
       color: var(--blue);
@@ -445,11 +870,33 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .rm-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--blue); }
-    .rm-desc { margin: 0; font-size: 13.8px; color: var(--ink); line-height: 1.48; }
-    .rm-meta { font-size: 11.8px; color: var(--sec); font-family: var(--font-mono); }
 
-    .takeaway { font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
+    .rm-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .rm-desc {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    .rm-meta {
+      font-size: 11.8px;
+      color: var(--sec);
+      font-family: var(--font-mono);
+    }
+
+    .takeaway {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.01em;
+    }
 
     /* Team Slide (Slide 2 — Pure minimal: Photo, Name, Email, LinkedIn) */
     .team-grid {
@@ -460,6 +907,7 @@
       margin: 0 auto;
       width: 100%;
     }
+
     .team-person {
       display: flex;
       flex-direction: column;
@@ -467,6 +915,7 @@
       text-align: center;
       gap: 8px;
     }
+
     .team-photo {
       width: 176px;
       height: 176px;
@@ -484,6 +933,7 @@
       color: var(--blue);
       letter-spacing: -0.02em;
     }
+
     .team-photo img {
       position: absolute;
       inset: 0;
@@ -492,8 +942,22 @@
       object-fit: cover;
       display: block;
     }
-    .team-name { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-    .team-role { font-size: 14px; font-weight: 500; color: var(--sec); margin: 2px 0 6px; }
+
+    .team-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .team-role {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sec);
+      margin: 2px 0 6px;
+    }
+
     .team-email {
       font-family: var(--font-mono);
       font-size: 14px;
@@ -501,12 +965,30 @@
       text-decoration: none;
       font-weight: 500;
     }
-    .team-email:hover { text-decoration: underline; }
-    .team-li { font-size: 13px; color: var(--sec); text-decoration: none; font-family: var(--font-mono); }
-    .team-li:hover { color: var(--blue); text-decoration: underline; }
+
+    .team-email:hover {
+      text-decoration: underline;
+    }
+
+    .team-li {
+      font-size: 13px;
+      color: var(--sec);
+      text-decoration: none;
+      font-family: var(--font-mono);
+    }
+
+    .team-li:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
 
     /* Problem Slide (Slide 3) */
-    .prob-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
     .prob-card {
       border-top: 2px solid var(--blue);
       padding-top: 12px;
@@ -514,10 +996,35 @@
       flex-direction: column;
       gap: 6px;
     }
-    .prob-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--blue); }
-    .prob-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .prob-desc { margin: 0; font-size: 13px; color: var(--sec); line-height: 1.48; }
-    .case-row { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 18px; }
+
+    .prob-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .prob-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .prob-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--sec);
+      line-height: 1.48;
+    }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 18px;
+    }
+
     .case-box {
       border: 1px solid var(--line);
       background: #FAFBFC;
@@ -527,10 +1034,34 @@
       gap: 14px;
       align-items: center;
     }
-    .case-box.pano-case { grid-template-columns: 1fr; gap: 8px; }
-    .case-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
-    .case-text h4 { margin: 3px 0 4px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .case-text p { margin: 0; font-size: 12.2px; color: var(--sec); line-height: 1.44; }
+
+    .case-box.pano-case {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .case-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .case-text h4 {
+      margin: 3px 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .case-text p {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--sec);
+      line-height: 1.44;
+    }
 
     /* Grid Overview Modal */
     .overview {
@@ -542,8 +1073,19 @@
       display: none;
       overflow-y: auto;
     }
-    .overview.open { display: block; }
-    .ov-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+    .overview.open {
+      display: block;
+    }
+
+    .ov-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
     .ov-item {
       background: #FFFFFF;
       border: 1.5px solid var(--line);
@@ -555,20 +1097,73 @@
       flex-direction: column;
       gap: 4px;
     }
-    .ov-item.is-dark { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
-    .ov-item.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(55, 92, 158, 0.22); }
-    .ov-item .n { font-family: var(--font-mono); font-size: 10.5px; color: var(--blue); font-weight: 600; }
-    .ov-item.is-dark .n { color: var(--sky); }
-    .ov-item .t { font-size: 13px; font-weight: 700; }
+
+    .ov-item.is-dark {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .ov-item.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(55, 92, 158, 0.22);
+    }
+
+    .ov-item .n {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .ov-item.is-dark .n {
+      color: var(--sky);
+    }
+
+    .ov-item .t {
+      font-size: 13px;
+      font-weight: 700;
+    }
 
     /* Clean 16:9 PDF Print */
     @media print {
-      @page { size: 1280px 720px; margin: 0; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      html, body { width: 1280px; height: auto; background: #FFFFFF; overflow: visible; }
-      .bar, .progress, .overview { display: none !important; }
-      .stage { position: static; inset: auto; display: block; overflow: visible; }
-      .scaler { width: 1280px; height: auto; transform: none !important; }
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        width: 1280px;
+        height: auto;
+        background: #FFFFFF;
+        overflow: visible;
+      }
+
+      .bar,
+      .progress,
+      .overview {
+        display: none !important;
+      }
+
+      .stage {
+        position: static;
+        inset: auto;
+        display: block;
+        overflow: visible;
+      }
+
+      .scaler {
+        width: 1280px;
+        height: auto;
+        transform: none !important;
+      }
+
       .slide {
         display: flex !important;
         width: 1280px;
@@ -580,6 +1175,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header class="bar">
@@ -597,7 +1193,9 @@
     </div>
   </header>
 
-  <div class="progress"><div class="progress-fill" id="progressFill" style="width:12.5%"></div></div>
+  <div class="progress">
+    <div class="progress-fill" id="progressFill" style="width:12.5%"></div>
+  </div>
 
   <div class="overview" id="overviewModal">
     <div class="ov-grid" id="overviewGrid"></div>
@@ -608,13 +1206,15 @@
 
       <!-- SLIDE 01: COVER (DARK AISCIA NAVY BOOKEND) -->
       <section class="slide dark active" data-title="Cover">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="cover-grid">
           <div>
             <p class="kicker">AISCIA / SPARE · Microscopy Hackathon 2026</p>
             <h1 class="cover-title">Low-Dose SEM Reconstruction &amp; Defect Detection</h1>
-            <p class="cover-sub">Single-frame reconstruction &amp; defect detection: classical MLE (Pattern 1) and hybrid neural–non-local modeling (Pattern 2).</p>
+            <p class="cover-sub">Single-frame reconstruction &amp; defect detection: classical MLE (Pattern 1) and
+              hybrid neural–non-local modeling (Pattern 2).</p>
 
             <div class="cover-meta">
               <div class="cover-authors">Franco Stratta &amp; Kunhe Zhong · Team <code>@francoistan</code></div>
@@ -627,22 +1227,30 @@
             <div class="cover-vis-head">Pattern 1 · Single-Frame 500 V</div>
             <div class="cover-p1-pair">
               <div class="sem-frame">
-                <div class="sem-well"><div class="sem-inner sq-md pixelated"><img id="s1P1Raw" alt="P1 raw" /></div></div>
+                <div class="sem-well">
+                  <div class="sem-inner sq-md pixelated"><img id="s1P1Raw" alt="P1 raw" /></div>
+                </div>
                 <div class="sem-label">Raw 500 V<span>SSIM 0.773</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well"><div class="sem-inner sq-md pixelated" id="s1P1RecWrap"><img id="s1P1Rec" alt="P1 recon" /></div></div>
+                <div class="sem-well">
+                  <div class="sem-inner sq-md pixelated" id="s1P1RecWrap"><img id="s1P1Rec" alt="P1 recon" /></div>
+                </div>
                 <div class="sem-label">Ours<span>SSIM 0.9998</span></div>
               </div>
             </div>
 
             <div class="cover-vis-head" style="margin-top:6px;">Pattern 2 · Single-Frame 1 kV Textured SEM</div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner pano"><img id="s1P2Raw" alt="P2 raw" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner pano"><img id="s1P2Raw" alt="P2 raw" /></div>
+              </div>
               <div class="sem-label">Raw 1f [slot 2]<span>27.8% clipped</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner pano" id="s1P2RecWrap"><img id="s1P2Rec" alt="P2 recon" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner pano" id="s1P2RecWrap"><img id="s1P2Rec" alt="P2 recon" /></div>
+              </div>
               <div class="sem-label">Ours · 1f Hybrid<span>E_clip 0.970 · 4/4 cuts</span></div>
             </div>
           </div>
@@ -658,7 +1266,8 @@
 
       <!-- SLIDE 02: ABOUT US -->
       <section class="slide" data-title="Team @francoistan">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Team <code>@francoistan</code></h2>
@@ -675,7 +1284,8 @@
               <h3 class="team-name">Franco Stratta</h3>
               <div class="team-role">Undergraduate · TUM CIT</div>
               <a class="team-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
-              <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
+              <a class="team-li" href="https://www.linkedin.com/in/francostratta/" target="_blank"
+                rel="noopener noreferrer">linkedin.com/in/francostratta ↗</a>
             </div>
 
             <div class="team-person">
@@ -686,7 +1296,8 @@
               <h3 class="team-name">Kunhe Zhong</h3>
               <div class="team-role">Undergraduate · TUM CIT</div>
               <a class="team-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
-              <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
+              <a class="team-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank"
+                rel="noopener noreferrer">linkedin.com/in/kunhe-zhong-093091410 ↗</a>
             </div>
           </div>
         </div>
@@ -701,11 +1312,13 @@
 
       <!-- SLIDE 03: THE PROBLEM -->
       <section class="slide" data-title="The problem: Low-dose SEM">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">The problem: dose vs. fidelity in semiconductor SEM</h2>
-          <p class="s-part">Why low-dose wafer inspection breaks standard denoisers — and what our solvers must recover</p>
+          <p class="s-part">Why low-dose wafer inspection breaks standard denoisers — and what our solvers must recover
+          </p>
         </div>
 
         <div class="s-body" style="gap: 20px;">
@@ -713,27 +1326,33 @@
             <div class="prob-card">
               <span class="prob-num">01 · DOSE &amp; THROUGHPUT</span>
               <h3 class="prob-title">High electron dose damages wafers</h3>
-              <p class="prob-desc">Acquiring long multi-frame high-voltage stacks shrinks delicate resist lines and bottlenecks inline fab metrology. We must work from minimal scans.</p>
+              <p class="prob-desc">Acquiring long multi-frame high-voltage stacks shrinks delicate resist lines and
+                bottlenecks inline fab metrology. We must work from minimal scans.</p>
             </div>
             <div class="prob-card">
               <span class="prob-num">02 · NOISE &amp; CLIPPING</span>
               <h3 class="prob-title">Low dose buries true structure</h3>
-              <p class="prob-desc">Dropping dose introduces severe shot noise, horizontally correlated scanline noise (<code>σ = 0.40</code>), and up to <code>27.8%</code> hard <code>[0, 1]</code> sensor clipping.</p>
+              <p class="prob-desc">Dropping dose introduces severe shot noise, horizontally correlated scanline noise
+                (<code>σ = 0.40</code>), and up to <code>27.8%</code> hard <code>[0, 1]</code> sensor clipping.</p>
             </div>
             <div class="prob-card">
               <span class="prob-num">03 · DRIFT &amp; FALSE ALARMS</span>
               <h3 class="prob-title">Artifacts mimic real defects</h3>
-              <p class="prob-desc">Subpixel stage drift (<code>-1.8 px</code>), local SEM charging shadows, and periodic line layouts easily trigger false alarms or hide true nanometer defects.</p>
+              <p class="prob-desc">Subpixel stage drift (<code>-1.8 px</code>), local SEM charging shadows, and periodic
+                line layouts easily trigger false alarms or hide true nanometer defects.</p>
             </div>
           </div>
 
           <div class="case-row">
             <div class="case-box">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner sq-sm pixelated"><img id="s3ProbP1" alt="Raw Pattern 1" /></div></div>
+              <div class="sem-well" style="padding:5px;">
+                <div class="sem-inner sq-sm pixelated"><img id="s3ProbP1" alt="Raw Pattern 1" /></div>
+              </div>
               <div class="case-text">
                 <div class="case-kicker">Case 1 · Pattern 1 (64×64, 500 V)</div>
                 <h4>Single-frame periodic stripes</h4>
-                <p>Goal: reconstruct the full film and localize a subtle nanometer defect from just <strong>1× 500 V scan</strong> without multi-frame 1 kV averaging.</p>
+                <p>Goal: reconstruct the full film and localize a subtle nanometer defect from just <strong>1× 500 V
+                    scan</strong> without multi-frame 1 kV averaging.</p>
               </div>
             </div>
 
@@ -742,14 +1361,18 @@
                 <span class="case-kicker">Case 2 · Pattern 2 (216×720, 1 kV) — Textured CD-SEM</span>
                 <span class="mono" style="font-size:10.5px; color:var(--sec);">Raw 1f · 27.8% clipped · ≤ 8 scans</span>
               </div>
-              <div class="sem-well" style="padding:4px;"><div class="sem-inner pano"><img id="s3ProbP2" alt="Raw Pattern 2" /></div></div>
+              <div class="sem-well" style="padding:4px;">
+                <div class="sem-inner pano"><img id="s3ProbP2" alt="Raw Pattern 2" /></div>
+              </div>
               <div class="case-text">
-                <p>Goal: jointly de-clip, register drifting frames, preserve 2-hairpin textures &amp; charging boundaries, and detect true anomalies with zero false positives.</p>
+                <p>Goal: jointly de-clip, register drifting frames, preserve 2-hairpin textures &amp; charging
+                  boundaries, and detect true anomalies with zero false positives.</p>
               </div>
             </div>
           </div>
 
-          <div class="takeaway">Goal: recover clean structure and defect coordinates from as few low-dose scans as possible.</div>
+          <div class="takeaway">Goal: recover clean structure and defect coordinates from as few low-dose scans as
+            possible.</div>
         </div>
 
         <div class="s-foot">
@@ -762,7 +1385,8 @@
 
       <!-- SLIDE 02: PATTERN 1 — VISUAL RESULTS + METHOD -->
       <section class="slide" data-title="Pattern 1: Visuals & method">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Pattern 1: one 500 V scan recovers film &amp; defect cleanly</h2>
@@ -772,19 +1396,27 @@
         <div class="s-body">
           <div class="grid-4">
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner sq-lg pixelated"><img id="s2Raw" alt="P1 raw" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner sq-lg pixelated"><img id="s2Raw" alt="P1 raw" /></div>
+              </div>
               <div class="sem-label">Raw 1× 500 V [1]<span>SSIM 0.7732</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner sq-lg pixelated" id="s2ReconWrap"><img id="s2Recon" alt="P1 recon" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner sq-lg pixelated" id="s2ReconWrap"><img id="s2Recon" alt="P1 recon" /></div>
+              </div>
               <div class="sem-label">Reconstructed (Ours)<span>SSIM 0.9998</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner sq-lg pixelated"><img id="s2Diff" alt="P1 residual" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner sq-lg pixelated"><img id="s2Diff" alt="P1 residual" /></div>
+              </div>
               <div class="sem-label">Removed Noise<span>Zero structure</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner sq-lg pixelated"><img id="s2Ref" alt="P1 ref" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner sq-lg pixelated"><img id="s2Ref" alt="P1 ref" /></div>
+              </div>
               <div class="sem-label">5× 1 kV Reference<span>Empirical ref</span></div>
             </div>
           </div>
@@ -793,7 +1425,8 @@
             <div class="chart-box" style="justify-content:space-between;">
               <div class="profile-head">
                 <strong>1D intensity cross-section across defect (y = 40, hit at [44, 40])</strong>
-                <span class="mono" style="font-size:10px;"><span style="color:#9AA5B1;">—</span> Raw &nbsp;<span style="color:#375C9E;">—</span> Ours &nbsp;<span style="color:#171717;">—</span> Ref</span>
+                <span class="mono" style="font-size:10px;"><span style="color:#9AA5B1;">—</span> Raw &nbsp;<span
+                    style="color:#375C9E;">—</span> Ours &nbsp;<span style="color:#171717;">—</span> Ref</span>
               </div>
               <svg id="s2ProfileSvg" viewBox="0 0 640 112" preserveAspectRatio="none"></svg>
             </div>
@@ -802,15 +1435,18 @@
               <div class="mini-steps">
                 <div class="mini-step">
                   <span class="mini-idx">01</span>
-                  <p><strong>VarPro MLE &amp; Group-SURE:</strong> Analytical <code>L-BFGS-B</code> 2D frequencies + periodic harmonic shrinkage (<code>p&lt;10⁻⁶</code>).</p>
+                  <p><strong>VarPro MLE &amp; Group-SURE:</strong> Analytical <code>L-BFGS-B</code> 2D frequencies +
+                    periodic harmonic shrinkage (<code>p&lt;10⁻⁶</code>).</p>
                 </div>
                 <div class="mini-step">
                   <span class="mini-idx">02</span>
-                  <p><strong>2nd-Order Bayes MMSE:</strong> Unscented Laplace predictive mean — beats an 8-param CRLB oracle (<code>0.99514</code> vs <code>0.99472</code>).</p>
+                  <p><strong>2nd-Order Bayes MMSE:</strong> Unscented Laplace predictive mean — beats an 8-param CRLB
+                    oracle (<code>0.99514</code> vs <code>0.99472</code>).</p>
                 </div>
                 <div class="mini-step">
                   <span class="mini-idx">03</span>
-                  <p><strong>Exact-Variance Detection:</strong> Reflect-border noise map + 90° quadrature phase channel &amp; BMA shapes.</p>
+                  <p><strong>Exact-Variance Detection:</strong> Reflect-border noise map + 90° quadrature phase channel
+                    &amp; BMA shapes.</p>
                 </div>
               </div>
             </div>
@@ -827,11 +1463,13 @@
 
       <!-- SLIDE 03: PATTERN 1 — QUANTITATIVE PROOF + ZOOMS + CURVE -->
       <section class="slide" data-title="Pattern 1: Efficiency & proof">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Pattern 1: 98.65 / 100 at minimum dose, 0 / 1,000 FPs</h2>
-          <p class="s-part">Single-frame 500 V matches multi-frame 1 kV quality across disjoint splits &amp; synthetic benchmarks</p>
+          <p class="s-part">Single-frame 500 V matches multi-frame 1 kV quality across disjoint splits &amp; synthetic
+            benchmarks</p>
         </div>
 
         <div class="s-body">
@@ -841,15 +1479,24 @@
                 <div class="chart-head">Defect-Box 4× Zoom ([34..54, 30..50])<span>boxSSIM 0.9973</span></div>
                 <div class="grid-3" style="gap:10px;">
                   <div class="sem-frame">
-                    <div class="sem-well"><div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRaw" width="104" height="104"></canvas></div></div>
+                    <div class="sem-well">
+                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRaw" width="104" height="104"></canvas>
+                      </div>
+                    </div>
                     <div class="sem-label" style="font-size:10.5px;">Raw 500V<span>1f</span></div>
                   </div>
                   <div class="sem-frame">
-                    <div class="sem-well"><div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRec" width="104" height="104"></canvas></div></div>
+                    <div class="sem-well">
+                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRec" width="104" height="104"></canvas>
+                      </div>
+                    </div>
                     <div class="sem-label" style="font-size:10.5px;">Ours<span>1f</span></div>
                   </div>
                   <div class="sem-frame">
-                    <div class="sem-well"><div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRef" width="104" height="104"></canvas></div></div>
+                    <div class="sem-well">
+                      <div class="sem-inner sq-sm pixelated"><canvas id="s3ZoomRef" width="104" height="104"></canvas>
+                      </div>
+                    </div>
                     <div class="sem-label" style="font-size:10.5px;">5×1kV Ref<span>ref</span></div>
                   </div>
                 </div>
@@ -859,15 +1506,20 @@
                 <div class="chart-head">Disjoint 500 V Splits · Inter-Split SSIM 0.9998<span>0.00 px shift</span></div>
                 <div style="display:grid; grid-template-columns: auto auto 1fr; gap:12px; align-items:center;">
                   <div class="sem-frame">
-                    <div class="sem-well" style="padding:4px;"><div class="sem-inner sq-xs pixelated" id="s3SplitAWrap"><img id="s3SplitA" alt="Split A" /></div></div>
+                    <div class="sem-well" style="padding:4px;">
+                      <div class="sem-inner sq-xs pixelated" id="s3SplitAWrap"><img id="s3SplitA" alt="Split A" /></div>
+                    </div>
                     <div class="sem-label" style="font-size:10px;">Split A [1,3,5]<span>[44,40]</span></div>
                   </div>
                   <div class="sem-frame">
-                    <div class="sem-well" style="padding:4px;"><div class="sem-inner sq-xs pixelated" id="s3SplitBWrap"><img id="s3SplitB" alt="Split B" /></div></div>
+                    <div class="sem-well" style="padding:4px;">
+                      <div class="sem-inner sq-xs pixelated" id="s3SplitBWrap"><img id="s3SplitB" alt="Split B" /></div>
+                    </div>
                     <div class="sem-label" style="font-size:10px;">Split B [2,4,6]<span>[44,40]</span></div>
                   </div>
                   <div style="font-size:11.8px; color:var(--sec); line-height:1.45;">
-                    Zero shared frames between splits yet identical <code>[44, 40]</code> hit; <code>0.0 px</code> error on <code>photon-patch</code> &amp; <code>F1=1.00</code> on 60-field stress suite.
+                    Zero shared frames between splits yet identical <code>[44, 40]</code> hit; <code>0.0 px</code> error
+                    on <code>photon-patch</code> &amp; <code>F1=1.00</code> on 60-field stress suite.
                   </div>
                 </div>
               </div>
@@ -876,7 +1528,8 @@
             <div class="chart-box" style="justify-content:space-between;">
               <div class="chart-head">Acquisition Efficiency · SSIM vs. Frame Count<span>11-frame reference</span></div>
               <svg id="s3CurveSvg" viewBox="0 0 540 275" preserveAspectRatio="xMidYMid meet"></svg>
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--sec); white-space:nowrap;">
+              <div
+                style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--sec); white-space:nowrap;">
                 <span><b style="color:#375C9E;">●</b> Ours (500 V)</span>
                 <span><b style="color:#64748B;">--■--</b> Simple Avg (1 kV)</span>
                 <span><b style="color:#D97706;">--●--</b> Simple Avg (500 V)</span>
@@ -911,32 +1564,40 @@
 
       <!-- SLIDE 04: PATTERN 2 FORENSICS (4 LIVE DIAGNOSTICS) -->
       <section class="slide" data-title="Pattern 2: Physical forensics">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Pattern 2 forensics: 3 hidden physical distortions</h2>
-          <p class="s-part">Live telemetry from <code>textured-public</code> (17 × 1 kV frames, 216 × 720 px) driving our physics model</p>
+          <p class="s-part">Live telemetry from <code>textured-public</code> (17 × 1 kV frames, 216 × 720 px) driving
+            our physics model</p>
         </div>
 
         <div class="s-body">
           <div class="grid-2">
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner pano"><img id="s4Clip" alt="P2 clipping map" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner pano"><img id="s4Clip" alt="P2 clipping map" /></div>
+              </div>
               <div class="sem-label">1. Pixelwise censoring map<span>15.08% at 0.0 · 12.68% at 1.0</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well"><div class="sem-inner pano"><img id="s4Fft" alt="P2 FFT" /></div></div>
+              <div class="sem-well">
+                <div class="sem-inner pano"><img id="s4Fft" alt="P2 FFT" /></div>
+              </div>
               <div class="sem-label">2. 2D FFT power spectrum<span>P₁ = 73.2 px · P₂ = 146.45 px</span></div>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">3. Measured Noise Spatial ACF (lags 1–6 px)<span><b style="color:#375C9E;">■</b> X (scanline) &nbsp;<b style="color:#0F766E;">■</b> Y (vertical)</span></div>
+              <div class="chart-head">3. Measured Noise Spatial ACF (lags 1–6 px)<span><b style="color:#375C9E;">■</b> X
+                  (scanline) &nbsp;<b style="color:#0F766E;">■</b> Y (vertical)</span></div>
               <svg id="s4AcfSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
             </div>
             <div class="chart-box" style="padding:8px 12px;">
-              <div class="chart-head">4. 17-Frame Subpixel Stage Drift Trajectory<span><b style="color:#375C9E;">—</b> dx &nbsp;<b style="color:#0F766E;">—</b> dy (px)</span></div>
+              <div class="chart-head">4. 17-Frame Subpixel Stage Drift Trajectory<span><b style="color:#375C9E;">—</b>
+                  dx &nbsp;<b style="color:#0F766E;">—</b> dy (px)</span></div>
               <svg id="s4DriftSvg" viewBox="0 0 520 98" preserveAspectRatio="none"></svg>
             </div>
           </div>
@@ -946,21 +1607,25 @@
               <div class="f-num">1</div>
               <div>
                 <div class="f-title">27.76% hard [0, 1] clipping</div>
-                <div class="f-desc">Exact 8-bit grid <code>u[k] = (5+17k)/2078</code>. Simple averaging compresses true contrast by ~30%.</div>
+                <div class="f-desc">Exact 8-bit grid <code>u[k] = (5+17k)/2078</code>. Simple averaging compresses true
+                  contrast by ~30%.</div>
               </div>
             </div>
             <div class="f-item">
               <div class="f-num">2</div>
               <div>
                 <div class="f-title">Correlated 1D scanline noise</div>
-                <div class="f-desc">Pre-clip <code>σ = 0.400 ± 0.005</code> with <code>ACF_x = [0.75, 0.37, 0.16]</code> vs. <code>ACF_y ≈ 0.00</code>.</div>
+                <div class="f-desc">Pre-clip <code>σ = 0.400 ± 0.005</code> with <code>ACF_x = [0.75, 0.37, 0.16]</code>
+                  vs. <code>ACF_y ≈ 0.00</code>.</div>
               </div>
             </div>
             <div class="f-item">
               <div class="f-num">3</div>
               <div>
                 <div class="f-title">2P unit cell, charging &amp; drift</div>
-                <div class="f-desc"><code>146.45 px</code> 2-hairpin period, multiplicative charging <code>A ≈ g·B + b</code>, and <code>-1.82 px</code> drift.</div>
+                <div class="f-desc"><code>146.45 px</code> 2-hairpin period, multiplicative charging
+                  <code>A ≈ g·B + b</code>, and <code>-1.82 px</code> drift.
+                </div>
               </div>
             </div>
           </div>
@@ -976,54 +1641,69 @@
 
       <!-- SLIDE 07: PATTERN 2 — HYBRID NEURAL + NON-LOCAL ARCHITECTURE -->
       <section class="slide" data-title="Pattern 2: Hybrid neural–non-local architecture">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Pattern 2: hybrid NumPy U-Net + non-local filtering from 1 scan</h2>
-          <p class="s-part">Single-frame <code>1× 1 kV</code> combines a compact 231k-param U-Net (<code>865 KB</code>) with self-supervised virtual multi-frame BM3D</p>
+          <p class="s-part">Single-frame <code>1× 1 kV</code> combines a compact 231k-param U-Net (<code>865 KB</code>)
+            with self-supervised virtual multi-frame BM3D</p>
         </div>
 
         <div class="s-body">
           <div class="split-2" style="grid-template-columns: 0.82fr 1.18fr; align-items: stretch;">
             <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;"><div class="sem-inner pano"><img id="s5Raw1f" alt="P2 raw 1f" /></div></div>
+                <div class="sem-well" style="padding:4px;">
+                  <div class="sem-inner pano"><img id="s5Raw1f" alt="P2 raw 1f" /></div>
+                </div>
                 <div class="sem-label">Raw single 1 kV scan [slot 2]<span>27.8% clipped · σ = 0.40</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;"><div class="sem-inner pano" id="s5Rec1fWrap"><img id="s5Rec1f" alt="P2 hybrid 1f" /></div></div>
+                <div class="sem-well" style="padding:4px;">
+                  <div class="sem-inner pano" id="s5Rec1fWrap"><img id="s5Rec1f" alt="P2 hybrid 1f" /></div>
+                </div>
                 <div class="sem-label">Ours · 1× 1 kV Hybrid (f02)<span>E_clip 0.970 · 4/4 cuts · 0 FP</span></div>
               </div>
               <div class="sem-frame">
-                <div class="sem-well" style="padding:4px;"><div class="sem-inner pano" id="s5Rec4fWrap"><img id="s5Rec4f" alt="P2 hybrid 4f" /></div></div>
+                <div class="sem-well" style="padding:4px;">
+                  <div class="sem-inner pano" id="s5Rec4fWrap"><img id="s5Rec4f" alt="P2 hybrid 4f" /></div>
+                </div>
                 <div class="sem-label">Ours · 4× 1 kV Hybrid<span>E_clip 0.983 · 4/4 cuts · 0 FP</span></div>
               </div>
             </div>
 
             <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
               <div class="chart-box">
-                <div class="chart-head">6-Domain Single-Frame OOD Generalization (1× 1 kV)<span>All 6/6 domains improved</span></div>
+                <div class="chart-head">6-Domain Single-Frame OOD Generalization (1× 1 kV)<span>All 6/6 domains
+                    improved</span></div>
                 <svg id="s5OodSvg" viewBox="0 0 540 176" preserveAspectRatio="xMidYMid meet"></svg>
               </div>
 
               <div class="chart-box" style="flex:1; justify-content:center;">
-                <div class="chart-head" style="margin-bottom:2px;">4-Stage Hybrid Pipeline (~14–19 s CPU · Pure NumPy + SciPy)<span>865 KB weights</span></div>
+                <div class="chart-head" style="margin-bottom:2px;">4-Stage Hybrid Pipeline (~14–19 s CPU · Pure NumPy +
+                  SciPy)<span>865 KB weights</span></div>
                 <div class="mini-steps">
                   <div class="mini-step">
                     <span class="mini-idx">01</span>
-                    <p><strong>231k-Param Pure-NumPy U-Net:</strong> 4-scale residual U-Net trained in <code>E_clip</code>-space + auto-<code>90°</code> orientation rescue (<code>+0.117</code> SSIM).</p>
+                    <p><strong>231k-Param Pure-NumPy U-Net:</strong> 4-scale residual U-Net trained in
+                      <code>E_clip</code>-space + auto-<code>90°</code> orientation rescue (<code>+0.117</code> SSIM).
+                    </p>
                   </div>
                   <div class="mini-step">
                     <span class="mini-idx">02</span>
-                    <p><strong>Self-Supervised CI-VMF-UNet:</strong> Measures 2D noise ACF, strips slow charging, fuses uncorrelated full-chip twins via Kish <code>M_eff</code> without diluting defects.</p>
+                    <p><strong>Self-Supervised CI-VMF-UNet:</strong> Measures 2D noise ACF, strips slow charging, fuses
+                      uncorrelated full-chip twins via Kish <code>M_eff</code> without diluting defects.</p>
                   </div>
                   <div class="mini-step">
                     <span class="mini-idx">03</span>
-                    <p><strong>CI-BM3D + Analytical AB-C-BM3D:</strong> RF-blind 3D-DCT (<code>dist ≥ 44 px</code>) removes CNN ripples, fused <code>60/40</code> with analytical correlated-noise BM3D.</p>
+                    <p><strong>CI-BM3D + Analytical AB-C-BM3D:</strong> RF-blind 3D-DCT (<code>dist ≥ 44 px</code>)
+                      removes CNN ripples, fused <code>60/40</code> with analytical correlated-noise BM3D.</p>
                   </div>
                   <div class="mini-step">
                     <span class="mini-idx">04</span>
-                    <p><strong>Pre-Whitened Raw-Evidence Gate:</strong> Verifies single-frame candidates directly against raw 1 kV data via 2D-PSD matched filtering.</p>
+                    <p><strong>Pre-Whitened Raw-Evidence Gate:</strong> Verifies single-frame candidates directly
+                      against raw 1 kV data via 2D-PSD matched filtering.</p>
                   </div>
                 </div>
               </div>
@@ -1041,29 +1721,41 @@
 
       <!-- SLIDE 08: PATTERN 2 — REAL SINGLE-FRAME DETECTION & IMPURITY STRESS TEST -->
       <section class="slide" data-title="Pattern 2: Real 1f & impurity detection">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Pattern 2: real cuts &amp; injected impurities detected from 1 scan</h2>
-          <p class="s-part">Real <code>textured-public</code> single frame + injected dark void &amp; bright particle impurity stress test (<code>0</code> FPs)</p>
+          <p class="s-part">Real <code>textured-public</code> single frame + injected dark void &amp; bright particle
+            impurity stress test (<code>0</code> FPs)</p>
         </div>
 
         <div class="s-body">
           <div class="grid-2">
             <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6F02Wrap"><img id="s6F02" alt="P2 real f02" /></div></div>
-              <div class="sem-label">Real single frame 1× 1 kV [slot 2]<span>E_clip 0.9700 · 4/4 cuts · 0 FP</span></div>
+              <div class="sem-well" style="padding:5px;">
+                <div class="sem-inner pano" id="s6F02Wrap"><img id="s6F02" alt="P2 real f02" /></div>
+              </div>
+              <div class="sem-label">Real single frame 1× 1 kV [slot 2]<span>E_clip 0.9700 · 4/4 cuts · 0 FP</span>
+              </div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano"><img id="s6Diff" alt="P2 residual" /></div></div>
+              <div class="sem-well" style="padding:5px;">
+                <div class="sem-inner pano"><img id="s6Diff" alt="P2 residual" /></div>
+              </div>
               <div class="sem-label">Removed scanline noise (f02)<span>Raw 1f − Clean (zero structure leak)</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6ImpWrap"><img id="s6Imp" alt="P2 f02 + 2 impurities" /></div></div>
-              <div class="sem-label">Real 1f + 2 injected impurities (teal GT)<span>6/6 detected (4 cuts + 2 imp) · 0 FP</span></div>
+              <div class="sem-well" style="padding:5px;">
+                <div class="sem-inner pano" id="s6ImpWrap"><img id="s6Imp" alt="P2 f02 + 2 impurities" /></div>
+              </div>
+              <div class="sem-label">Real 1f + 2 injected impurities (teal GT)<span>6/6 detected (4 cuts + 2 imp) · 0
+                  FP</span></div>
             </div>
             <div class="sem-frame">
-              <div class="sem-well" style="padding:5px;"><div class="sem-inner pano" id="s6K2Wrap"><img id="s6K2" alt="P2 real 2f" /></div></div>
+              <div class="sem-well" style="padding:5px;">
+                <div class="sem-inner pano" id="s6K2Wrap"><img id="s6K2" alt="P2 real 2f" /></div>
+              </div>
               <div class="sem-label">Multi-frame 2× 1 kV [1, 10]<span>E_clip 0.9789 · 4/4 cuts · 0 FP</span></div>
             </div>
           </div>
@@ -1071,7 +1763,8 @@
           <div class="crop-strip">
             <div class="crop-intro">
               <strong>Real Cuts + Impurities (1f)</strong>
-              All 17 real frames: <code>0.9638</code> mean SSIM, <code>62/68</code> cuts (<code>F1 = 0.9254</code>), plus <code>2/2</code> injected impurities hit (<code>1.4–2.8 px</code>).
+              All 17 real frames: <code>0.9638</code> mean SSIM, <code>62/68</code> cuts (<code>F1 = 0.9254</code>),
+              plus <code>2/2</code> injected impurities hit (<code>1.4–2.8 px</code>).
             </div>
             <div class="crop-card">
               <div class="crop-card-head"><strong>Real Cut 1</strong><span>[217, 57]</span></div>
@@ -1114,11 +1807,13 @@
 
       <!-- SLIDE 09: OPEN TOOLING & REPRODUCIBILITY -->
       <section class="slide" data-title="Open-source evaluator & code">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Open-source code &amp; interactive SEM evaluator</h2>
-          <p class="s-part">Reproducible NumPy + SciPy solvers (zero PyTorch/GPU runtime), local evaluator, and figures in one repository</p>
+          <p class="s-part">Reproducible NumPy + SciPy solvers (zero PyTorch/GPU runtime), local evaluator, and figures
+            in one repository</p>
         </div>
 
         <div class="s-body">
@@ -1128,8 +1823,11 @@
                 <div class="rm-circle">1</div>
                 <h3 class="rm-title">Optical workbench</h3>
               </div>
-              <div class="sem-well" style="height:132px;"><div class="sem-inner pano"><img id="s7Clip" alt="Clipping view" /></div></div>
-              <p class="rm-desc">Split curtain, 4-panel decomposition, censoring map, 2D FFT spectrum, 4× synchronized loupe, and 1D scanline profiles.</p>
+              <div class="sem-well" style="height:132px;">
+                <div class="sem-inner pano"><img id="s7Clip" alt="Clipping view" /></div>
+              </div>
+              <p class="rm-desc">Split curtain, 4-panel decomposition, censoring map, 2D FFT spectrum, 4× synchronized
+                loupe, and 1D scanline profiles.</p>
               <div class="rm-meta"><a href="https://frannjs.github.io/Microscopy-Hackathon-26/" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:none;">frannjs.github.io/Microscopy-Hackathon-26 ↗</a></div>
             </div>
 
@@ -1138,8 +1836,11 @@
                 <div class="rm-circle">2</div>
                 <h3 class="rm-title">Live run.py server</h3>
               </div>
-              <div class="sem-well" style="height:132px;"><div class="sem-inner pano"><img id="s7Recon" alt="Live recon" /></div></div>
-              <p class="rm-desc">Select any ≤8-frame subset across voltages or inject synthetic defects and run either solver locally.</p>
+              <div class="sem-well" style="height:132px;">
+                <div class="sem-inner pano"><img id="s7Recon" alt="Live recon" /></div>
+              </div>
+              <p class="rm-desc">Select any ≤8-frame subset across voltages or inject synthetic defects and run either
+                solver locally.</p>
               <div class="rm-meta">python3 evaluator/server.py</div>
             </div>
 
@@ -1148,13 +1849,17 @@
                 <div class="rm-circle">3</div>
                 <h3 class="rm-title">Unified GitHub repo</h3>
               </div>
-              <div class="sem-well" style="height:132px;"><div class="sem-inner pano"><img id="s7Fft" alt="2D FFT" /></div></div>
-              <p class="rm-desc">Pattern 1 classical solver + Pattern 2 hybrid NumPy U-Net (<code>865 KB</code>) alongside the evaluator and slides.</p>
+              <div class="sem-well" style="height:132px;">
+                <div class="sem-inner pano"><img id="s7Fft" alt="2D FFT" /></div>
+              </div>
+              <p class="rm-desc">Pattern 1 classical solver + Pattern 2 hybrid NumPy U-Net (<code>865 KB</code>)
+                alongside the evaluator and slides.</p>
               <div class="rm-meta">github.com/frannjs/Microscopy-Hackathon-26</div>
             </div>
           </div>
 
-          <div class="takeaway">Built with NumPy and SciPy — every image and plot in this deck is rendered directly from our solver outputs.</div>
+          <div class="takeaway">Built with NumPy and SciPy — every image and plot in this deck is rendered directly from
+            our solver outputs.</div>
         </div>
 
         <div class="s-foot">
@@ -1167,7 +1872,8 @@
 
       <!-- SLIDE 10: KEY TAKEAWAYS (WHITE SWISS SUMMARY SLIDE) -->
       <section class="slide" data-title="Key takeaways">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
 
         <div class="s-head">
           <h2 class="s-title">Key takeaways</h2>
@@ -1179,21 +1885,25 @@
             <div class="sum-col">
               <span class="sum-k">01 · Pattern 1</span>
               <div class="sum-v">98.65 / 100 · 1× 500 V</div>
-              <p class="sum-d">Classical VarPro MLE + 2nd-order Bayes MMSE: 0.9998 SSIM vs. 11f ref, 0.00 px disjoint shift, and 0 / 1,000 clean FPs in ~60 ms CPU.</p>
+              <p class="sum-d">Classical VarPro MLE + 2nd-order Bayes MMSE: 0.9998 SSIM vs. 11f ref, 0.00 px disjoint
+                shift, and 0 / 1,000 clean FPs in ~60 ms CPU.</p>
             </div>
             <div class="sum-col">
               <span class="sum-k">02 · Pattern 2</span>
               <div class="sum-v">77.98 / 100 · 1× 1 kV</div>
-              <p class="sum-d">Hybrid 231k-param NumPy U-Net + CI-VMF + CI-BM3D + Pre-Whitened Gate: 0.9638 mean SSIM, 62 / 68 real cuts (F1 = 0.9254), and 6 / 6 OOD gains.</p>
+              <p class="sum-d">Hybrid 231k-param NumPy U-Net + CI-VMF + CI-BM3D + Pre-Whitened Gate: 0.9638 mean SSIM,
+                62 / 68 real cuts (F1 = 0.9254), and 6 / 6 OOD gains.</p>
             </div>
             <div class="sum-col">
               <span class="sum-k">03 · Lightweight &amp; Open</span>
               <div class="sum-v">NumPy + SciPy Only</div>
-              <p class="sum-d">Zero PyTorch or GPU runtime (865 KB weights). Both solvers and the interactive SEM evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
+              <p class="sum-d">Zero PyTorch or GPU runtime (865 KB weights). Both solvers and the interactive SEM
+                evaluator are open-sourced at <code>frannjs/Microscopy-Hackathon-26</code>.</p>
             </div>
           </div>
 
-          <div class="takeaway">Combining statistical noise physics with compact hybrid modeling recovers nanometer defects from a single low-dose scan.</div>
+          <div class="takeaway">Combining statistical noise physics with compact hybrid modeling recovers nanometer
+            defects from a single low-dose scan.</div>
         </div>
 
         <div class="s-foot">
@@ -1206,41 +1916,35 @@
 
       <!-- SLIDE 11: THANK YOU (DARK AISCIA INDIGO CLOSER + LINKEDIN QRs + TUM EMAILS) -->
       <section class="slide dark closer" data-title="Thank you">
-        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
+        <div class="aiscia-logo"><img class="logo-color" src="assets/aiscia-logo.png" alt="AISCIA" /><img
+            class="logo-white" src="assets/aiscia-logo-white.png" alt="AISCIA" /></div>
         <h2 class="div-title">Thank you</h2>
-        <p class="div-sub">Microscopy Hackathon 2026</p>
-
-        <div class="div-links">
-          <a class="div-link primary" href="https://frannjs.github.io/Microscopy-Hackathon-26/" target="_blank" rel="noopener noreferrer">
-            <span class="div-link-k">Live Evaluator</span>
-            <span>frannjs.github.io/Microscopy-Hackathon-26 ↗</span>
-          </a>
-          <a class="div-link" href="https://github.com/frannjs/Microscopy-Hackathon-26" target="_blank" rel="noopener noreferrer">
-            <span class="div-link-k">GitHub</span>
-            <span>github.com/frannjs/Microscopy-Hackathon-26 ↗</span>
-          </a>
-        </div>
+        <p class="div-sub">Microscopy Hackathon 2026 · <a href="https://frannjs.github.io/Microscopy-Hackathon-26/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;"><code>frannjs.github.io/Microscopy-Hackathon-26</code></a></p>
 
         <div class="contact-strip">
           <div class="contact-item">
-            <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
+            <a class="qr-box" href="https://www.linkedin.com/in/francostratta/" target="_blank"
+              rel="noopener noreferrer" aria-label="Franco Stratta LinkedIn">
               <img src="assets/qr-franco.png" alt="Franco Stratta LinkedIn QR" />
             </a>
             <div class="contact-text">
               <span class="contact-name">Franco Stratta</span>
               <a class="contact-email" href="mailto:franco.stratta@tum.de">franco.stratta@tum.de</a>
-              <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="contact-li" href="https://www.linkedin.com/in/francostratta/" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
           </div>
 
           <div class="contact-item">
-            <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
+            <a class="qr-box" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank"
+              rel="noopener noreferrer" aria-label="Kunhe Zhong LinkedIn">
               <img src="assets/qr-john.png" alt="Kunhe Zhong LinkedIn QR" />
             </a>
             <div class="contact-text">
               <span class="contact-name">Kunhe Zhong</span>
               <a class="contact-email" href="mailto:john.zhong@tum.de">john.zhong@tum.de</a>
-              <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="contact-li" href="https://www.linkedin.com/in/kunhe-zhong-093091410/" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
           </div>
         </div>
@@ -1312,7 +2016,7 @@
       if (showGt && ev.gt_defects) {
         const gr = ev.tol_px + 2;
         ev.gt_defects.forEach(([gx, gy]) => {
-          out.push(`<rect x="${gx - gr}" y="${gy - gr}" width="${2*gr}" height="${2*gr}" fill="none" stroke="#14B8A6" stroke-width="${sw}" stroke-dasharray="3.5,2.5"/>`);
+          out.push(`<rect x="${gx - gr}" y="${gy - gr}" width="${2 * gr}" height="${2 * gr}" fill="none" stroke="#14B8A6" stroke-width="${sw}" stroke-dasharray="3.5,2.5"/>`);
         });
       }
       if (showPreds && ev.defects) {
@@ -1376,17 +2080,17 @@
       };
       const dx = pL + (44 / (w - 1)) * pw;
       document.getElementById("s2ProfileSvg").innerHTML = `
-        <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="#DFE4E8"/>
-        <line x1="${pL}" y1="${pT+ph/2}" x2="${W-pR}" y2="${pT+ph/2}" stroke="#DFE4E8" stroke-dasharray="3,3"/>
-        <line x1="${pL}" y1="${pT+ph}" x2="${W-pR}" y2="${pT+ph}" stroke="#DFE4E8"/>
-        <rect x="${(dx-12).toFixed(1)}" y="${pT}" width="24" height="${ph}" fill="rgba(55,92,158,0.12)"/>
+        <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#DFE4E8"/>
+        <line x1="${pL}" y1="${pT + ph / 2}" x2="${W - pR}" y2="${pT + ph / 2}" stroke="#DFE4E8" stroke-dasharray="3,3"/>
+        <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="#DFE4E8"/>
+        <rect x="${(dx - 12).toFixed(1)}" y="${pT}" width="24" height="${ph}" fill="rgba(55,92,158,0.12)"/>
         <path d="${toPath(bRaw)}" fill="none" stroke="#9AA5B1" stroke-width="1.3"/>
         <path d="${toPath(bRef)}" fill="none" stroke="#171717" stroke-width="1.6" stroke-opacity="0.85"/>
         <path d="${toPath(bRec)}" fill="none" stroke="#375C9E" stroke-width="2.2"/>
-        <text x="${pL-4}" y="${pT+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">1.0</text>
-        <text x="${pL-4}" y="${pT+ph/2+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.5</text>
-        <text x="${pL-4}" y="${pT+ph+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
-        <text x="${dx.toFixed(1)}" y="${H-3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">defect x=44</text>
+        <text x="${pL - 4}" y="${pT + 3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">1.0</text>
+        <text x="${pL - 4}" y="${pT + ph / 2 + 3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.5</text>
+        <text x="${pL - 4}" y="${pT + ph + 3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
+        <text x="${dx.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">defect x=44</text>
       `;
     }
 
@@ -1397,72 +2101,72 @@
       const mx = k => pL + ((k - 1) / 5) * pw;
       const my = v => pT + ((yMax - v) / (yMax - yMin)) * ph;
 
-      const avg500 = [[1,0.7732],[2,0.8773],[3,0.9144],[4,0.9365],[6,0.9566]];
-      const avg1k  = [[1,0.9371],[2,0.9688],[3,0.9790],[5,0.9874]];
-      const ours   = [[1,0.9998],[2,0.9999],[3,0.9999],[4,0.9999],[6,1.0000]];
-      const poly = pts => pts.map(([k,v], i) => `${i===0?"M":"L"}${mx(k).toFixed(1)},${my(v).toFixed(1)}`).join(" ");
+      const avg500 = [[1, 0.7732], [2, 0.8773], [3, 0.9144], [4, 0.9365], [6, 0.9566]];
+      const avg1k = [[1, 0.9371], [2, 0.9688], [3, 0.9790], [5, 0.9874]];
+      const ours = [[1, 0.9998], [2, 0.9999], [3, 0.9999], [4, 0.9999], [6, 1.0000]];
+      const poly = pts => pts.map(([k, v], i) => `${i === 0 ? "M" : "L"}${mx(k).toFixed(1)},${my(v).toFixed(1)}`).join(" ");
 
       document.getElementById("s3CurveSvg").innerHTML = `
         ${[0.75, 0.80, 0.85, 0.90, 0.95, 1.00].map(v => `
-          <line x1="${pL}" y1="${my(v).toFixed(1)}" x2="${W-pR}" y2="${my(v).toFixed(1)}" stroke="#EEF2F6"/>
-          <text x="${pL-6}" y="${(my(v)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="9.5" fill="#4A4A4A">${v.toFixed(2)}</text>
+          <line x1="${pL}" y1="${my(v).toFixed(1)}" x2="${W - pR}" y2="${my(v).toFixed(1)}" stroke="#EEF2F6"/>
+          <text x="${pL - 6}" y="${(my(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="9.5" fill="#4A4A4A">${v.toFixed(2)}</text>
         `).join("")}
-        ${[1,2,3,4,5,6].map(k => `<text x="${mx(k).toFixed(1)}" y="${H-8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="#4A4A4A">${k}f</text>`).join("")}
-        <line x1="${pL}" y1="${my(0.88).toFixed(1)}" x2="${W-pR}" y2="${my(0.88).toFixed(1)}" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3"/>
-        <text x="${W-pR-2}" y="${(my(0.88)-5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#DC2626">Gate 0.88</text>
+        ${[1, 2, 3, 4, 5, 6].map(k => `<text x="${mx(k).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="#4A4A4A">${k}f</text>`).join("")}
+        <line x1="${pL}" y1="${my(0.88).toFixed(1)}" x2="${W - pR}" y2="${my(0.88).toFixed(1)}" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <text x="${W - pR - 2}" y="${(my(0.88) - 5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#DC2626">Gate 0.88</text>
         <path d="${poly(avg500)}" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="${poly(avg1k)}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="${poly(ours)}" fill="none" stroke="#375C9E" stroke-width="2.6"/>
-        ${avg500.map(([k,v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="3.5" fill="#D97706"/>`).join("")}
-        ${avg1k.map(([k,v]) => `<rect x="${(mx(k)-3.2).toFixed(1)}" y="${(my(v)-3.2).toFixed(1)}" width="6.4" height="6.4" fill="#64748B"/>`).join("")}
-        ${ours.map(([k,v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#375C9E"/>`).join("")}
-        <text x="${mx(1)+8}" y="${(my(0.9998)+14).toFixed(1)}" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#375C9E">0.9998 (1×500V)</text>
+        ${avg500.map(([k, v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="3.5" fill="#D97706"/>`).join("")}
+        ${avg1k.map(([k, v]) => `<rect x="${(mx(k) - 3.2).toFixed(1)}" y="${(my(v) - 3.2).toFixed(1)}" width="6.4" height="6.4" fill="#64748B"/>`).join("")}
+        ${ours.map(([k, v]) => `<circle cx="${mx(k).toFixed(1)}" cy="${my(v).toFixed(1)}" r="4" fill="#375C9E"/>`).join("")}
+        <text x="${mx(1) + 8}" y="${(my(0.9998) + 14).toFixed(1)}" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#375C9E">0.9998 (1×500V)</text>
       `;
     }
 
     function renderS4Diagnostics(p2, frames) {
-      const acf = p2.acf || { x: [0.75, 0.37, 0.16, 0.07, 0.04, 0.03], y: [0,0,0,0,0,0] };
+      const acf = p2.acf || { x: [0.75, 0.37, 0.16, 0.07, 0.04, 0.03], y: [0, 0, 0, 0, 0, 0] };
       const W = 520, H = 98, pL = 30, pR = 12, pT = 10, pB = 18;
       const pw = W - pL - pR, ph = H - pT - pB;
       const colW = pw / 6;
       const myA = v => pT + (1 - Math.max(0, Math.min(1, v))) * ph;
       document.getElementById("s4AcfSvg").innerHTML = `
         ${[0, 0.5, 1.0].map(v => `
-          <line x1="${pL}" y1="${myA(v).toFixed(1)}" x2="${W-pR}" y2="${myA(v).toFixed(1)}" stroke="#EEF2F6"/>
-          <text x="${pL-5}" y="${(myA(v)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">${v.toFixed(1)}</text>
+          <line x1="${pL}" y1="${myA(v).toFixed(1)}" x2="${W - pR}" y2="${myA(v).toFixed(1)}" stroke="#EEF2F6"/>
+          <text x="${pL - 5}" y="${(myA(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">${v.toFixed(1)}</text>
         `).join("")}
         ${acf.x.map((vx, i) => {
-          const vy = Math.max(0, acf.y[i] || 0);
-          const cx = pL + i * colW + colW / 2;
-          const hx = Math.max(2, vx * ph), hy = Math.max(2, vy * ph);
-          return `
-            <rect x="${(cx-15).toFixed(1)}" y="${(pT+ph-hx).toFixed(1)}" width="13" height="${hx.toFixed(1)}" fill="#375C9E" rx="1.5"/>
-            <rect x="${(cx+2).toFixed(1)}" y="${(pT+ph-hy).toFixed(1)}" width="13" height="${hy.toFixed(1)}" fill="#0F766E" rx="1.5"/>
-            <text x="${(cx-8.5).toFixed(1)}" y="${(pT+ph-hx-3).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">${vx.toFixed(2)}</text>
-            <text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Lag ${i+1}</text>
+        const vy = Math.max(0, acf.y[i] || 0);
+        const cx = pL + i * colW + colW / 2;
+        const hx = Math.max(2, vx * ph), hy = Math.max(2, vy * ph);
+        return `
+            <rect x="${(cx - 15).toFixed(1)}" y="${(pT + ph - hx).toFixed(1)}" width="13" height="${hx.toFixed(1)}" fill="#375C9E" rx="1.5"/>
+            <rect x="${(cx + 2).toFixed(1)}" y="${(pT + ph - hy).toFixed(1)}" width="13" height="${hy.toFixed(1)}" fill="#0F766E" rx="1.5"/>
+            <text x="${(cx - 8.5).toFixed(1)}" y="${(pT + ph - hx - 3).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#375C9E">${vx.toFixed(2)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Lag ${i + 1}</text>
           `;
-        }).join("")}
+      }).join("")}
       `;
 
       const maxAbs = Math.max(1.2, ...frames.flatMap(f => [Math.abs(f.dx), Math.abs(f.dy)])) * 1.15;
       const mxD = i => pL + (i / Math.max(1, frames.length - 1)) * pw;
       const myD = v => pT + ((maxAbs - v) / (2 * maxAbs)) * ph;
-      const pDx = frames.map((f, i) => `${i===0?"M":"L"}${mxD(i).toFixed(1)},${myD(f.dx).toFixed(1)}`).join(" ");
-      const pDy = frames.map((f, i) => `${i===0?"M":"L"}${mxD(i).toFixed(1)},${myD(f.dy).toFixed(1)}`).join(" ");
+      const pDx = frames.map((f, i) => `${i === 0 ? "M" : "L"}${mxD(i).toFixed(1)},${myD(f.dx).toFixed(1)}`).join(" ");
+      const pDy = frames.map((f, i) => `${i === 0 ? "M" : "L"}${mxD(i).toFixed(1)},${myD(f.dy).toFixed(1)}`).join(" ");
       document.getElementById("s4DriftSvg").innerHTML = `
-        <line x1="${pL}" y1="${myD(0).toFixed(1)}" x2="${W-pR}" y2="${myD(0).toFixed(1)}" stroke="#CBD5E1" stroke-dasharray="3,3"/>
-        <text x="${pL-5}" y="${pT+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">+${maxAbs.toFixed(1)}</text>
-        <text x="${pL-5}" y="${(myD(0)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
-        <text x="${pL-5}" y="${(pT+ph+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">-${maxAbs.toFixed(1)}</text>
+        <line x1="${pL}" y1="${myD(0).toFixed(1)}" x2="${W - pR}" y2="${myD(0).toFixed(1)}" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+        <text x="${pL - 5}" y="${pT + 4}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">+${maxAbs.toFixed(1)}</text>
+        <text x="${pL - 5}" y="${(myD(0) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">0.0</text>
+        <text x="${pL - 5}" y="${(pT + ph + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">-${maxAbs.toFixed(1)}</text>
         <path d="${pDx}" fill="none" stroke="#375C9E" stroke-width="2"/>
         <path d="${pDy}" fill="none" stroke="#0F766E" stroke-width="2"/>
         ${frames.map((f, i) => `
           <circle cx="${mxD(i).toFixed(1)}" cy="${myD(f.dx).toFixed(1)}" r="2.4" fill="#375C9E"/>
           <circle cx="${mxD(i).toFixed(1)}" cy="${myD(f.dy).toFixed(1)}" r="2.4" fill="#0F766E"/>
         `).join("")}
-        <text x="${pL}" y="${H-3}" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 1</text>
-        <text x="${(pL+pw/2).toFixed(1)}" y="${H-3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 9</text>
-        <text x="${W-pR}" y="${H-3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 17</text>
+        <text x="${pL}" y="${H - 3}" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 1</text>
+        <text x="${(pL + pw / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 9</text>
+        <text x="${W - pR}" y="${H - 3}" text-anchor="end" font-family="IBM Plex Mono" font-size="8.5" fill="#4A4A4A">Frame 17</text>
       `;
     }
 
@@ -1481,11 +2185,11 @@
         const y = pT + i * rowH;
         const w = Math.max(4, val * barW);
         return `
-          <text x="${pL-8}" y="${y+14}" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#171717">${lbl}</text>
-          <rect x="${pL}" y="${y+4}" width="${barW}" height="13" fill="#EEF2F6" rx="2.5"/>
-          <rect x="${pL}" y="${y+4}" width="${w.toFixed(1)}" height="13" fill="#375C9E" rx="2.5"/>
-          <text x="${W-pR+8}" y="${y+14}" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#375C9E">${val.toFixed(4)}</text>
-          <text x="${W-4}" y="${y+14}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#0F766E">${delta}</text>
+          <text x="${pL - 8}" y="${y + 14}" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#171717">${lbl}</text>
+          <rect x="${pL}" y="${y + 4}" width="${barW}" height="13" fill="#EEF2F6" rx="2.5"/>
+          <rect x="${pL}" y="${y + 4}" width="${w.toFixed(1)}" height="13" fill="#375C9E" rx="2.5"/>
+          <text x="${W - pR + 8}" y="${y + 14}" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#375C9E">${val.toFixed(4)}</text>
+          <text x="${W - 4}" y="${y + 14}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#0F766E">${delta}</text>
         `;
       }).join("");
     }
@@ -1587,4 +2291,5 @@
     hydrate();
   </script>
 </body>
+
 </html>
