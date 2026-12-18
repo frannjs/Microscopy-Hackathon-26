@@ -30,14 +30,16 @@ Portal scores are maintained only in Markdown (`README.md`, [`pattern1/README.md
 
 ### Submission IDs and Matching Commits
 
-Each scored run is pinned to the commit that holds the exact code the portal worker ran. The `run.py` (and weights) at that commit are byte-identical to the uploaded archive.
+Each scored run is pinned to the commit that holds the code the portal worker ran. For Pattern 1 the `run.py` at that commit is byte-identical to the uploaded archive. For Pattern 2 the weights are byte-identical, and `run.py` differs from the `#163` upload only by the `SHAPE_INNER` option, which was added after the upload and is left off (`0`), so the output is identical.
 
-| Pattern | SPARE Submission ID | Frame Declaration | Commit With the Scored Code | Uploaded Archive |
+| Pattern | SPARE Submission ID | Frame Declaration | Commit With the Scored Code | Portal Archive |
 | --- | --- | --- | --- | --- |
 | **Pattern 1** | `#121` | 1 scan total · `500 V` slot `4` · no `1 kV` | [`5b7b5ff`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/5b7b5ffe796f61fa11ef9b75633324a51b01a7ac) | [`pattern1/submission_pattern1.zip`](pattern1/submission_pattern1.zip) (`run.py`) |
 | **Pattern 2** | `#163` | 1 scan total · `1 kV` slot `2` · no `500 V` | [`f73c062`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/f73c062f293952b873dec1fc3a45e34d740d31cf) | [`pattern2/submission_pattern2.zip`](pattern2/submission_pattern2.zip) (`run.py` + `unet_v8_weights.npz`) |
 
-**Note:** `#163` is the official Pattern 2 submission and the one to take as reference. Our row on the [Pattern 2 leaderboard](https://challenge.aiscia.com/microscopy-hackathon-2/pattern-2/) shows the time of `#333`, a later variant of it that we uploaded while testing the portal's scoring, also `81.13`. Please disregard `#333`.
+**Note:** `#121` and `#163` are the official submissions and the ones to take as reference. Our rows on the [Pattern 1](https://challenge.aiscia.com/microscopy-hackathon-2/) and [Pattern 2](https://challenge.aiscia.com/microscopy-hackathon-2/pattern-2/) leaderboards show the times of `#86` and `#333`, test runs of the same solvers that we uploaded while testing the portal's scoring, with the same scores (`99.09` and `81.13`). Please disregard `#86` and `#333`.
+
+The PDF report, the demo video and the PPTX slide export were finalized before the last Pattern 1 run, so they still show Pattern 1 on `500 V` slot `1` (Submission `#21`, `98.65`). `#121` on slot `4` (`99.09`) is the same solver plus a compact defect support.
 
 ---
 
@@ -45,13 +47,13 @@ Each scored run is pinned to the commit that holds the exact code the portal wor
 
 Pattern 1 (`64 × 64 px`) shows a regular repeating line pattern captured at low voltage (`500 V`), where heavy grain noise hides a subtle bright bump. Because the underlying pattern is strictly periodic, `pattern1/run.py` solves it analytically with zero learned weights:
 
-1. **Fit Spacing and Tilt [2, 3]:** Measures the noise level and fits the exact line spacing (`16.0 px`) and angle directly from the single noisy scan using Variable Projection [2] while correcting for clipped pixels [3].
+1. **Fit Spacing and Tilt [2, 3]:** Measures the noise level and fits the exact line spacing (`8.0 px`) and angle directly from the single noisy scan using Variable Projection [2] while correcting for clipped pixels [3].
 2. **Self-Tuned Denoising [4]:** Cleans the repeating lines automatically without labeled training data (SURE shrinkage [4]), then preserves local irregularities within a compact `6.5 px` support radius so sharp edges and the defect shape are never blurred.
 3. **Noise-Calibrated Detection:** Subtracts the clean repeating background and flags only signals standing well above the local noise floor, pinpointing `[44, 40]` with `0 / 1,000` false alarms on defect-free images.
 
 ### Frame-Count, Voltage, and Consistency Checks
 
-All six `500 V` slots produce nearly identical reconstructions (`0.9995`–`0.9998` SSIM, identical `[44, 40]` detection); Figure 1 illustrates slot `1`, and portal submission `#121` declares slot `4`. One gentle `500 V` scan already matches a stronger `1 kV` scan (`0.9998` vs. `1.0000` SSIM) at half the voltage:
+All six `500 V` slots produce nearly identical reconstructions (`0.9995`–`0.9998` SSIM, identical `[44, 40]` detection); Figures 1 and 2, the slides and the web evaluator illustrate slot `1`, and portal submission `#121` declares slot `4`. One gentle `500 V` scan already matches a stronger `1 kV` scan (`0.9998` vs. `1.0000` SSIM) at half the voltage:
 
 | Pattern 1 Test (Exact Slots) | Scans | Raw Avg SSIM | Ours SSIM | Defect Found |
 | --- | ---: | ---: | ---: | --- |
@@ -108,7 +110,7 @@ Because single-frame reconstruction already reaches `0.9700` SSIM and catches al
 - **17-scan consistency:** Across all 17 real single scans, the denoiser averages `0.9638` SSIM and detects `62 / 68` real cuts (`F1 = 0.9254`, `13 / 17` scans with zero false alarms).
 - **Added-impurity stress test (Figure 1g & 4b):** Injecting an unseen dark void and bright particle onto real slot `2` yields `6 / 6` detections (`4` real cuts + `2` added impurities) with `0` false alarms and `0.71 px` mean error.
 - **Unseen synthetic layouts (Figure 4c):** Tested directly against noiseless synthetic ground truth under severe `27.8%` clipping (where raw single-scan SSIM starts at `0.07–0.17`), our single-scan solver improves all `6 / 6` unseen layouts by `+0.23` to `+0.58` SSIM.
-- **Measurement note:** The local Pattern 2 figures above (the SSIM table, `0.9638`, `62 / 68`, `13 / 17`, and the web evaluator's precomputed presets) were measured with the solver at commit [`b3f9ce2`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/b3f9ce298e92934f875260a71a9a56d450d26a4d), the version before the final contrast (`×1.42`) and cut-restore step, and they count a detection as correct within 8 px. The scored code of submission `#163` finds the same four cuts on slot `2` with no extras. Across the 17 single scans it finds `65 / 68` cuts with 9 extras at 8 px (`F1 = 0.9155`, `9 / 17` scans without false alarms) and `63 / 68` with 11 extras at the challenge's 4 px radius (`F1 = 0.8873`). Measured against its own 17-scan reconstruction, its SSIM is `0.9338`, `0.9633`, `0.9674`, and `0.9751` for 1, 2, 4, and 8 scans (`0.9592`, `0.9764`, `0.9787`, `0.9829` for `b3f9ce2` on the same metric).
+- **Measurement note:** The local Pattern 2 figures above (the SSIM table, `0.9638`, `62 / 68`, `13 / 17`, and the web evaluator's precomputed presets) were measured with the solver at commit [`b3f9ce2`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/b3f9ce298e92934f875260a71a9a56d450d26a4d), the version before the final contrast (`×1.42`) and cut-restore step, and they count a detection as correct within 8 px. The scored code of submission `#163` finds the same four cuts on slot `2` with no extras. Across the 17 single scans it finds `65 / 68` cuts with 9 extras at 8 px (`F1 = 0.9155`, `9 / 17` scans without false alarms) and `63 / 68` with 11 extras at the stricter 4 px radius of Pattern 1 (`F1 = 0.8873`; the Pattern 2 rule is 8 px). Measured against its own 17-scan reconstruction, its SSIM is `0.9338`, `0.9633`, `0.9674`, and `0.9751` for 1, 2, 4, and 8 scans (`0.9592`, `0.9764`, `0.9787`, `0.9829` for `b3f9ce2` on the same metric). The local web evaluator reports this metric (`0.9338` for slot `2`); `pattern2/evaluate.py` prints a different SSIM variant on other slot sets.
 
 ![Pattern 2 residual noise, zoomed defect crops, and 6-domain OOD generalization](docs/pattern2_validation.png)
 *Figure 4. Single-scan Pattern 2 checks: (a) removed noise (`Raw − Clean`) confirming no lost chip lines, (b) `32 × 32 px` raw vs. reconstructed crops for real cuts and added impurities, and (c) single-frame SSIM gains across all 6 unseen synthetic chip layouts.*
@@ -155,7 +157,8 @@ python3 pattern1/run.py --inputs /path/to/p1/inputs.json --output prediction_p1.
 python3 pattern2/run.py --inputs /path/to/p2/inputs.json --output prediction_p2.zip
 
 # Local validation tables and plots. Pattern 1 takes about 20 s. Pattern 2 takes about 6 min
-# for the real-data section, then runs 120 more synthetic fields (much longer).
+# for the real-data section, then runs 120 more synthetic fields (much longer). That synthetic
+# section scores injected blobs only, so the four real cuts in its background count as false alarms.
 python3 pattern1/evaluate.py --data-dir /path/to/spare-pattern-1-frames
 python3 pattern2/evaluate.py --data-dir /path/to/spare-pattern-2-frames
 
@@ -172,6 +175,7 @@ Each output ZIP contains `submission.json` (zero-based `[x, y]` defect coordinat
 ```text
 Microscopy-Hackathon-26/
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── docs/                             # Score-free publication figures (Figures 1–4)
 ├── pattern1/                         # Pattern 1 statistical solver, benchmarks & portal ZIP

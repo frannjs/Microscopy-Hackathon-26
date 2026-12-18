@@ -10,6 +10,9 @@ Franco Stratta & Kunhe Zhong · Technical University of Munich (TUM CIT)
 | Demo video (2 min 21 s, 1080p) | https://www.youtube.com/watch?v=LByx76paXo0 ([local MP4](demo.mp4) and [transcript](demo-transcript.md)) |
 | Live interactive web evaluator | https://frannjs.github.io/Microscopy-Hackathon-26/ |
 | Presentation slides (Web / PPTX / PDF) | https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html |
+| SPARE submission IDs | Pattern 1 `#121` (commit `5b7b5ff`, `99.09 / 100`) and Pattern 2 `#163` (commit `f73c062`, `81.13 / 100`); details in the [main README](../README.md#submission-ids-and-matching-commits) |
+
+The PDF report and the demo video were finalized before the last Pattern 1 run, so they still show Pattern 1 on `500 V` slot `1` (Submission `#21`, `98.65`). `#121` on slot `4` (`99.09`) is the same solver plus a compact defect support.
 
 ---
 
@@ -39,7 +42,7 @@ python3 run.py --inputs /path/to/spare-pattern-2-frames/inputs.json --output pre
 python3 -m zipfile -l prediction_p1.zip
 ```
 
-You can also invoke `pattern1/run.py` or `pattern2/run.py` directly. Each output ZIP contains `submission.json` (zero-based `[x, y]` defect coordinates and frame counts) and the reconstructed float32 `[0, 1]` `.npy` image under `images/`.
+`pattern1/run.py` and `pattern2/run.py` can be invoked directly only on a SPARE worker manifest (an `inputs.json` with `frame_ids`); for the public downloads use `run.py` as above. Each output ZIP contains `submission.json` (zero-based `[x, y]` defect coordinates and frame counts) and the reconstructed float32 `[0, 1]` `.npy` image under `images/`.
 
 ---
 

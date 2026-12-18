@@ -23,7 +23,7 @@ Because the two challenge patterns behave differently, we built two lightweight 
 ## 2. Solution for Pattern 1 (`1× 500 V [Slot 4]`, 64×64 px)
 
 ### Method
-1. **Fit Spacing & Tilt [2, 3]:** Measures the grain level, then fits the exact line spacing (`16.0 px`) and angle directly from the single noisy scan using fast curve fitting (Variable Projection [2]) while correcting for clipped pixels [3].
+1. **Fit Spacing & Tilt [2, 3]:** Measures the grain level, then fits the exact line spacing (`8.0 px`) and angle directly from the single noisy scan using fast curve fitting (Variable Projection [2]) while correcting for clipped pixels [3].
 2. **Self-Tuned Denoising [4]:** Cleans the repeating lines automatically without needing labeled training data [4], then preserves local irregularities with a second refinement pass so edges and defect shapes stay sharp.
 3. **Noise-Calibrated Detection:** Subtracts the clean repeating background and flags only signals standing well above the expected local noise floor, pinpointing the bump at `[44, 40]` with zero false alarms on clean scans.
 

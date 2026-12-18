@@ -2,7 +2,7 @@
 
 Pure `NumPy` + `SciPy` CPU solver (`run.py` + `unet_v8_weights.npz`, 865 KB). No PyTorch or GPU at runtime.
 
-**Official score: 81.13 / 100.** SPARE submission **#163**, 17 Dec 2026, 14:58 MEZ. One 1 kV frame, slot **2**. Model name disclosed on the form: `FreqSEMUNetV8`.
+**Official score: 81.13 / 100.** SPARE submission **#163**, 17 Dec 2026, 14:58 CET. One 1 kV frame, slot **2**. Model name disclosed on the form: `FreqSEMUNetV8`.
 
 ## Submitted settings
 
@@ -36,4 +36,4 @@ The portal archive in this folder is [`submission_pattern2.zip`](submission_patt
 python3 pattern2/run.py --inputs /path/to/inputs.json --output prediction_p2.zip
 ```
 
-Declare frame `2` in the 1 kV field. The worker runs this file on the frames you list.
+Declare frame `2` in the 1 kV field. The worker runs this file on the frames you list. `run.py` expects the SPARE worker layout (`inputs.json` with `frame_ids`). For the public downloads use `submission/run.py` (see the main README), which picks 1 kV slot 2.

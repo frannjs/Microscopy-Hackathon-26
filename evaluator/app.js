@@ -1081,8 +1081,8 @@ function renderInspector() {
         ];
 
     const cliCmd = ev.pattern === "p1"
-      ? `python3 pattern1/run.py \\\n  --inputs spare-pattern-1-frames/inputs.json \\\n  --output prediction_p1.zip`
-      : `python3 pattern2/run.py \\\n  --inputs spare-pattern-2-frames/inputs.json \\\n  --output prediction_p2.zip`;
+      ? `python3 submission/run.py \\\n  --inputs spare-pattern-1-frames/inputs.json \\\n  --output prediction_p1.zip`
+      : `python3 submission/run.py \\\n  --inputs spare-pattern-2-frames/inputs.json \\\n  --output prediction_p2.zip`;
 
     body.innerHTML = `
       <div class="insp-card">

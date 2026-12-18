@@ -30,6 +30,8 @@ Standalone pure `NumPy` + `SciPy` solver (`~60 ms/field` on CPU, zero pretrained
 python3 pattern1/run.py --inputs /path/to/inputs.json --output prediction_p1.zip
 ```
 
+`run.py` expects the SPARE worker layout (`inputs.json` with `frame_ids`). For the public downloads use `submission/run.py` (see the main README), which picks 500 V slot 4.
+
 The portal archive is [`submission_pattern1.zip`](submission_pattern1.zip): `run.py` only, at the archive root. That is the 99.09 run (SPARE Pattern 1 submission #121, one 500 V frame, slot 4). The only change from the 98.65 run (submission #21, slot 1) is a compact support for the reconstructed defect: its residual is zeroed beyond 6.5 px from the detected centre (`DEFECT_SUPPORT_RADIUS` in `run.py`). Portal scores of the same code on slots 1 to 6: 98.65, 96.30, 96.76, 99.09, 94.45, 98.20.
 
 The compact support is tuned to the small real defect. On the wider `photon-patch` synthetic blob (σ = 7 × 5 px) it trims the skirt, so the SSIM there is `0.9933` (defect box `0.8503`) instead of the `0.9999` / `0.9991` the 98.65 code gave; the predicted centre is `[120, 76]` either way.
