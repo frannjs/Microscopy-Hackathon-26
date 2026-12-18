@@ -37,6 +37,8 @@ Each scored run is pinned to the commit that holds the exact code the portal wor
 | **Pattern 1** | `#121` | 1 scan total · `500 V` slot `4` · no `1 kV` | [`5b7b5ff`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/5b7b5ffe796f61fa11ef9b75633324a51b01a7ac) | [`pattern1/submission_pattern1.zip`](pattern1/submission_pattern1.zip) (`run.py`) |
 | **Pattern 2** | `#163` | 1 scan total · `1 kV` slot `2` · no `500 V` | [`f73c062`](https://github.com/frannjs/Microscopy-Hackathon-26/commit/f73c062f293952b873dec1fc3a45e34d740d31cf) | [`pattern2/submission_pattern2.zip`](pattern2/submission_pattern2.zip) (`run.py` + `unet_v8_weights.npz`) |
 
+**Note:** `#163` is the official Pattern 2 submission and the one to take as reference. Our row on the [Pattern 2 leaderboard](https://challenge.aiscia.com/microscopy-hackathon-2/pattern-2/) shows the time of `#333`, a later variant of it that we uploaded while testing the portal's scoring, also `81.13`. Please disregard `#333`.
+
 ---
 
 ## Solution for Pattern 1 (`pattern1/`)
