@@ -39,7 +39,7 @@ Each scored run is pinned to the commit that holds the code the portal worker ra
 
 **Note:** `#121` and `#163` are the official submissions and the ones to take as reference. Our rows on the [Pattern 1](https://challenge.aiscia.com/microscopy-hackathon-2/) and [Pattern 2](https://challenge.aiscia.com/microscopy-hackathon-2/pattern-2/) leaderboards show the times of `#86` and `#333`, test runs of the same solvers that we uploaded while testing the portal's scoring, with the same scores (`99.09` and `81.13`). Please disregard `#86` and `#333`.
 
-The PDF report, the demo video and the PPTX slide export were finalized before the last Pattern 1 run, so they still show Pattern 1 on `500 V` slot `1` (Submission `#21`, `98.65`). `#121` on slot `4` (`99.09`) is the same solver plus a compact defect support.
+The demo video and slides were recorded during the hackathon, before our last small improvements. Where a number differs, this README is current.
 
 ---
 
@@ -121,7 +121,7 @@ Because single-frame reconstruction already reaches `0.9700` SSIM and catches al
 
 - **Stage drift:** Acquiring a single scan eliminates inter-frame drift completely. When multiple scans are provided, both solvers align them automatically via subpixel Fourier registration [7].
 - **Known limits:** Pattern 1 relies on straight repeating lines, so curved layouts or ultra-faint defects require additional scans. Pattern 2's context fusion narrows on completely non-repeating textures, and `6 / 68` faint cuts across the 17 single scans were missed where severe clipping erased raw-scan evidence.
-- **Models and AI disclosure:** Pattern 1 uses pure math and statistics (no neural network). Pattern 2 uses a custom 231k-parameter U-Net (`unet_v8_weights.npz`, `865 KB`, pure NumPy). Gemini / Antigravity and Claude assisted with prototyping, debugging, and writing; all models, tests, and numbers were independently verified on real scans.
+- **Models and AI disclosure:** Pattern 1 uses pure math and statistics (no neural network). Pattern 2 uses a custom 231k-parameter U-Net (`unet_v8_weights.npz`, `865 KB`, pure NumPy). Claude, Grok and Gemini assisted with prototyping, debugging, and writing; all models, tests, and numbers were independently verified on real scans.
 
 ---
 

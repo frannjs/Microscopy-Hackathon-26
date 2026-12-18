@@ -69,7 +69,7 @@ Because the two challenge patterns behave differently, we built two lightweight 
 
 ## 4. Reproducibility & Disclosure
 
-- **Models & AI Disclosure:** Pattern 1 uses pure math and statistics (no neural network). Pattern 2 uses a custom compact U-Net (231k parameters, `865 KB`, pure NumPy, no GPU needed). Gemini / Antigravity and Claude assisted with prototyping, debugging, and writing; all models, tests, and numbers were independently verified on real scans.
+- **Models & AI Disclosure:** Pattern 1 uses pure math and statistics (no neural network). Pattern 2 uses a custom compact U-Net (231k parameters, `865 KB`, pure NumPy, no GPU needed). Claude, Grok and Gemini assisted with prototyping, debugging, and writing; all models, tests, and numbers were independently verified on real scans.
 - **Reproduce Locally:**
   ```sh
   # Outputs submission.json (defect [x, y] coordinates) + float32 .npy reconstructions

@@ -12,7 +12,7 @@ Franco Stratta & Kunhe Zhong · Technical University of Munich (TUM CIT)
 | Presentation slides (Web / PPTX / PDF) | https://frannjs.github.io/Microscopy-Hackathon-26/presentation.html |
 | SPARE submission IDs | Pattern 1 `#121` (commit `5b7b5ff`, `99.09 / 100`) and Pattern 2 `#163` (commit `f73c062`, `81.13 / 100`); details in the [main README](../README.md#submission-ids-and-matching-commits) |
 
-The PDF report and the demo video were finalized before the last Pattern 1 run, so they still show Pattern 1 on `500 V` slot `1` (Submission `#21`, `98.65`). `#121` on slot `4` (`99.09`) is the same solver plus a compact defect support.
+The demo video was recorded during the hackathon, before our last small improvements. Where a number differs, the [main README](../README.md) is current.
 
 ---
 
